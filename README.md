@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://ceciliaw888.github.io/library/"><img src="assets/readme/banner.webp" width="100%" alt="Ceci’s library. Everything I’ve made to understand something, kept where I can find it. Ceci reads a book beside a small stack of books."></a>
+  <a href="https://ceciliaw888.github.io/library/"><img src="assets/readme/banner.webp" width="100%" alt="Ceci’s library. Everything I’ve made to understand something. Five posters from the library stand in a ring."></a>
 </p>
 
 When I want to understand something, I build a page about it: a guide, a course, a small tool or a game. This is where I keep them all, so I can find them again. Borrow whatever helps.

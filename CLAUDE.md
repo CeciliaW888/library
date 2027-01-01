@@ -59,7 +59,7 @@ Every item has its own poster, used in the turning carousel and in the list. Ful
 | `artefacts/`, `tools/` | Single-page guides and tools. Each is one HTML file, with no build step. |
 | `learn/`, `artefacts/index.html` | Forward old addresses to the library |
 | `assets/` | Ceci’s picture, the hand lettering font and Three.js, which turns the carousel |
-| `assets/readme/` | README pictures, in the soft-ink Ceci style from the `ceci-character` skill |
+| `assets/readme/` | README pictures, made from the posters in the library’s look |
 
 Preview with `python3 -m http.server 8000`.
 
