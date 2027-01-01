@@ -31,10 +31,6 @@ It isn’t finished until it has an entry. The library is public, so keep privat
 
 There is no build step. Each guide and tool is one self-contained HTML file, though a few load a library or map data from the web.
 
-## Progress and recent items
-
-Courses save finished days in the browser. They share the `ceciliaw888.github.io` address with the library, so it can show where you’re up to. This works per browser, and would stop if the library moved to another domain. Nothing is sent anywhere.
-
 ## Preview
 
 ```bash

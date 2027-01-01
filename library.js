@@ -12,7 +12,6 @@
 //   updated   year-month
 //   url       relative for pages in this repo, full address for everything else
 //   find      extra search words, English or Chinese
-//   progress  (courses only) the localStorage key the course saves finished days under, and its total
 //
 // This file is public. No private notes, work material or family details.
 
@@ -29,7 +28,7 @@ const ITEMS = [
     art: 'loop', bg: '#2b2367', ink: '#fff', pop: '#f2c14e',
     takeaway: 'How to go from using AI to building agents that use tools, remember things and act.',
     size: '21 days, 1 hour a day', updated: '2026-10', url: 'https://ceciliaw888.github.io/ai-agent-learning/',
-    find: 'langchain rag memory function calling tools 智能体', progress: ['ai-agent-learning-progress', 21] },
+    find: 'langchain rag memory function calling tools 智能体' },
   { id: 'journey', type: 'guide', shelf: 'ai', title: 'My AI learning journey', cover: ['From zero', 'to building'],
     art: 'stairs', bg: '#f0b8a6', ink: '#3a1d3f', pop: '#e2533a',
     takeaway: 'Most people stop at watching tutorials. Things change when you build something.',
@@ -39,7 +38,7 @@ const ITEMS = [
     art: 'bricks', bg: '#c9553d', ink: '#fff', pop: '#ffd9a0',
     takeaway: 'How to turn a script AI wrote for you into software you would trust in production.',
     size: '24 lessons, 30 to 45 min each', updated: '2026-11', url: 'https://ceciliaw888.github.io/software-fundamentals/',
-    find: 'python design testing complexity modules clean code 软件', progress: ['course-software-fundamentals-progress', 24] },
+    find: 'python design testing complexity modules clean code 软件' },
   { id: 'scraping', type: 'guide', shelf: 'ai', title: 'Web scraping field guide', cover: ['The scraper', 'is a stack'],
     art: 'web', bg: '#f2c14e', ink: '#2a2012', pop: '#c9402b',
     takeaway: 'Try the simplest way of getting data first, and stop as soon as one works.',
@@ -54,12 +53,12 @@ const ITEMS = [
     art: 'nest', bg: '#efe6dc', ink: '#2b2367', pop: '#c9553d',
     takeaway: 'What sits inside a coding agent: the loop, tools, permissions and context. Advanced.',
     size: '21 days, in Chinese', updated: '2026-04', url: 'https://ceciliaw888.github.io/claude-code-learning/',
-    find: 'source code architecture typescript mcp cli subagent chinese 源码 架构', progress: ['course-claude-code-learning-progress', 21] },
+    find: 'source code architecture typescript mcp cli subagent chinese 源码 架构' },
   { id: 'maths', type: 'course', shelf: 'ai', title: 'Maths for computer science', cover: ['Maths for', 'computing'],
     art: 'graph', bg: '#8fb8de', ink: '#14233f', pop: '#14233f',
     takeaway: 'Proofs, graphs, counting and probability: the maths that programming rests on.',
     size: '24 days, from MIT 6.1200J', updated: '2026-11', url: 'https://ceciliaw888.github.io/math-for-cs/',
-    find: 'math number theory induction discrete mit 数学', progress: ['course-math-for-cs-progress', 24] },
+    find: 'math number theory induction discrete mit 数学' },
 
   { id: 'powerbi', type: 'guide', shelf: 'data', title: 'How your Power BI dashboard works', cover: ['Where did', 'this number', 'come from?'],
     art: 'layers', bg: '#f7dc84', ink: '#33260a', pop: '#b4572b',
@@ -86,12 +85,12 @@ const ITEMS = [
     art: 'sphere', bg: '#16122e', ink: '#fff', pop: '#e0a399',
     takeaway: 'Learn 3D on the web by building one real project: a 3D portfolio generator.',
     size: '21 days, 1 hour a day', updated: '2026-04', url: 'https://ceciliaw888.github.io/threejs-learning/',
-    find: 'webgl javascript 3d portfolio', progress: ['threejs-course-progress', 21] },
+    find: 'webgl javascript 3d portfolio' },
   { id: '3d-ai', type: 'course', shelf: 'three', title: '3D AI for the web', cover: ['3D worlds', 'with AI'],
     art: 'facets', bg: '#dcd3f2', ink: '#2b2367', pop: '#e2533a',
     takeaway: 'How to make 3D models with AI and put them in websites, apps and games.',
     size: '21 days, 30 min a day', updated: '2026-10', url: 'https://ceciliaw888.github.io/3d-ai/',
-    find: 'spline react three fiber meshy tripo blender games', progress: ['course-3d-ai-progress', 21] },
+    find: 'spline react three fiber meshy tripo blender games' },
   { id: 'motion', type: 'play', shelf: 'three', title: 'Motion Lab', cover: ['Motion Lab'],
     art: 'arc', bg: '#e2674a', ink: '#fff', pop: '#ffe2a8',
     takeaway: 'Four film-style animations you can slow down, replay and take apart.',

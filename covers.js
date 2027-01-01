@@ -58,26 +58,9 @@ const BASE = document.documentElement.dataset.base || '';
 const TYPE = { course: 'Course', guide: 'Guide', play: 'Play' };
 const byId = id => ITEMS.find(i => i.id === id);
 const href = it => /^https?:/.test(it.url) ? it.url : BASE + it.url;
-function read(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } }
-// Courses save finished days in this browser. Same web address, so the library can read them.
-function done(it) {
-  if (!it.progress) return 0;
-  const d = read(it.progress[0], []);
-  return Array.isArray(d) ? Math.min(new Set(d).size, it.progress[1]) : 0;
-}
-function progressHTML(it) {
-  const n = done(it); if (!n) return '';
-  const t = it.progress[1];
-  return `<span class="prog"><span class="bar"><i style="width:${n / t * 100}%"></i></span>${n === t ? 'Finished' : `${n} of ${t} done`}</span>`;
-}
 function when(ym) { if (!ym) return ''; const [y, m] = ym.split('-'); return 'Updated ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1] + ' ' + y; }
 function cardHTML(it) {
-  return `<li><a class="card" href="${esc(href(it))}" data-id="${it.id}">${coverSVG(it)}
-    <h3>${esc(it.title)}</h3><p>${esc(it.takeaway)}</p>${progressHTML(it)}
+  return `<li><a class="card" href="${esc(href(it))}">${coverSVG(it)}
+    <h3>${esc(it.title)}</h3><p>${esc(it.takeaway)}</p>
     <small><b>${TYPE[it.type]}</b> ${esc(it.size)}${it.updated ? '<br>' + when(it.updated) : ''}</small></a></li>`;
 }
-// Remember what was opened, in this browser only.
-document.addEventListener('click', e => {
-  const a = e.target.closest('a[data-id]'); if (!a) return;
-  try { localStorage.setItem('library-recent', JSON.stringify([a.dataset.id, ...read('library-recent', []).filter(x => x !== a.dataset.id)].slice(0, 8))); } catch {}
-});

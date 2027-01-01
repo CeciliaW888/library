@@ -35,15 +35,11 @@
 <script src="../covers.js"></script>
 <script>
 {
-  const draw = () => {
-    document.getElementById('steps').innerHTML = PATH.map((s, i) => { const it = byId(s.id), a = `href="${esc(href(it))}" data-id="${it.id}"`;
+    document.getElementById('steps').innerHTML = PATH.map((s, i) => { const it = byId(s.id), a = `href="${esc(href(it))}"`;
       return `<li><a ${a} class="card" tabindex="-1" aria-hidden="true">${coverSVG(it)}</a><div><h2><i>${i + 1}</i>${esc(s.q)}</h2>
         <p>${esc(s.why)}</p><p><b>Then try this:</b> ${esc(s.then)}</p><p class="skip">Skip it if ${esc(s.skip)}</p>
-        <a class="open" ${a}>${esc(it.title)}</a><small><b>${TYPE[it.type]}</b> ${esc(it.size)}</small>${progressHTML(it)}</div></li>`; }).join('');
+        <a class="open" ${a}>${esc(it.title)}</a><small><b>${TYPE[it.type]}</b> ${esc(it.size)}</small></div></li>`; }).join('');
     document.getElementById('side').innerHTML = SIDE_TRIPS.map(id => cardHTML(byId(id))).join('');
-  };
-  addEventListener('pageshow', e => { if (e.persisted) draw(); });
-  draw();
 }
 </script>
 </body>

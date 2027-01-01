@@ -33,7 +33,6 @@
 <main class="wrap">
 <p id="count" role="status" hidden style="padding-top:28px;font-weight:600"></p>
 <div id="home">
-<section class="again" id="again" hidden><h2>Pick up where you left off</h2><ul></ul></section>
 <section><a class="path" href="learn/"><div><h2>New to data and AI?</h2><p>Six pieces from this library in a sensible order, from first questions to building your own agent.</p><span class="go">See the learning path</span></div><div class="fan" id="fan"></div></a></section>
 </div>
 <div id="shelves"></div>
@@ -62,13 +61,6 @@
     const p = new URLSearchParams(); if (words.length) p.set('q', q.value.trim()); if (shelf) p.set('shelf', shelf);
     try { history.replaceState(null, '', p.size ? '?' + p : location.pathname); } catch {}
   }
-  function again() {
-    const going = ITEMS.filter(it => done(it) && done(it) < it.progress[1]);
-    const recent = [read('library-recent', [])].flat().map(byId).filter(it => it && !going.includes(it) && !(it.progress && done(it) === it.progress[1]));
-    const list = [...going, ...recent].slice(0, 3);
-    $('again').hidden = !list.length;
-    $('again').querySelector('ul').innerHTML = list.map(it => `<li><a href="${esc(href(it))}" data-id="${it.id}">${coverSVG(it)}<span><b>${esc(it.title)}</b>${progressHTML(it) || `<small>${TYPE[it.type]}, opened recently</small>`}</span></a></li>`).join('');
-  }
   $('fan').innerHTML = PATH.map(s => coverSVG(byId(s.id))).join('');
   q.addEventListener('input', render);
   document.addEventListener('click', e => {
@@ -77,8 +69,7 @@
     if (e.target.id === 'clear') { q.value = ''; shelf = ''; render(); q.focus(); }
   });
   document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); q.select(); } });
-  addEventListener('pageshow', again); // also refreshes when you come back with the Back button
-  render(); again();
+  render();
 }
 </script>
 </body>
