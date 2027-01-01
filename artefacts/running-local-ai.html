@@ -113,6 +113,8 @@ summary{list-style:none;display:flex;justify-content:space-between;gap:20px}summ
 #pin.open :is(#bar,aside){animation:arrive .32s .2s cubic-bezier(.22,1,.36,1) backwards}@keyframes arrive{from{opacity:0;translate:0 10px}}#pin.leaving :is(#bar,aside,#labels,#lines){opacity:0!important;transition:opacity .15s}
 @media(prefers-reduced-motion:reduce){button:active:not(#enter),.cta:active{scale:none}#pin.open :is(#bar,aside){animation:none}}
 @media(max-width:1000px){#shop{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:860px){#shop,.picks{grid-template-columns:minmax(0,1fr)}.picks{gap:24px}.deal{margin-top:48px}.slide button{padding:0 14px}}
+#ask4{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:start;max-width:960px;margin-top:22px}#ask4 label,#sql{display:block;font-weight:700;margin-bottom:8px}#bsize{width:100%;height:54px;font:600 24px 'Familjen Grotesk',sans-serif;color:var(--ink);padding:0 16px;border:1px solid #a9a8a3;border-radius:6px;background:#fff}#bslide{width:100%;height:44px;margin:4px 0 0;appearance:none;background:none;cursor:pointer}#bslide::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#d8d7d3}#bslide::-moz-range-track{height:6px;border-radius:3px;background:#d8d7d3}#bslide::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--hot);border:3px solid #fff;box-shadow:0 0 0 1px var(--hi)}#bslide::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--hot);border:3px solid #fff;box-shadow:0 0 0 1px var(--hi)}#squeeze button{min-height:54px}
+@media(max-width:860px){#ask4{grid-template-columns:minmax(0,1fr);gap:10px}}
 </style>
 </head>
 <body>
@@ -161,8 +163,9 @@ summary{list-style:none;display:flex;justify-content:space-between;gap:20px}summ
 
 <section id="buy" class="sec wide"><h2>Should you buy anything?</h2><p class="sub">Not yet. Use what you have for two weeks and notice what annoys you. That tells you what to buy.</p>
 <table><thead><tr><th>What annoys you</th><th>What would help</th></tr></thead><tbody><tr><td>The model I want doesn’t fit</td><td>More graphics memory. Size decides what you can run.</td></tr><tr><td>It fits, but it’s slow</td><td>Faster memory. Speed decides how long you wait.</td></tr><tr><td>It fits and it’s quick, but the answers aren’t good enough</td><td>A bigger model, or an online one. New hardware alone won’t fix this.</td></tr><tr><td>I only use it now and then</td><td>Nothing. Rent a computer by the hour, or use an online model.</td></tr></tbody></table>
-<div class="deal"><h3 class="big3">What your money gets you</h3><p>Pick the model you want to run. The machines that can hold it move to the front, roughly cheapest first.</p>
-<div id="want" class="slide" role="group" aria-label="Model to run"></div><p id="tally" aria-live="polite"></p>
+<div class="deal"><h3 class="big3">What your money gets you</h3><p>Enter the size of the model you want to run. The machines that can hold it move to the front, roughly cheapest first. A little memory is kept free for your conversation.</p>
+<div id="ask4"><div><label for="bsize">Model size in billions, or its full name</label><input id="bsize" value="32B" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120"><input id="bslide" type="range" min="1" max="250" value="32" aria-label="Model size in billions"></div>
+<div><span id="sql">How much it’s squeezed</span><div id="squeeze" class="slide" role="group" aria-labelledby="sql"><button data-b="4">Q4, smallest</button><button data-b="8">Q8</button><button data-b="16">Not squeezed</button></div></div></div><p id="tally" aria-live="polite"></p>
 <div id="shop"></div><button id="more"></button><p id="small" class="note"></p></div>
 <div class="deal"><h3 class="big3">If you do buy, start here</h3>
 <div class="picks"><div><em>Best value</em><h4>Used RTX 3090 in a big case</h4><p class="price">About $2,500–3,000 complete</p><p>Runs 32B models. Learn what you need on this one, and add a second card later.</p></div>
@@ -305,34 +308,38 @@ function memory(gb){const use=gb/2,n=Math.floor(use/.6);$('#fit').replaceChildre
 $('#ram').onclick=e=>{const b=e.target.closest('button');if(b)memory(+b.dataset.g);};memory(16);
 
 // ========== What to buy ==========
-// Memory in GB, what a model can use of it, speed in GB/s. Prices and facts come from the hardware guide, 2026.
+// Memory in GB, what a model can use of it once there is room for a conversation and the system, speed in GB/s. Prices and facts come from the hardware guide, 2026.
 const SHOP=[
- ['RTX 5060 Ti',16,16,448,2099,'About $2,099 prebuilt','The low-power start. Good for small models.',['Add cards later']],
- ['Used RTX 3090',24,24,936,2500,'About $2,500–3,000 complete','The cheapest way to 24 GB. Add a second one later.',['Add cards later']],
+ ['RTX 5060 Ti',16,14.5,448,2099,'About $2,099 prebuilt','The low-power start. Good for small models.',['Add cards later']],
+ ['Used RTX 3090',24,22,936,2500,'About $2,500–3,000 complete','The cheapest way to 24 GB. Add a second one later.',['Add cards later']],
  ['Strix Halo mini-PC',128,110,256,3050,'$3,000 imported, $4,750 local','Huge memory in a small, quiet box. Slow with big models.',['Travels','Sealed']],
- ['RTX 4090',24,24,1008,4200,'$2,800–3,400 for the card alone','No longer made. Still excellent up to 32B.',['Add cards later']],
- ['Two RTX 3090s',48,48,936,5000,'About $5,000–6,000 complete','The sweet spot for 70B. Hot, loud and power-hungry.',['Upgradeable']],
+ ['RTX 4090',24,22,1008,4200,'$2,800–3,400 for the card alone','No longer made. Still excellent up to 32B.',['Add cards later']],
+ ['Two RTX 3090s',48,44,936,5000,'About $5,000–6,000 complete','The sweet spot for 70B. Hot, loud and power-hungry.',['Upgradeable']],
  ['NVIDIA DGX Spark',128,115,273,6249,'$6,249–7,999','A developer’s box. Plenty of room, modest speed.',['Compact','Sealed']],
- ['Mac Studio M3 Ultra',96,72,819,6999,'$6,999','Silent, with fast shared memory. Your system needs some of it too.',['Compact','Sealed']],
- ['RTX 5090',32,32,1792,7500,'About $7,500–9,000 complete','Very quick up to 32B. Too small for 70B or 120B.',['Add cards later']],
- ['Two RTX 5090s',64,64,1792,13500,'$11,000–13,000 for the cards alone','Quick even at 70B. Needs serious power and cooling.',['Upgradeable']],
- ['RTX PRO 6000',96,96,1792,20500,'$17,999–18,499 for the card alone','Holds nearly anything, and fast.',['Add cards later']]];
-const WANT=[['8B',5,1],['14B',8,1],['32B',20,1],['70B',42,1],['120B, part at a time',70,.065]];
+ ['Mac Studio M3 Ultra',96,68,819,6999,'$6,999','Silent, with fast shared memory. Your system needs some of it too.',['Compact','Sealed']],
+ ['RTX 5090',32,29.5,1792,7500,'About $7,500–9,000 complete','Very quick up to 32B. Too small for 70B or 120B.',['Add cards later']],
+ ['Two RTX 5090s',64,59,1792,13500,'$11,000–13,000 for the cards alone','Quick even at 70B. Needs serious power and cooling.',['Upgradeable']],
+ ['RTX PRO 6000',96,88,1792,20500,'$17,999–18,499 for the card alone','Holds nearly anything, and fast.',['Add cards later']]];
 const quick=(bw,need,part)=>{const t=.7*bw/(need*part);return t>=30?'Feels instant':t>=10?'Comfortable':t>=5?'Slow':'Very slow';};
 const cardsFor=new Map(SHOP.map(m=>{const c=el('article','buyc');c.innerHTML=`<div><h4>${m[0]}</h4><p class="price">${m[5]}</p></div><div class="meter"><span>Memory</span><div><u style="--v:${m[1]/128}"></u><s></s></div><span>${m[1]} GB</span></div><div class="meter"><span>Speed</span><div><u style="--v:${m[3]/1792}"></u></div><span>${m[3].toLocaleString('en')} GB/s</span></div><p>${m[6]}</p><div class="tags"><span class="go1"></span>${m[7].map(t=>`<span>${t}</span>`).join('')}</div>`;return[m,c];}));
-let wanted_=2,allShown=false;
-function shop(first){const[n,need,part]=WANT[wanted_],box=$('#shop'),fit=SHOP.filter(m=>m[2]>=need).sort((a,b)=>a[4]-b[4]),no=SHOP.filter(m=>m[2]<need),cap=innerWidth<861?4:6,show=allShown?fit:fit.slice(0,cap);
-  const was=new Map([...box.children].map(c=>[c,c.getBoundingClientRect()]));box.replaceChildren(...show.map(m=>cardsFor.get(m)));
+const ask={n:32,part:1,bits:4,label:'a model with 32 billion numbers'};let allShown=false,order='';
+function shop(first){const{part}=ask,need=Math.max(1,Math.round(ask.n*(BYTES[ask.bits]||ask.bits/8)*1.2)),box=$('#shop'),fit=SHOP.filter(m=>m[2]>=need).sort((a,b)=>a[4]-b[4]),no=SHOP.filter(m=>m[2]<need),cap=innerWidth<861?4:6,show=allShown?fit:fit.slice(0,cap);
+  const now=show.map(m=>m[0]).join(),moved=now!==order,was=moved?new Map([...box.children].map(c=>[c,c.getBoundingClientRect()])):null;order=now;if(moved)box.replaceChildren(...show.map(m=>cardsFor.get(m)));
   show.forEach(m=>{const c=cardsFor.get(m);c.querySelector('s').style.setProperty('--n',need/128);c.querySelector('.go1').textContent=quick(m[3],need,part);});
-  $('#tally').textContent=`${fit.length} of ${SHOP.length} can hold ${n==='8B'?'an':'a'} ${n.split(',')[0]} model. It needs about ${need} GB, shown in colour.`;$('#more').hidden=fit.length<=cap;$('#more').textContent=allShown?'Show fewer':`Show ${fit.length-cap} more`;$('#small').textContent=no.length?`Too small for this one: ${no.map(m=>m[0]).join(', ')}.`:'';
-  document.querySelectorAll('#want button').forEach((b,i)=>b.setAttribute('aria-pressed',i===wanted_));
+  $('#tally').textContent=(fit.length?`${fit.length} of ${SHOP.length} can hold ${ask.label}.`:`None of these ${SHOP.length} can hold ${ask.label}.`)+` It needs about ${need} GB${fit.length?', shown in colour':need>115?'. Try squeezing it more, or a smaller model':''}.`;$('#more').hidden=fit.length<=cap;$('#more').textContent=allShown?'Show fewer':`Show ${fit.length-cap} more`;$('#small').textContent=no.length&&fit.length?`Too small for this one: ${no.map(m=>m[0]).join(', ')}.`:'';
+  document.querySelectorAll('#squeeze button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===ask.bits));
   // machines that stay slide to their new place; new ones fade in
-  if(first||still)return;for(const c of box.children){const a=was.get(c),b=c.getBoundingClientRect(),ease='cubic-bezier(.22,1,.36,1)';c.getAnimations().forEach(x=>x instanceof CSSTransition||x.cancel());if(a){const x=a.left-b.left,y=a.top-b.top;if(x||y)c.animate([{translate:`${x}px ${y}px`},{translate:'0 0'}],{duration:480,easing:ease});}else c.animate([{opacity:0,scale:.96},{opacity:1,scale:1}],{duration:320,delay:80,easing:ease,fill:'backwards'});}}
-$('#want').innerHTML=WANT.map(w=>`<button>${w[0]}</button>`).join('');$('#want').onclick=e=>{const b=e.target.closest('button');if(!b)return;wanted_=[...e.currentTarget.querySelectorAll('button')].indexOf(b);allShown=false;shop();};$('#more').onclick=()=>{allShown=!allShown;shop();};shop(true);
+  if(first||still||!moved)return;for(const c of box.children){const a=was.get(c),b=c.getBoundingClientRect(),ease='cubic-bezier(.22,1,.36,1)';c.getAnimations().forEach(x=>x instanceof CSSTransition||x.cancel());if(a){const x=a.left-b.left,y=a.top-b.top;if(x||y)c.animate([{translate:`${x}px ${y}px`},{translate:'0 0'}],{duration:480,easing:ease});}else c.animate([{opacity:0,scale:.96},{opacity:1,scale:1}],{duration:320,delay:80,easing:ease,fill:'backwards'});}}
+// a plain number means billions; a full name also tells us the squeeze and how much works at once
+$('#bsize').oninput=e=>{const v=e.target.value.trim(),num=v.match(/^(\d+(?:\.\d+)?)\s*b?$/i),d=num?{n:+num[1],act:+num[1],parts:[]}:parse(v);
+  if(!d.n||d.n>5000){$('#tally').textContent='Type a size like 27, or paste a model’s full name.';return;}
+  const q=d.parts.find(p=>p.k==='quant');if(q)ask.bits=q.bits;ask.n=d.n;ask.part=d.act/d.n;ask.label=num?`a model with ${+d.n} billion numbers`:v;$('#bslide').value=d.n;allShown=false;shop();};
+$('#bslide').oninput=e=>{$('#bsize').value=e.target.value+'B';$('#bsize').oninput({target:$('#bsize')});};
+$('#squeeze').onclick=e=>{const b=e.target.closest('button');if(b){ask.bits=+b.dataset.b;allShown=false;shop();}};$('#more').onclick=()=>{allShown=!allShown;shop();};shop(true);
 
 // ========== One highlight slides between choices ==========
 $('#ram').classList.add('slide');
-for(const[q,on]of[['#want','[aria-pressed=true]'],['#ram','[aria-pressed=true]'],['#menu','[aria-current]']]){const box=$(q),t=el('span','thumb still');t.setAttribute('aria-hidden','true');box.prepend(t);let seen=false;
+for(const[q,on]of[['#squeeze','[aria-pressed=true]'],['#ram','[aria-pressed=true]'],['#menu','[aria-current]']]){const box=$(q),t=el('span','thumb still');t.setAttribute('aria-hidden','true');box.prepend(t);let seen=false;
   const go=anim=>{const b=box.querySelector(on);t.style.opacity=b?1:0;if(!b)return;t.classList.toggle('still',!anim||!seen||still);t.style.width=b.offsetWidth+'px';t.style.height=b.offsetHeight+'px';t.style.transform=`translate(${b.offsetLeft}px,${q==='#menu'?0:b.offsetTop}px)`;seen=true;};
   go();new MutationObserver(()=>go(true)).observe(box,{subtree:true,attributes:true,attributeFilter:['aria-pressed','aria-current']});new ResizeObserver(()=>go()).observe(box);}
 
