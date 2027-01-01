@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My AI Learning Journey</title>
 
-    <!-- Fonts: Fraunces (display) + Work Sans (body) + Brand fonts for quadrant -->
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400,0;9..144,700,0;9..144,900,0&family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Poppins:wght@500;600;700&family=Nunito:wght@600;700&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+    <!-- Fonts: Excalifont (titles) + Nunito Sans (everything else) -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
 
     <style>
         /* ===========================================
            CSS CUSTOM PROPERTIES (THEME)
-           Dark Botanical + Fraunces Editorial
+           Ink notebook
            =========================================== */
         :root {
             --bg-primary: #ffffff;
@@ -23,8 +23,8 @@
             --accent-gold: #7a6120;
             --accent-rust: #b04426;
 
-            --font-display: 'Fraunces', serif;
-            --font-body: 'Work Sans', sans-serif;
+            --font-display: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
+            --font-body: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
 
             --title-size: clamp(2rem, 6vw, 5rem);
             --h2-size: clamp(1.5rem, 4vw, 3rem);
@@ -957,7 +957,12 @@
         .editing-active .cursor-dot,
         .editing-active .cursor-ring,
         .editing-active .cursor-trail { display: none; }
-    </style>
+    
+/* Titles in the library's hand lettering. It has one weight and no italic, so neither is faked. */
+@font-face{font-family:Excalifont;src:url(../assets/fonts/excalifont.woff2);font-display:swap}
+h1,h2,h1 *,h2 *{font-family:Excalifont,'Comic Sans MS',cursive !important;font-weight:400 !important;font-style:normal !important;letter-spacing:0 !important;font-synthesis:none;text-transform:none !important}
+h1{line-height:1.12 !important}h2{line-height:1.2 !important}
+</style>
 </head>
 <body>
 
@@ -1144,93 +1149,93 @@
                     <!-- Top-Left: Zero-Code App Builders -->
                     <a class="scatter-tool" href="https://lovable.dev" target="_blank" style="left:8%;top:10%;">
                         <img class="logo" src="https://www.google.com/s2/favicons?domain=lovable.dev&sz=64" alt="Lovable">
-                        <span style="font-family:'Nunito',sans-serif;color:#c4304e;">Lovable</span>
+                        <span style="font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;color:#c4304e;">Lovable</span>
                         <span class="tooltip">Build full-stack apps with natural language. No coding needed.</span>
                     </a>
                     <a class="scatter-tool" href="https://bolt.new" target="_blank" style="left:3%;top:24%;">
                         <img class="logo" src="https://www.google.com/s2/favicons?domain=bolt.new&sz=64" alt="Bolt">
-                        <span style="font-family:'Space Grotesk',sans-serif;color:#2a1d2e;font-weight:700;">bolt</span>
+                        <span style="font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;color:#2a1d2e;font-weight:700;">bolt</span>
                         <span class="tooltip">AI-powered full-stack web app builder by StackBlitz.</span>
                     </a>
                     <a class="scatter-tool" href="https://base44.com" target="_blank" style="left:16%;top:30%;">
                         <img class="logo" src="https://www.google.com/s2/favicons?domain=base44.com&sz=64" alt="Base 44">
-                        <span style="font-family:'DM Sans',sans-serif;color:#a85a04;font-weight:700;">Base 44</span>
+                        <span style="font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;color:#a85a04;font-weight:700;">Base 44</span>
                         <span class="tooltip">Turn ideas into apps with AI. Zero coding required.</span>
                     </a>
                     <a class="scatter-tool" href="https://replit.com" target="_blank" style="left:28%;top:38%;">
                         <img class="logo" src="https://www.google.com/s2/favicons?domain=replit.com&sz=64" alt="Replit">
-                        <span style="font-family:'DM Sans',sans-serif;color:#bf4408;font-weight:700;">Replit</span>
+                        <span style="font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;color:#bf4408;font-weight:700;">Replit</span>
                         <span class="tooltip">Browser IDE with AI agent. Some coding helps but not required.</span>
                     </a>
 
                     <!-- Top-Right: AI-Powered Development (zigzag layout, starts below label) -->
                     <a class="scatter-tool" href="https://docs.anthropic.com/en/docs/claude-code" target="_blank" style="right:2%;top:6%;">
                         <img class="logo" src="https://www.google.com/s2/favicons?domain=anthropic.com&sz=64" alt="Anthropic">
-                        <span style="font-family:'Inter',sans-serif;color:#a3532a;font-weight:700;">Claude Code</span>
+                        <span style="font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;color:#a3532a;font-weight:700;">Claude Code</span>
                         <span class="tooltip">Anthropic's agentic terminal CLI. Writes, edits &amp; runs code autonomously.</span>
                     </a>
                     <a class="scatter-tool" href="https://openai.com/index/introducing-codex/" target="_blank" style="right:18%;top:13%;">
                         <img class="logo" src="https://www.google.com/s2/favicons?domain=openai.com&sz=64" alt="OpenAI">
-                        <span style="font-family:'Inter',sans-serif;color:#0b7a5e;font-weight:700;">Codex</span>
+                        <span style="font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;color:#0b7a5e;font-weight:700;">Codex</span>
                         <span class="tooltip">OpenAI's terminal coding agent. Cloud-sandboxed, autonomous execution.</span>
                     </a>
                     <a class="scatter-tool" href="https://cursor.com" target="_blank" style="right:2%;top:20%;">
                         <img class="logo" src="https://www.google.com/s2/favicons?domain=cursor.com&sz=64" alt="Cursor">
-                        <span style="font-family:'Inter',sans-serif;color:#bd3c00;font-weight:600;">Cursor</span>
+                        <span style="font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;color:#bd3c00;font-weight:600;">Cursor</span>
                         <span class="tooltip">AI-first code editor. Full codebase context &amp; inline edits.</span>
                     </a>
                     <a class="scatter-tool" href="https://github.com/google-gemini/gemini-cli" target="_blank" style="right:16%;top:27%;">
                         <img class="logo" src="https://www.google.com/s2/favicons?domain=gemini.google.com&sz=64" alt="Gemini">
-                        <span style="font-family:'Poppins',sans-serif;color:#2a64c8;font-weight:600;">Gemini CLI</span>
+                        <span style="font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;color:#2a64c8;font-weight:600;">Gemini CLI</span>
                         <span class="tooltip">Google's terminal AI agent. Powered by Gemini, open source.</span>
                     </a>
                     <a class="scatter-tool" href="https://antigravity.google" target="_blank" style="right:16%;top:34%;">
                         <img class="logo" src="https://www.google.com/s2/favicons?domain=antigravity.google&sz=64" alt="Antigravity">
-                        <span style="font-family:'Poppins',sans-serif;color:#1f64a6;font-weight:600;">Antigravity</span>
+                        <span style="font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;color:#1f64a6;font-weight:600;">Antigravity</span>
                         <span class="tooltip">Google's agentic IDE. Multi-agent collaboration for full-stack dev.</span>
                     </a>
                     <a class="scatter-tool" href="https://github.com/features/copilot" target="_blank" style="right:2%;top:41%;">
                         <img class="logo" src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt="GitHub">
-                        <span style="font-family:'Inter',sans-serif;color:#2a1d2e;font-weight:600;">GitHub Copilot</span>
+                        <span style="font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;color:#2a1d2e;font-weight:600;">GitHub Copilot</span>
                         <span class="tooltip">AI pair-programmer. Autocomplete, chat &amp; agent mode.</span>
                     </a>
 
                     <!-- Bottom-Left: Design - no code -->
                     <a class="scatter-tool" href="https://figma.com" target="_blank" style="left:3%;top:58%;">
                         <img class="logo" src="https://www.google.com/s2/favicons?domain=figma.com&sz=64" alt="Figma">
-                        <span style="font-family:'Inter',sans-serif;color:#7c3fd1;font-weight:700;">Figma Make</span>
+                        <span style="font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;color:#7c3fd1;font-weight:700;">Figma Make</span>
                         <span class="tooltip">AI design-to-code in Figma. Generates production layouts visually.</span>
                     </a>
                     <a class="scatter-tool" href="https://framer.com" target="_blank" style="left:14%;top:66%;">
                         <img class="logo" src="https://www.google.com/s2/favicons?domain=framer.com&sz=64" alt="Framer">
-                        <span style="font-family:'Inter',sans-serif;color:#2f5fc9;font-weight:700;">Framer</span>
+                        <span style="font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;color:#2f5fc9;font-weight:700;">Framer</span>
                         <span class="tooltip">Design &amp; publish production websites visually. No code.</span>
                     </a>
                     <a class="scatter-tool" href="https://aistudio.google.com" target="_blank" style="left:24%;top:76%;">
                         <img class="logo" src="https://www.google.com/s2/favicons?domain=aistudio.google.com&sz=64" alt="Google AI Studio">
-                        <span style="font-family:'Poppins',sans-serif;color:#1f64a6;font-weight:600;">Google AI Studio</span>
+                        <span style="font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;color:#1f64a6;font-weight:600;">Google AI Studio</span>
                         <span class="tooltip">Prototype with Gemini. Multimodal AI playground by Google.</span>
                     </a>
 
                     <!-- Bottom-Right: AI UI / Prototyping with code -->
                     <a class="scatter-tool" href="https://v0.dev" target="_blank" style="right:16%;top:58%;">
                         <img class="logo" src="https://www.google.com/s2/favicons?domain=v0.dev&sz=64" alt="v0">
-                        <span style="font-family:'Inter',sans-serif;color:#2a1d2e;font-weight:700;">v0</span>
+                        <span style="font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;color:#2a1d2e;font-weight:700;">v0</span>
                         <span class="tooltip">Vercel's AI UI generator. Prompt to React + shadcn/ui components.</span>
                     </a>
                     <a class="scatter-tool" href="https://firebase.google.com" target="_blank" style="right:2%;top:64%;">
                         <img class="logo" src="https://www.google.com/s2/favicons?domain=firebase.google.com&sz=64" alt="Firebase">
-                        <span style="font-family:'Poppins',sans-serif;color:#9a6100;font-weight:600;">Firebase</span>
+                        <span style="font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;color:#9a6100;font-weight:600;">Firebase</span>
                         <span class="tooltip">Google's app platform. Auth, Firestore, hosting — low-code backend.</span>
                     </a>
                     <a class="scatter-tool" href="https://vercel.com" target="_blank" style="right:8%;top:76%;">
                         <img class="logo" src="https://www.google.com/s2/favicons?domain=vercel.com&sz=64" alt="Vercel">
-                        <span style="font-family:'Inter',sans-serif;color:#2a1d2e;font-weight:700;">Vercel</span>
+                        <span style="font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;color:#2a1d2e;font-weight:700;">Vercel</span>
                         <span class="tooltip">Frontend cloud. Deploy instantly &amp; preview UI iterations.</span>
                     </a>
                     <a class="scatter-tool" href="https://storybook.js.org" target="_blank" style="right:22%;top:82%;">
                         <img class="logo" src="https://www.google.com/s2/favicons?domain=storybook.js.org&sz=64" alt="Storybook">
-                        <span style="font-family:'Nunito',sans-serif;color:#c42260;font-weight:700;">Storybook</span>
+                        <span style="font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;color:#c42260;font-weight:700;">Storybook</span>
                         <span class="tooltip">Component-level UI prototyping &amp; testing for developers.</span>
                     </a>
                 </div>

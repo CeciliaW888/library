@@ -6,7 +6,7 @@
 <title>Web Scraping: A Field Guide, Edition II</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #f5f0eb;
@@ -29,7 +29,7 @@
   html { scroll-behavior: smooth; }
   html, body { background: var(--bg); color: var(--ink); }
   body {
-    font-family: 'Inter', -apple-system, sans-serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 16px;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
@@ -57,7 +57,7 @@
     gap: 16px; flex-wrap: wrap;
   }
   .imprint, .vol {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px; color: var(--muted);
   }
   .vol span { color: var(--rust-deep); }
@@ -85,7 +85,7 @@
     position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
     background: var(--ink); color: var(--paper);
     padding: 3px 10px; font-size: 14px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     white-space: nowrap; opacity: 0; pointer-events: none;
     transition: opacity 200ms;
   }
@@ -98,7 +98,7 @@
     padding: 56px 0 48px;
   }
   .hero h1 {
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-weight: 400;
     font-variation-settings: 'SOFT' 0, 'opsz' 144;
     font-size: clamp(52px, 9vw, 120px);
@@ -112,7 +112,7 @@
     color: var(--rust-deep);
   }
   .hero .standfirst {
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-weight: 300;
     font-size: clamp(18px, 2.4vw, 24px);
     line-height: 1.45;
@@ -124,7 +124,7 @@
     display: flex; gap: 32px; flex-wrap: wrap;
     border-top: 1px solid var(--rule);
     padding-top: 18px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px; color: var(--muted);
   }
   .hero-meta strong { color: var(--ink); font-weight: 500; }
@@ -137,12 +137,12 @@
     border-left: 5px solid var(--rust);
   }
   .read-path h4 { font-weight: 600;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 15px; color: var(--rust-deep);
     margin-bottom: 10px;
   }
   .read-path p {
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-weight: 400; font-size: 17px;
     color: var(--ink-soft);
     max-width: 720px;
@@ -151,14 +151,14 @@
   /* ============ SECTION FRAMING ============ */
   section { padding: 72px 0; border-bottom: 1px solid var(--rule); }
   .sec-label { font-weight: 600;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 15px; color: var(--rust-deep);
     margin-bottom: 12px;
     display: flex; align-items: center; gap: 12px;
   }
   .sec-label::before { content: ''; width: 32px; height: 1px; background: var(--rust); }
   h2 {
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-weight: 400;
     font-variation-settings: 'SOFT' 30, 'opsz' 96;
     font-size: clamp(34px, 5vw, 58px);
@@ -169,7 +169,7 @@
   }
   h2 em { font-style: italic; color: var(--rust-deep); }
   .lead {
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-weight: 300; font-size: 19px;
     line-height: 1.5;
     color: var(--ink-soft);
@@ -177,7 +177,7 @@
     margin-bottom: 36px;
   }
   h3 {
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-weight: 500; font-size: 26px;
     line-height: 1.15; margin-bottom: 12px;
   }
@@ -216,11 +216,11 @@
   .stage.active .stage-name { color: #fff; }
   .stage.active .stage-hint { color: #fff; }
   .stage-num {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px; color: var(--rust-deep); margin-bottom: 8px;
   }
   .stage-name {
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-weight: 500; font-size: 17px;
     margin-bottom: 6px;
   }
@@ -234,19 +234,19 @@
     min-height: 180px;
   }
   .pipeline-detail h4 {
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-weight: 500; font-size: 22px;
     margin-bottom: 8px;
   }
   .pipeline-detail .detail-desc {
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-weight: 300; font-size: 16px;
     color: var(--ink-soft);
     margin-bottom: 16px;
   }
   .tool-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px;
     background: var(--bg);
     border: 1px solid var(--rule);
@@ -283,7 +283,7 @@
     border-top: 1px dashed var(--rule);
   }
   .legend-item h5 { font-weight: 600;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px; color: var(--rust-deep);
     margin-bottom: 6px;
   }
@@ -301,7 +301,7 @@
     border: 1px solid var(--ink);
     padding: 20px 24px;
     margin-bottom: 28px;
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 16.5px;
     line-height: 1.55;
     color: var(--ink-soft);
@@ -324,7 +324,7 @@
     background: var(--bg-deep);
   }
   .tier-tag {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px;
     color: #fff;
     background: var(--rust-fill);
@@ -333,20 +333,20 @@
   }
   .tier-tag.tag-4 { background: var(--rust-fill); }
   .tier-head h3 {
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-weight: 500;
     font-size: 24px;
     margin-bottom: 2px;
   }
   .tier-head .tagline {
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-style: italic;
     font-weight: 300;
     color: var(--rust-deep);
     font-size: 16px;
   }
   .tier-meta {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px;
     color: var(--muted);
     text-align: right;
@@ -378,7 +378,7 @@
   .when-list.not li::before { content: '✕'; color: var(--muted); }
 
   .when-list-label { font-weight: 600;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px;
     color: var(--rust-deep);
     margin-bottom: 4px;
@@ -388,7 +388,7 @@
   .when-list-label.muted { color: var(--muted); }
 
   .top-picks { font-weight: 600;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px;
     color: var(--rust-deep);
     margin-bottom: 10px;
@@ -405,7 +405,7 @@
   }
   .pick:last-child { border-bottom: none; }
   .pick-name {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-weight: 500;
     color: var(--rust-deep);
     font-size: 15px;
@@ -438,7 +438,7 @@
     background: transparent;
     border: 1px solid var(--rule);
     color: var(--ink-soft);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px;
     padding: 3px 10px;
     cursor: pointer;
@@ -484,12 +484,12 @@
     column-gap: 16px; margin-bottom: 10px;
   }
   .comp-side {
-    font-family: 'JetBrains Mono', monospace; font-size: 14px;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif; font-size: 14px;
     color: var(--muted); text-align: right; padding-top: 14px;
   }
   .comp-box { padding: 12px 20px 14px; border: 1px solid transparent; color: #fff; }
-  .comp-box strong { display: block; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; margin-bottom: 2px; }
-  .comp-box span { font-family: 'Fraunces', serif; font-style: italic; font-size: 17px; line-height: 1.4; }
+  .comp-box strong { display: block; font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+  .comp-box span { font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif; font-style: italic; font-size: 17px; line-height: 1.4; }
   .comp-box.task { background: var(--rust-fill); }
   .comp-box.agent { background: #85472a; }
   .comp-box.auto { background: #4a7c59; }
@@ -513,7 +513,7 @@
   }
   .comp-caption {
     margin-top: 18px;
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-style: italic;
     font-weight: 300;
     font-size: 16px;
@@ -529,12 +529,12 @@
     margin-top: 24px;
   }
   .flow-q {
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-weight: 400; font-size: 22px;
     line-height: 1.3; margin-bottom: 18px;
   }
   .flow-q .q-num {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px; color: var(--rust-deep);
     display: block; margin-bottom: 6px;
   }
@@ -551,7 +551,7 @@
     padding: 14px 18px;
     text-align: left;
     cursor: pointer;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 16px;
     color: var(--ink);
     transition: all 140ms;
@@ -563,7 +563,7 @@
     border-color: var(--rust);
   }
   .flow-opt .opt-letter {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px; color: var(--rust-deep);
     margin-right: 10px;
   }
@@ -582,14 +582,14 @@
     border-top: 2px solid var(--rust);
   }
   .flow-result h4 {
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-weight: 400; font-style: italic;
     font-size: 16px;
     color: var(--muted);
     margin-bottom: 12px;
   }
   .flow-result .reco {
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-weight: 500;
     font-variation-settings: 'SOFT' 30;
     font-size: 30px;
@@ -598,7 +598,7 @@
   }
   .flow-result .reco em { font-style: italic; color: var(--rust-deep); }
   .flow-result .stack {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 16px;
     line-height: 1.8;
     color: var(--ink-soft);
@@ -613,7 +613,7 @@
     border: 1px solid var(--rule);
     color: var(--ink);
     padding: 10px 18px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px;
     cursor: pointer;
     margin-top: 18px;
@@ -634,21 +634,21 @@
   .gotcha:hover { background: rgba(181,78,31,0.03); }
   .gotcha:last-child { border-bottom: 1px solid var(--rule); }
   .gotcha-num {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px;
     color: var(--rust-deep);
     padding-top: 2px;
   }
   .gotcha-num::before { content: 'Trap'; display: block; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
   .gotcha h4 {
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-weight: 500;
     font-size: 20px;
     line-height: 1.2;
     margin-bottom: 6px;
   }
   .gotcha .symptom {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px;
     color: var(--muted);
     margin-bottom: 10px;
@@ -681,7 +681,7 @@
     border-top: 4px double var(--ink);
   }
   footer .marque {
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-style: italic;
     font-variation-settings: 'SOFT' 100;
     font-size: 24px;
@@ -689,7 +689,7 @@
     margin-bottom: 8px;
   }
   footer .col {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px;
     color: var(--muted);
   }
@@ -698,7 +698,7 @@
     border-left: 3px solid var(--rust);
     padding: 10px 0 10px 18px;
     margin: 20px 0;
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-style: italic;
     font-size: 17px;
     color: var(--ink-soft);
@@ -716,7 +716,7 @@
   }
 
   .concept-h { font-weight: 600;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px;
     color: var(--rust-deep);
     margin-bottom: 10px;
@@ -731,7 +731,7 @@
     margin-top: 4px;
   }
   .ref-table th {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px;
     color: var(--muted);
     text-align: left;
@@ -746,7 +746,7 @@
     color: var(--ink-soft);
   }
   .ref-table td:first-child {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px;
     color: var(--rust-deep);
     white-space: nowrap;
@@ -760,11 +760,11 @@
   }
   .hl-step {
     display: flex; align-items: center; gap: 6px;
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 16px; color: var(--ink);
   }
   .hl-n {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px; color: var(--rust-deep);
   }
   .hl-arr { color: var(--muted); font-size: 14px; }
@@ -779,18 +779,18 @@
     margin: 24px 0 28px;
   }
   .po-label {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px;
     color: var(--muted);
     margin-right: 12px; flex: 0 0 auto;
   }
   .po-step {
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 16px; color: var(--ink);
     flex: 0 0 auto;
   }
   .po-step .po-n {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px; color: var(--rust-deep); margin-right: 5px;
   }
   .po-arr { color: var(--muted); margin: 0 6px; }
@@ -811,17 +811,17 @@
     gap: 5px; text-align: center;
   }
   .step-try {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px;
     color: #fff;
   }
   .step-n {
-    font-family: 'Fraunces', serif;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 36px; font-weight: 300;
     line-height: 1; color: var(--paper);
   }
   .step-badge {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px; color: #fff;
     border: 1px solid rgba(255,255,255,0.4);
     padding: 2px 5px; margin-top: 3px;
@@ -829,7 +829,7 @@
   .step-body { padding: 22px 28px; }
   .step-body h3 { font-size: 22px; margin-bottom: 4px; }
   .step-why {
-    font-family: 'Fraunces', serif; font-weight: 300;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif; font-weight: 300;
     font-size: 17px; color: var(--ink-soft);
     line-height: 1.5; margin-bottom: 18px; max-width: 660px;
   }
@@ -861,19 +861,19 @@
     border-bottom: 1px solid var(--rule);
   }
   .lm-shortcut-label {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px; color: var(--rust-deep);
     margin-bottom: 3px;
   }
   .lm-shortcut-title {
-    font-family: 'Fraunces', serif; font-size: 16px;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif; font-size: 16px;
     font-weight: 500; margin-bottom: 3px;
   }
   .lm-shortcut-note { font-size: 16px; color: var(--muted); }
   .lm-shortcut-tools { display: flex; flex-wrap: wrap; gap: 6px; }
   .lm-divider {
     text-align: center; padding: 8px 24px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px; color: var(--muted);
     border-bottom: 1px solid var(--rule);
     background: var(--bg-deep);
@@ -891,12 +891,12 @@
     display: flex; flex-direction: column; justify-content: center; gap: 3px;
   }
   .lm-tag {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px;
   }
   .lm-tag.req { color: var(--rust-deep); }
   .lm-tag.opt { color: var(--muted); }
-  .lm-name { font-family: 'Fraunces', serif; font-weight: 500; font-size: 16px; }
+  .lm-name { font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif; font-weight: 500; font-size: 16px; }
   .lm-pick { font-size: 14px; color: var(--muted); margin-top: 2px; }
   .lm-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
   .lm-body-split {
@@ -906,19 +906,19 @@
   }
   .lm-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .lm-tool {
-    font-family: 'JetBrains Mono', monospace; font-size: 14px;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif; font-size: 14px;
     background: var(--bg); border: 1px solid var(--rule);
     padding: 4px 10px; color: var(--ink);
   }
   .lm-tool.accent { border-color: var(--rust); color: var(--rust-deep); background: rgba(181,78,31,0.05); }
   .lm-or {
-    text-align: center; font-family: 'JetBrains Mono', monospace;
+    text-align: center; font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px; color: var(--muted);
   }
   .lm-note { font-size: 16px; color: var(--muted); line-height: 1.4; }
   .lm-connector {
     text-align: center; padding: 6px 24px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px; color: var(--muted);
     background: var(--bg-deep); border-bottom: 1px solid var(--rule);
   }
@@ -934,16 +934,16 @@
     padding: 11px 16px; display: flex; align-items: baseline; gap: 10px;
   }
   .recipe-letter {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif;
     font-size: 14px; color: #fff;
   }
-  .recipe-name { font-family: 'Fraunces', serif; font-weight: 500; font-size: 16px; }
+  .recipe-name { font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif; font-weight: 500; font-size: 16px; }
   .recipe-body { padding: 14px 16px; }
   .recipe-when { font-size: 16px; color: var(--muted); margin-bottom: 12px; line-height: 1.45; }
   .recipe-layers { display: flex; flex-direction: column; gap: 5px; }
   .recipe-layer { display: flex; align-items: baseline; gap: 10px; font-size: 16px; }
   .rl-name {
-    font-family: 'JetBrains Mono', monospace; font-size: 14px;
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif; font-size: 14px;
     color: var(--rust-deep);
     width: 110px; flex: 0 0 110px;
   }
@@ -965,11 +965,11 @@
   .dt-step { padding: 14px 18px; border-left: 3px solid var(--rust); border-bottom: 1px solid var(--border-light); }
   .dt-step:last-child { border-bottom: none; }
   .dt-q { font-weight: 500; color: var(--ink); display: flex; align-items: baseline; gap: 10px; }
-  .dt-num { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--rust-deep);
+  .dt-num { font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif; font-size: 14px; color: var(--rust-deep);
     border: 1px solid var(--rule); border-radius: 5px; padding: 1px 7px; }
   .dt-out { margin-top: 6px; padding-left: 30px; color: var(--ink-soft); }
   .dt-out strong { color: var(--ink); }
-  .dt-tag { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--muted); margin-left: 10px; }
+  .dt-tag { font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif; font-size: 14px; color: var(--muted); margin-left: 10px; }
   .dt-tag.cheap { color: var(--moss); }
   .dt-tag.last { color: var(--rust-deep); }
   .dt-esc { margin-top: 6px; padding-left: 30px; font-size: 16px; color: var(--muted); }
@@ -978,21 +978,21 @@
     border-radius: 12px; padding: 16px 18px; }
   .cluster.build { border-top: 3px solid var(--moss); }
   .cluster.buy { border-top: 3px solid var(--rust); }
-  .cluster-h { font-family: 'Fraunces', serif; font-size: 17px; color: var(--ink);
+  .cluster-h { font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif; font-size: 17px; color: var(--ink);
     display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .cluster-h span { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--muted); }
+  .cluster-h span { font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif; font-size: 14px; color: var(--muted); }
   .cluster-items { margin-top: 8px; color: var(--ink-soft); font-size: 16px; }
-  .role-label { font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: var(--rust-deep); margin: 0 0 8px; }
+  .role-label { font-weight: 600; font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif; font-size: 15px; color: var(--rust-deep); margin: 0 0 8px; }
   .summary-table { width: 100%; border-collapse: collapse; margin: 0 0 8px; background: var(--paper);
     border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; font-size: 16px; }
   .summary-table th, .summary-table td { text-align: left; padding: 10px 14px;
     border-bottom: 1px solid var(--border-light); }
-  .summary-table thead th { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--muted); background: var(--hover); }
+  .summary-table thead th { font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif; font-size: 14px; color: var(--muted); background: var(--hover); }
   .summary-table tbody tr:last-child td { border-bottom: none; }
   .summary-table td:first-child { font-weight: 500; color: var(--ink); }
   details.map-fold, details.tool-ref { margin: 8px 0 0; }
   details.map-fold > summary, details.tool-ref > summary {
-    font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--rust-deep); cursor: pointer; padding: 10px 0; list-style: none; }
+    font-family: 'Nunito Sans','PingFang SC',system-ui,sans-serif; font-size: 14px; color: var(--rust-deep); cursor: pointer; padding: 10px 0; list-style: none; }
   details.map-fold > summary::-webkit-details-marker,
   details.tool-ref > summary::-webkit-details-marker { display: none; }
   details.map-fold > summary::before, details.tool-ref > summary::before { content: '▸ '; color: var(--rust-deep); }
@@ -1031,6 +1031,11 @@
     .dt-tag { margin-left: 0; display: block; }
     .priority-order { padding: 14px 16px; }
   }
+
+/* Titles in the library's hand lettering. It has one weight and no italic, so neither is faked. */
+@font-face{font-family:Excalifont;src:url(../assets/fonts/excalifont.woff2);font-display:swap}
+h1,h2,h1 *,h2 *{font-family:Excalifont,'Comic Sans MS',cursive !important;font-weight:400 !important;font-style:normal !important;letter-spacing:0 !important;font-synthesis:none;text-transform:none !important}
+h1{line-height:1.12 !important}h2{line-height:1.2 !important}
 </style>
 </head>
 <body>
@@ -1113,7 +1118,7 @@
     <p class="lead">Before picking a library, locate yourself in three dimensions. Every meaningful scraping decision is a point in this space — and most "should I use X or Y?" debates are arguments about the wrong axis.</p>
 
     <div class="geometry">
-      <svg class="wide" viewBox="0 0 800 388" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace" font-size="14" role="img" aria-label="Tool categories placed by data location and anti-bot pressure">
+      <svg class="wide" viewBox="0 0 800 388" xmlns="http://www.w3.org/2000/svg" font-family="Nunito Sans, sans-serif" font-size="14" role="img" aria-label="Tool categories placed by data location and anti-bot pressure">
         <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#67615b"/></marker></defs>
         <line x1="110" y1="324" x2="785" y2="324" stroke="#2d2d2d" stroke-width="1.5"/>
         <line x1="110" y1="324" x2="110" y2="44" stroke="#2d2d2d" stroke-width="1.5"/>
@@ -1147,7 +1152,7 @@
         <path d="M 200 238 Q 205 205 294 205" fill="none" stroke="#67615b" marker-end="url(#arrow)"/>
         <path d="M 440 166 Q 440 152 462 144" fill="none" stroke="#67615b" marker-end="url(#arrow)"/>
       </svg>
-      <svg class="narrow" viewBox="0 0 300 480" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace" font-size="14" role="img" aria-label="Tool categories placed by data location and anti-bot pressure">
+      <svg class="narrow" viewBox="0 0 300 480" xmlns="http://www.w3.org/2000/svg" font-family="Nunito Sans, sans-serif" font-size="14" role="img" aria-label="Tool categories placed by data location and anti-bot pressure">
         <defs><marker id="arrow-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#67615b"/></marker></defs>
         <line x1="28" y1="404" x2="294" y2="404" stroke="#2d2d2d" stroke-width="1.5"/>
         <line x1="28" y1="404" x2="28" y2="32" stroke="#2d2d2d" stroke-width="1.5"/>

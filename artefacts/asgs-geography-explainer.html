@@ -6,7 +6,7 @@
 <title>Australian Geography Units — ABS ASGS & friends</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f7fafc; --bg-2:#ffffff; --surface:#ffffff; --surface-2:#eaf2f6;
@@ -20,20 +20,20 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font-family:'Inter',system-ui,sans-serif;background:
+  font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;background:
     radial-gradient(1200px 600px at 80% -10%, #dcedf5 0%, transparent 60%),
     radial-gradient(900px 500px at -10% 20%, #eef5f1 0%, transparent 55%),
     var(--bg);
   color:var(--text);line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased;
 }
 .wrap{max-width:1180px;margin:0 auto;padding:38px 22px 90px}
-.mono{font-family:'JetBrains Mono',monospace}
+.mono{font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif}
 
 /* Header */
 header{margin-bottom:30px}
-.kicker{font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.22em;
+.kicker{font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;font-size:.74rem;letter-spacing:.22em;
   text-transform:uppercase;color:var(--accent);margin-bottom:12px}
-h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2rem,4.4vw,3.1rem);
+h1{font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;font-weight:600;font-size:clamp(2rem,4.4vw,3.1rem);
   line-height:1.06;letter-spacing:-.01em;margin-bottom:14px}
 h1 em{font-style:italic;color:var(--brass)}
 .lede{font-size:1.06rem;color:var(--muted);max-width:760px}
@@ -59,7 +59,7 @@ h1 em{font-style:italic;color:var(--brass)}
 /* Generic card */
 .card{background:linear-gradient(180deg,var(--surface),var(--bg-2));
   border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
-.section-title{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:600;margin-bottom:6px}
+.section-title{font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;font-size:1.5rem;font-weight:600;margin-bottom:6px}
 .section-sub{color:var(--muted);margin-bottom:20px;max-width:780px}
 
 /* ---- MAIN STRUCTURE: ladder + detail ---- */
@@ -76,23 +76,23 @@ h1 em{font-style:italic;color:var(--brass)}
 .rung .swatch{width:14px;height:42px;border-radius:6px;background:var(--lc);flex:0 0 auto}
 .rung .rinfo{flex:1;min-width:0}
 .rung .rname{font-weight:600;font-size:.98rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.rung .rabbr{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--faint);
+.rung .rabbr{font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;font-size:.72rem;color:var(--faint);
   border:1px solid var(--border);border-radius:5px;padding:1px 6px}
 .rung .rmeta{font-size:.8rem;color:var(--muted);margin-top:2px}
 .rung .bar{height:6px;border-radius:4px;background:var(--lc);margin-top:7px;opacity:.85}
-.rung .nest-pill{font-size:.66rem;font-family:'JetBrains Mono',monospace;color:var(--faint)}
+.rung .nest-pill{font-size:.66rem;font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;color:var(--faint)}
 
 .detail{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;
   padding:22px;align-self:start;position:sticky;top:18px;min-height:340px}
-.detail .dtag{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;
+.detail .dtag{display:inline-flex;align-items:center;gap:8px;font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;
   font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dc);
   border:1px solid var(--dc);border-radius:20px;padding:4px 11px;margin-bottom:14px}
-.detail h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.7rem;margin-bottom:4px}
+.detail h3{font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;font-weight:600;font-size:1.7rem;margin-bottom:4px}
 .detail .dsmall{color:var(--muted);font-size:.9rem;margin-bottom:18px}
 .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
 .stat{background:var(--bg-2);border:1px solid var(--border);border-radius:10px;padding:11px 13px}
 .stat .k{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);margin-bottom:3px}
-.stat .v{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:1.05rem;color:var(--text)}
+.stat .v{font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;font-weight:600;font-size:1.05rem;color:var(--text)}
 .detail .ddesc{color:var(--text);font-size:.95rem;margin-bottom:14px}
 .detail .dnote{background:rgba(70,194,168,.08);border-left:3px solid var(--accent);
   border-radius:0 8px 8px 0;padding:10px 13px;font-size:.86rem;color:var(--muted)}
@@ -102,7 +102,7 @@ h1 em{font-style:italic;color:var(--brass)}
 .nest-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
   background:var(--surface);border:1px dashed var(--border-strong);border-radius:12px;
   padding:12px 16px;margin-top:18px;font-size:.86rem;color:var(--muted)}
-.nest-banner .chain{font-family:'JetBrains Mono',monospace;color:var(--accent-2);font-size:.8rem}
+.nest-banner .chain{font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;color:var(--accent-2);font-size:.8rem}
 
 /* ---- card grids (non-abs / other) ---- */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:16px}
@@ -111,13 +111,13 @@ h1 em{font-style:italic;color:var(--brass)}
 .unit:hover{border-color:var(--border-strong);transform:translateY(-3px);box-shadow:var(--shadow)}
 .unit .utop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
 .unit .uname{font-weight:600;font-size:1.02rem}
-.unit .uabbr{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--bg);
+.unit .uabbr{font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;font-size:.7rem;color:var(--bg);
   background:var(--uc,#1f64a6);border-radius:6px;padding:2px 7px;font-weight:600}
-.unit .ucount{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--muted);margin-bottom:8px}
+.unit .ucount{font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;font-size:.78rem;color:var(--muted);margin-bottom:8px}
 .unit .udesc{font-size:.88rem;color:var(--muted)}
 .unit .ufoot{margin-top:11px;padding-top:10px;border-top:1px solid var(--border);
   font-size:.78rem;display:flex;align-items:center;gap:7px}
-.pill{font-size:.68rem;font-family:'JetBrains Mono',monospace;padding:2px 8px;border-radius:20px;font-weight:600}
+.pill{font-size:.68rem;font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;padding:2px 8px;border-radius:20px;font-weight:600}
 .pill.yes{background:rgba(123,211,137,.14);color:#1f6b38;border:1px solid rgba(123,211,137,.3)}
 .pill.no{background:rgba(232,113,109,.13);color:#a3302a;border:1px solid rgba(232,113,109,.3)}
 
@@ -125,7 +125,7 @@ h1 em{font-style:italic;color:var(--brass)}
 .tbl{width:100%;border-collapse:collapse;margin-top:6px;font-size:.9rem}
 .tbl th,.tbl td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--border)}
 .tbl th{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);font-weight:600}
-.tbl td.mono{font-family:'JetBrains Mono',monospace;color:var(--accent-2)}
+.tbl td.mono{font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;color:var(--accent-2)}
 .tbl tr:hover td{background:var(--surface)}
 
 /* remoteness ramp */
@@ -142,7 +142,7 @@ h1 em{font-style:italic;color:var(--brass)}
   background:linear-gradient(180deg,rgba(216,166,87,.09),rgba(216,166,87,.03));
   border:1px solid rgba(216,166,87,.3);border-radius:14px;padding:18px 20px}
 .callout .ico{font-size:1.5rem;line-height:1}
-.callout h4{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:600;margin-bottom:5px;color:var(--brass)}
+.callout h4{font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;font-size:1.15rem;font-weight:600;margin-bottom:5px;color:var(--brass)}
 .callout p{font-size:.92rem;color:var(--muted)}
 .callout p b{color:var(--text)}
 
@@ -152,7 +152,7 @@ footer a{color:var(--accent-2);text-decoration:none}
 .tip{position:relative;border-bottom:1px dotted var(--accent);cursor:help;color:var(--text)}
 .tip:hover::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 9px);
   transform:translateX(-50%);background:#ffffff;color:var(--text);border:1px solid var(--border-strong);
-  border-radius:9px;padding:9px 12px;font-family:'Inter',sans-serif;font-weight:400;font-size:.8rem;
+  border-radius:9px;padding:9px 12px;font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;font-weight:400;font-size:.8rem;
   line-height:1.45;width:max-content;max-width:270px;z-index:60;box-shadow:0 10px 30px rgba(20,36,48,.18);
   white-space:normal;text-align:left;pointer-events:none}
 .tip:hover::before{content:"";position:absolute;left:50%;bottom:calc(100% + 3px);transform:translateX(-50%);
@@ -161,17 +161,22 @@ footer a{color:var(--accent-2);text-decoration:none}
 /* glossary */
 .glossary{margin-top:30px;background:var(--surface);border:1px solid var(--border);border-radius:14px;
   padding:4px 20px;box-shadow:var(--shadow)}
-.glossary summary{cursor:pointer;font-family:'Fraunces',serif;font-size:1.2rem;font-weight:600;
+.glossary summary{cursor:pointer;font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;font-size:1.2rem;font-weight:600;
   padding:16px 0;list-style:none;display:flex;align-items:center;gap:10px;user-select:none}
 .glossary summary::-webkit-details-marker{display:none}
-.glossary summary .chev{color:var(--accent);transition:.2s;font-family:'JetBrains Mono',monospace}
+.glossary summary .chev{color:var(--accent);transition:.2s;font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif}
 .glossary[open] summary .chev{transform:rotate(90deg)}
 .glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding:6px 0 22px}
 .gitem{background:var(--bg-2);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
-.gitem .gk{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--accent-2);font-size:.85rem;margin-bottom:3px}
+.gitem .gk{font-family:'Nunito Sans','PingFang SC',system-ui,sans-serif;font-weight:600;color:var(--accent-2);font-size:.85rem;margin-bottom:3px}
 .gitem .gv{font-size:.85rem;color:var(--muted)}
 .hoverhint{font-size:.8rem;color:var(--faint);margin-top:12px}
 .hoverhint b{color:var(--accent)}
+
+/* Titles in the library's hand lettering. It has one weight and no italic, so neither is faked. */
+@font-face{font-family:Excalifont;src:url(../assets/fonts/excalifont.woff2);font-display:swap}
+h1,h2,h1 *,h2 *{font-family:Excalifont,'Comic Sans MS',cursive !important;font-weight:400 !important;font-style:normal !important;letter-spacing:0 !important;font-synthesis:none;text-transform:none !important}
+h1{line-height:1.12 !important}h2{line-height:1.2 !important}
 </style>
 </head>
 <body>
