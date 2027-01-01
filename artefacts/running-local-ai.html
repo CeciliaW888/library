@@ -168,13 +168,14 @@ summary{list-style:none;display:flex;justify-content:space-between;gap:20px}summ
 <div><span id="sql">How much it’s squeezed</span><div id="squeeze" class="slide" role="group" aria-labelledby="sql"><button data-b="4">Q4, smallest</button><button data-b="8">Q8</button><button data-b="16">Not squeezed</button></div></div></div><p id="tally" aria-live="polite"></p>
 <div id="shop"></div><button id="more"></button><p id="small" class="note"></p></div>
 <div class="deal"><h3 class="big3">If you do buy, start here</h3>
-<div class="picks"><div><em>Best value</em><h4>Used RTX 3090 in a big case</h4><p class="price">About $2,500–3,000 complete</p><p>Runs 32B models. Learn what you need on this one, and add a second card later.</p></div>
-<div><em>Best balance</em><h4>A tower with one RTX 5090</h4><p class="price">About $7,500–9,000 complete</p><p>Quick with anything up to 32B, with room to add another card. It can’t hold 70B or 120B models.</p></div>
-<div><em>Travels with you</em><h4>Strix Halo mini-PC, 128 GB</h4><p class="price">About $3,000 imported, $4,750 local</p><p>Small and quiet, and holds very large models. Slower, and you can never upgrade it.</p></div></div>
-<div class="pair"><p><strong>Upgrade or travel: pick one</strong>Only a full-size tower lets you add graphics cards later. Mini-PCs and Macs are sealed.</p><p><strong>Rent first if you’re unsure</strong>An RTX 5090 costs about $1.20 an hour to rent. Buying only pays off after roughly 700 to 1,400 hours of use.</p></div>
-<a class="cta" href="local-ai-hardware-guide.html">Open the full buying guide</a><p class="note">Prices are Australian dollars from 2026, and they move a lot. Check before you buy. The full guide has the power supplies, cases and software too.</p></div></section>
+<div class="picks"><div><em>Simplest</em><h4>Mac Studio M5 Max, 36 GB</h4><p class="price">$4,299, complete</p><p>Plug it in and go. Runs models up to 32B at a comfortable pace, and it’s silent.</p></div>
+<div><em>Best all-round</em><h4>Mac Studio M5 Max, 64 GB</h4><p class="price">$5,799, complete</p><p>Holds 70B models, for less than the same room in graphics cards.</p></div>
+<div><em>Best to build and upgrade</em><h4>A PC with one used RTX 3090</h4><p class="price">About $4,300 all up</p><p>Faster than either Mac with models that fit, and you can add a second card later.</p></div></div>
+<div class="pair"><p><strong>Upgrade or sealed: pick one</strong>Only a full-size PC lets you add graphics cards later. Mini-PCs and Macs are sealed.</p><p><strong>Rent first if you’re unsure</strong>An RTX 5090 costs roughly $1 to $2 an hour to rent, or at least $11,499 to buy. That’s thousands of hours.</p></div>
+<a class="cta" href="local-ai-hardware-guide.html">Open the full buying guide</a><p class="note">Australian dollars, checked <span id="checked"></span>. Prices move a lot, so check before you buy. The full guide covers each machine, building a PC, and buying used.</p></div></section>
 </main>
 <footer class="wide">App steps checked January 2027. The ideas should last. The app steps and model names will change, so check the app’s own site if something looks different.</footer>
+<script src="../assets/machines.js"></script>
 <script type="module">
 // Three parts: the name decoder, the memory picker, then the 3D machine. Only the machine needs Three.js.
 const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -241,7 +242,7 @@ const num=n=>n>=1?`${+n.toFixed(1)} billion`:`${Math.round(n*1000)} million`;
 function say(p,D){switch(p.k){
   case'who':return['Who uploaded it','The account sharing this file. It is often not the company that made the model.','Anyone can upload, so check the account is one people trust.'];
   case'family':return p.after?['What it was built on',`This one started as a ${p.t} model${p.who?`, made by ${p.who}`:''}, then learned from another.`,'']:['The family',`${p.who?`Made by ${p.who}. `:''}Like a car brand: models in one family share a style and are good at similar things.`,'The family tells you nothing about size. Look for the number ending in B.'];
-  case'version':return['The version','Which generation this is. Higher means newer.','A newer small model can beat an older big one.'];
+  case'version':return['The version','Which generation this is. Higher means newer.',/^qwen/i.test(D.parts[0].t)&&/^\d/.test(p.t)?`Don’t mix up Qwen${p.t} with Q3 or Q4. Those come later in the name and say how much it was squeezed.`:'A newer small model can beat an older big one.'];
   case'size':return['How big it is',`${num(p.n)} learned numbers. B stands for billion. More numbers usually means smarter, and needs more memory.`,'This is the first thing to check against your computer.'];
   case'active':return['How much works at once',`Only about ${num(p.n)} of the ${num(D.n)} numbers are used for each word. A different mix wakes up each time.`,'It still needs memory for all of them, but it answers much faster than its size suggests.'];
   case'mix':return['A team of experts',`${p.n} groups of about ${num(p.each)} numbers. Only a couple of groups work on each word.`,'They share some numbers, so the total is a little less than it looks. It needs memory for all of them.'];
@@ -308,18 +309,9 @@ function memory(gb){const use=gb/2,n=Math.floor(use/.6);$('#fit').replaceChildre
 $('#ram').onclick=e=>{const b=e.target.closest('button');if(b)memory(+b.dataset.g);};memory(16);
 
 // ========== What to buy ==========
-// Memory in GB, what a model can use of it once there is room for a conversation and the system, speed in GB/s. Prices and facts come from the hardware guide, 2026.
-const SHOP=[
- ['RTX 5060 Ti',16,14.5,448,2099,'About $2,099 prebuilt','The low-power start. Good for small models.',['Add cards later']],
- ['Used RTX 3090',24,22,936,2500,'About $2,500–3,000 complete','The cheapest way to 24 GB. Add a second one later.',['Add cards later']],
- ['Strix Halo mini-PC',128,110,256,3050,'$3,000 imported, $4,750 local','Huge memory in a small, quiet box. Slow with big models.',['Travels','Sealed']],
- ['RTX 4090',24,22,1008,4200,'$2,800–3,400 for the card alone','No longer made. Still excellent up to 32B.',['Add cards later']],
- ['Two RTX 3090s',48,44,936,5000,'About $5,000–6,000 complete','The sweet spot for 70B. Hot, loud and power-hungry.',['Upgradeable']],
- ['NVIDIA DGX Spark',128,115,273,6249,'$6,249–7,999','A developer’s box. Plenty of room, modest speed.',['Compact','Sealed']],
- ['Mac Studio M3 Ultra',96,68,819,6999,'$6,999','Silent, with fast shared memory. Your system needs some of it too.',['Compact','Sealed']],
- ['RTX 5090',32,29.5,1792,7500,'About $7,500–9,000 complete','Very quick up to 32B. Too small for 70B or 120B.',['Add cards later']],
- ['Two RTX 5090s',64,59,1792,13500,'$11,000–13,000 for the cards alone','Quick even at 70B. Needs serious power and cooling.',['Upgradeable']],
- ['RTX PRO 6000',96,88,1792,20500,'$17,999–18,499 for the card alone','Holds nearly anything, and fast.',['Add cards later']]];
+// The machines and prices live in assets/machines.js, shared with the buying guide.
+const SHOP=MACHINES.map(m=>[m.name,m.memory,m.use,m.speed,m.total,m.price,m.good,m.tags.filter(t=>t!=='New')]);
+$('#checked').textContent=PRICES_CHECKED;
 const quick=(bw,need,part)=>{const t=.7*bw/(need*part);return t>=30?'Feels instant':t>=10?'Comfortable':t>=5?'Slow':'Very slow';};
 const cardsFor=new Map(SHOP.map(m=>{const c=el('article','buyc');c.innerHTML=`<div><h4>${m[0]}</h4><p class="price">${m[5]}</p></div><div class="meter"><span>Memory</span><div><u style="--v:${m[1]/128}"></u><s></s></div><span>${m[1]} GB</span></div><div class="meter"><span>Speed</span><div><u style="--v:${m[3]/1792}"></u></div><span>${m[3].toLocaleString('en')} GB/s</span></div><p>${m[6]}</p><div class="tags"><span class="go1"></span>${m[7].map(t=>`<span>${t}</span>`).join('')}</div>`;return[m,c];}));
 const ask={n:32,part:1,bits:4,label:'a model with 32 billion numbers'};let allShown=false,order='';
