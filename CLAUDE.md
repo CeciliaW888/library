@@ -37,3 +37,18 @@ Same object, different art. Full version in `DESIGN.md`.
 - Don’t change or remove existing addresses, including `artefacts/index.html` and `learn/index.html`, which forward old links.
 - This repo is public. No family details, colleagues’ names, work material or private notes.
 - Don’t add a learning path or course order. This is a collection, not a curriculum.
+
+## Files
+
+| Path | What it is |
+|------|------------|
+| `library.js` | The list of everything. Usually the only file to edit. |
+| `covers.js`, `site.css`, `index.html` | The covers, the look and the library page |
+| `check.mjs` | Checks every entry. Run it before finishing. |
+| `artefacts/`, `tools/` | Single-page guides and tools. Each is one HTML file, with no build step. |
+| `learn/`, `artefacts/index.html` | Forward old addresses to the library |
+| `assets/readme/` | README pictures, in the soft-ink Ceci style from the `ceci-character` skill |
+
+Preview with `python3 -m http.server 8000`.
+
+The README names shelves, not every item, so adding an item doesn’t mean editing it.

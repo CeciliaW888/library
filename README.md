@@ -1,37 +1,37 @@
-# Ceci’s library
+<p align="center">
+  <a href="https://ceciliaw888.github.io/library/"><img src="assets/readme/banner.webp" width="100%" alt="Ceci’s library. Everything I’ve made to understand something, kept where I can find it. Ceci reads a book beside a small stack of books."></a>
+</p>
 
-Everything I’ve made to understand something, in one searchable place: courses, guides and small tools.
+When I want to understand something, I build a page about it: a guide, a course, a small tool or a game. This is where I keep them all, so I can find them again. Borrow whatever helps.
 
-- **Library:** https://ceciliaw888.github.io/library/
+### **[Open the library →](https://ceciliaw888.github.io/library/)**
+
+Search it in English, or try a few Chinese words like 爬虫 or 投资.
+
+<p align="center">
+  <img src="assets/readme/inside.webp" width="100%" alt="Six pages from the library: a Power BI guide, a web map guide, a 4x4 cube solver, a Chinese classics storybook, a web scraping guide and an interview drawn as a map.">
+</p>
+
+## Pick a shelf
+
+| Shelf | For example |
+|---|---|
+| [AI and code](https://ceciliaw888.github.io/library/?shelf=ai) | Build an AI agent, collect data from the web, run AI on your own PC |
+| [Data and maps](https://ceciliaw888.github.io/library/?shelf=data) | How a Power BI number is made, how web maps work, how Australia is cut into areas |
+| [3D and motion](https://ceciliaw888.github.io/library/?shelf=three) | Three.js from scratch, 3D with AI, four animations to take apart |
+| [Investing and the world](https://ceciliaw888.github.io/library/?shelf=world) | Berkshire’s holdings, who pays for defence, how the chip industry works |
+| [Stories and play](https://ceciliaw888.github.io/library/?shelf=play) | A 4x4 cube coach, Chinese classics, world myths, block worlds |
+
+The investing pages are notes from a point in time, not advice.
 
 ## Add something
 
-Open `library.js`, copy an entry, change it and save. It gets a cover, a place on its shelf and becomes searchable. Every field is explained at the top of the file.
+Open this repo in Claude Code and say:
 
-- **One page?** Put the HTML file in `artefacts/` (to read) or `tools/` (to use), then add an entry.
-- **A course with chapters?** Give it its own repo and page, then add an entry with the full address.
+> Add this to the library.
 
-Then run `node check.mjs`, which reports anything missing or off-style. Claude Code follows `CLAUDE.md`, so you can also just ask it to “add this to the library”.
+By hand, copy an entry in [`library.js`](library.js), change it, then run `node check.mjs`. It tells you if anything is missing. The rules are in [`CLAUDE.md`](CLAUDE.md) and the look is in [`DESIGN.md`](DESIGN.md).
 
-It isn’t finished until it has an entry. The library is public, so keep private notes, work material and family details out of it.
+---
 
-## Files
-
-| Path | What it is |
-|------|------------|
-| `library.js` | The list of everything. Usually the only file you need to edit. |
-| `covers.js` | Draws the covers, and shared code |
-| `site.css` | The look of the library pages |
-| `CLAUDE.md`, `check.mjs` | The rules for adding things, and the check that enforces them |
-| `index.html` | The library |
-| `learn/` | Forwards to the library. It was a learning path, now removed. |
-| `artefacts/` | Single-page guides. Its index sends old gallery links to the library. |
-| `tools/` | Single-page tools |
-
-There is no build step. Each guide and tool is one self-contained HTML file, though a few load a library or map data from the web.
-
-## Preview
-
-```bash
-python3 -m http.server 8000   # then open http://localhost:8000/
-```
+Made by [Ceci](https://ceciliawang.net) · [RedNote 小红书](https://www.xiaohongshu.com/user/profile/5dd4e8eb00000000010036a8) · [GitHub](https://github.com/CeciliaW888)
