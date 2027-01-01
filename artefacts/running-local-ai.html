@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600&family=Nunito+Sans:wght@400;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html{color-scheme:light}
-body{--bg:#d3e5da;--ink:#003f33;--soft:#2f5748;--line:#a9c6b6;--hi:#9c3523;--hot:#e8735c;--spill:#f0b429;margin:0;font:400 17px/1.5 'Nunito Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+body{--bg:#f5f7f6;--ink:#003f33;--soft:#45645b;--line:#cdd7d2;--hi:#a63a27;--nav:57px;--hot:#e8735c;--spill:#f0b429;margin:0;font:400 17px/1.5 'Nunito Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #app{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 340px}#stage{position:relative;min-height:560px;overflow:hidden}#view{position:absolute;inset:0 0 84px}#cv,#labels,#lines{position:absolute;inset:0;width:100%;height:100%}#cv{touch-action:pan-y;cursor:grab}#cv:active{cursor:grabbing}#labels,#lines{pointer-events:none}
 #labels>*{position:absolute;left:0;top:0;white-space:nowrap;font-size:16px;line-height:1.3;opacity:0;transition:opacity .25s;visibility:hidden}#labels .show{opacity:1;visibility:visible}#labels button.show{pointer-events:auto}#labels .on{color:var(--hi);font-weight:700}#labels em{font-style:normal;color:var(--hi);font-weight:700}#labels>*{background:var(--bg);padding:1px 7px;border-radius:4px}
@@ -54,29 +54,34 @@ aside{padding:30px 32px 24px 12px;display:flex;flex-direction:column;gap:22px}#a
 /* ---------- the rest of the guide ---------- */
 html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 a{color:var(--ink);text-underline-offset:4px}.back{display:inline-block;padding:10px 0;margin-bottom:44px}
-.wide{max-width:1240px;margin:0 auto;padding:0 32px}#top{padding-top:22px;padding-bottom:72px}
+.wide{max-width:1240px;margin:0 auto;padding:0 32px}#top{padding-top:22px;padding-bottom:52px}
 #top h1{font:600 clamp(42px,7.6vw,104px)/.98 'Familjen Grotesk',sans-serif;letter-spacing:-.025em;margin:0 0 30px;max-width:11ch}
 #top .lede{font-size:clamp(20px,2vw,25px);line-height:1.45;max-width:36em;margin:0 0 30px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;max-width:900px}.pair p{margin:0}.pair strong{display:block}
-#top nav{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:38px}#top nav a{padding:9px 0}
+#menu{position:sticky;top:0;z-index:20;display:flex;gap:30px;height:var(--nav);padding:0 32px;background:var(--bg);border-bottom:1px solid var(--line)}#menu a{display:flex;align-items:center;text-decoration:none;color:var(--soft);border-bottom:3px solid transparent;border-top:3px solid transparent;white-space:nowrap}#menu a:hover{color:var(--ink)}#menu [aria-current]{color:var(--ink);font-weight:700;border-bottom-color:var(--hot)}
+#app,#names,.sec{scroll-margin-top:var(--nav)}#app{min-height:calc(100dvh - var(--nav))!important}
+#stage #view{inset:86px 0 0}#stage #bar{top:20px;bottom:auto}
+#info,.two>div,#sum,#ask,.talk>div{border:1px solid var(--line)}#app #info{border-color:var(--hi)}#big button{box-shadow:0 0 0 1px var(--line),0 2px 0 var(--line)}#bar button,#ex button,.opts button,#read,#ram button,#sizes button,#again{background:#fff}#bar #play{background:var(--ink)}#ex [aria-pressed=true],.opts [aria-pressed=true],#ram [aria-pressed=true],#sizes [aria-pressed=true]{background:var(--ink)}
 #names header h2,.sec>h2{font:600 clamp(34px,4.4vw,56px)/1.06 'Familjen Grotesk',sans-serif;letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
 .sec{padding-top:72px;padding-bottom:40px}.sec>.sub{font-size:20px;color:var(--soft);margin:0 0 40px;max-width:38em}
 .sec h3{font:600 27px/1.2 'Familjen Grotesk',sans-serif;margin:0 0 8px}.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 18px;padding:0 0 46px}.step>b{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}.step p{max-width:40em}
 #ram{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}#ram button{min-height:46px;padding:0 20px;border:1px solid var(--soft);border-radius:6px}#ram [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 #fitbox{display:grid;grid-template-columns:260px minmax(0,1fr);gap:36px;align-items:center}#fit{height:170px;display:grid;place-items:center}#fit svg{max-height:170px;width:100%}#fitn{font:600 30px/1.15 'Familjen Grotesk',sans-serif;margin:0 0 8px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:18px}.two>div{background:#fff;border-radius:8px;padding:22px 24px}.two h4{font:600 22px 'Familjen Grotesk',sans-serif;margin:0 0 6px}.two ol{margin:10px 0 0;padding-left:22px}.two li{margin-bottom:6px}
-code{font:500 .92em 'JetBrains Mono',monospace;background:#e6f0ea;padding:2px 7px;border-radius:4px;overflow-wrap:anywhere}.note{font-size:15px;color:var(--soft)}
+code{font:500 .92em 'JetBrains Mono',monospace;background:#edf2ef;padding:2px 7px;border-radius:4px;overflow-wrap:anywhere}.note{font-size:15px;color:var(--soft)}
 details{border-top:1px solid var(--line);max-width:860px}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:17px 0;font-weight:700;font-size:19px}details p{margin:0 0 20px;max-width:42em}
 table{border-collapse:collapse;width:100%;max-width:860px;margin:6px 0 26px}th,td{text-align:left;padding:14px 18px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--soft)}td:first-child{width:46%}
 .cta{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:13px 22px;border-radius:6px;margin-top:8px}footer{padding-top:32px;padding-bottom:64px;color:var(--soft);font-size:15px}
-@media(max-width:860px){.wide{padding-left:16px;padding-right:16px}.back{margin-bottom:26px}#top{padding-bottom:44px}.pair,.two,#fitbox{grid-template-columns:minmax(0,1fr)}#fitbox{gap:12px}.step{grid-template-columns:minmax(0,1fr);gap:12px}.sec{padding-top:44px}}
+@media(max-width:1140px){#app{min-height:0!important}#stage #view{inset:122px 0 0}#stage #bar{top:12px}#app #info{border-width:0}}
+@media(max-width:860px){#menu{gap:0;justify-content:space-between;padding:0 14px;font-size:14.5px}.wide{padding-left:16px;padding-right:16px}.back{margin-bottom:26px}#top{padding-bottom:44px}.pair,.two,#fitbox{grid-template-columns:minmax(0,1fr)}#fitbox{gap:12px}.step{grid-template-columns:minmax(0,1fr);gap:12px}.sec{padding-top:44px}}
 </style>
 </head>
 <body>
+<nav id="menu" aria-label="On this page"><a href="#app">The machine</a><a href="#names">Model names</a><a href="#try">Try it</a><a href="#fix">Problems</a><a href="#buy">Buying</a></nav>
 <header id="top" class="wide"><a class="back" href="../">Ceci’s library</a>
 <h1>Run AI on your own computer</h1>
 <p class="lede">An AI model is a file full of numbers. Your computer loads that file into memory, then reads it to write each word. Almost everything about running AI at home follows from that.</p>
 <div class="pair"><p><strong>Why bother</strong>What you type stays on your computer, it works without internet, and there is no fee per question.</p><p><strong>The catch</strong>The models that fit at home are smaller than the best ones online, so they know less and make more mistakes.</p></div>
-<nav aria-label="On this page"><a href="#app">See inside the machine</a><a href="#names">Read a model’s name</a><a href="#try">Try it on your laptop</a><a href="#fix">When it goes wrong</a><a href="#buy">Should you buy anything?</a></nav></header>
+</header>
 <main>
 <div id="app"><section id="stage" aria-label="3D view of a desktop computer. Drag to turn it. The list of parts does the same as tapping a part."><div id="view"><canvas id="cv"></canvas><svg id="lines" aria-hidden="true"></svg><div id="labels"></div><div id="info" aria-live="polite"><h3 id="name"></h3><p id="what"></p><p id="where"></p><p id="scale"></p></div></div>
 <div id="bar"><button id="play">Play the tour</button><button id="prev" aria-label="Previous part">←</button><button id="next" aria-label="Next part">→</button><i></i><button id="load">Load a model</button><button id="whole">Whole machine</button><button id="all">All parts</button></div></section>
@@ -252,6 +257,11 @@ function memory(gb){const use=gb/2,n=Math.floor(use/.6);$('#fit').replaceChildre
   $('#fitw').textContent=`That uses about ${use} GB, half your memory. The other half is for your computer and your conversation.`;document.querySelectorAll('#ram button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===gb));}
 $('#ram').onclick=e=>{const b=e.target.closest('button');if(b)memory(+b.dataset.g);};memory(16);
 
+// ========== The menu shows which section you are in ==========
+const links=[...document.querySelectorAll('#menu a')],places=links.map(a=>$(a.getAttribute('href')));
+function where(){const y=innerHeight*.35;let k=-1;places.forEach((s,i)=>{if(s.getBoundingClientRect().top<=y)k=i;});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=links.length-1;links.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));}
+addEventListener('scroll',where,{passive:true});addEventListener('resize',where);where();
+
 // ========== The 3D machine ==========
 const T=await import('../assets/vendor/three.module.min.js').catch(()=>null);
 if(!T){plain();throw new Error('Three.js did not load, so the parts are shown as a list.');}
@@ -374,7 +384,7 @@ function shell(){
 const ORDER=Object.keys(INFO),CARD=['gpucool','gpuboard','gpu','vram'],FIXED=['board','pcie'];
 // what turns to glass so the chosen part is never hidden
 const GLASS={board:['cooler','card','ram','ssd'],pcie:['card','cooler','ssd'],cpu:['cooler'],ssd:['card','cooler'],ram:[],cooler:[],psu:[]};
-const P0={bg:'#d3e5da',card:'#ffffff',mid:'#eff5f1',low:'#cfddd5',line:'#6f9183',hot:'#e8735c',spill:'#f0b429',shade:'#1d4d3e'};
+const P0={bg:'#f5f7f6',card:'#ffffff',mid:'#edf1ef',low:'#cfd9d4',line:'#7d938a',hot:'#e8735c',spill:'#f0b429',shade:'#1d4d3e'};
 const view=$('#view'),cv=$('#cv');
 const res=new T.Vector2(1,1);
 function segs(seg,width,zo=.0004,top=false){
