@@ -24,7 +24,7 @@ It isn’t finished until it has an entry. Don’t hand-write cards in HTML.
 
 ## Font rules
 
-- Title font follows the subject: Familjen Grotesk for data and technical (the default), Newsreader for money, policy and ideas. Hand lettering only for personal or playful pages.
+- Title font follows the subject: Familjen Grotesk for data and technical (the default), Newsreader for money, policy and ideas. Hand lettering only for personal or playful pages. The motion gallery uses Public Sans.
 - Text is Nunito Sans. JetBrains Mono is for real code only.
 - Never use the fonts listed under “Don’t use” in `DESIGN.md`. `check.mjs` fails on them.
 

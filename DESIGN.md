@@ -60,7 +60,7 @@ An ink notebook, in the soft-ink style of the `ceci-character` skill.
 
 ## The motion gallery
 
-Curated and polished, not playful. White walls, Newsreader titles, lots of space, and one large piece beside two small ones. Movement is slow and eased, with no bounces, characters or thick outlines. Hand lettering never appears here. Replace a weak piece instead of adding a thirteenth.
+Curated and polished, not playful. White walls, light Public Sans titles, lots of space, and a different hang in every room. The page opens on the best piece. Controls live in the viewer, beside the piece they change. Movement is slow and eased, with no bounces, characters or thick outlines. Hand lettering never appears here. Replace a weak piece instead of adding a thirteenth.
 
 ## Conventions
 
