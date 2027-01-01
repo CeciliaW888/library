@@ -21,7 +21,7 @@
             --accent-warm: #d4a574;
             --accent-pink: #e8b4b8;
             --accent-gold: #c9b896;
-            --accent-rust: #c45d3e;
+            --accent-rust: #dd7f61;
 
             --font-display: 'Fraunces', serif;
             --font-body: 'Work Sans', sans-serif;
@@ -29,8 +29,8 @@
             --title-size: clamp(2rem, 6vw, 5rem);
             --h2-size: clamp(1.5rem, 4vw, 3rem);
             --h3-size: clamp(1rem, 2.5vw, 1.5rem);
-            --body-size: clamp(0.75rem, 1.4vw, 1.1rem);
-            --small-size: clamp(0.6rem, 1vw, 0.8rem);
+            --body-size: clamp(1rem, 1.4vw, 1.15rem);
+            --small-size: clamp(0.875rem, 1.15vw, 1rem);
 
             --slide-padding: clamp(1.5rem, 5vw, 5rem);
             --content-gap: clamp(0.5rem, 2vw, 2rem);
@@ -102,7 +102,7 @@
                 --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
                 --content-gap: clamp(0.3rem, 1vw, 0.75rem);
                 --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
-                --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
+                --body-size: clamp(0.875rem, 1.2vw, 1rem);
             }
             .nav-dots, .keyboard-hint, .decorative { display: none; }
         }
@@ -111,7 +111,7 @@
                 --slide-padding: clamp(0.4rem, 2vw, 1rem);
                 --title-size: clamp(1rem, 3.5vw, 1.5rem);
                 --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
-                --body-size: clamp(0.65rem, 1vw, 0.85rem);
+                --body-size: 0.875rem;
             }
         }
         @media (max-width: 600px) {
@@ -224,19 +224,19 @@
             font-family: var(--font-body);
             font-weight: 600;
             font-size: var(--small-size);
-            letter-spacing: 0.3em;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
             color: var(--accent-warm);
             margin-bottom: clamp(0.5rem, 1.5vh, 1rem);
         }
         .overline.step-label {
             font-size: clamp(1rem, 2vw, 1.4rem);
-            letter-spacing: 0.2em;
+            letter-spacing: 0.14em;
         }
         .subtitle {
             font-family: var(--font-body);
-            font-weight: 300;
-            font-size: clamp(0.8rem, 1.5vw, 1.1rem);
+            font-weight: 400;
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
             color: var(--text-secondary);
             margin-top: clamp(0.75rem, 2vh, 1.5rem);
             max-width: 40ch;
@@ -254,7 +254,7 @@
             border: 1px solid var(--accent-gold);
             color: var(--accent-gold);
             font-size: var(--small-size);
-            letter-spacing: 0.2em;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
         }
 
@@ -361,7 +361,7 @@
             text-transform: uppercase;
         }
         .phase-desc {
-            font-size: clamp(0.6rem, 0.9vw, 0.75rem);
+            font-size: var(--small-size);
             color: var(--text-secondary);
             margin-top: clamp(0.2rem, 0.4vh, 0.4rem);
         }
@@ -412,22 +412,22 @@
         }
         .flow-arrow {
             color: var(--accent-warm);
-            font-size: clamp(0.8rem, 1.2vw, 1rem);
-            opacity: 0.5;
+            font-size: clamp(0.875rem, 1.2vw, 1rem);
+            opacity: 0.8;
         }
 
         /* --- Scatter-Plot Quadrant Chart --- */
         .quadrant-wrapper {
             position: relative;
             width: 100%;
-            max-width: min(90vw, 760px);
+            max-width: min(90vw, 820px);
             margin-top: clamp(0.3rem, 0.8vh, 0.6rem);
         }
 
         .quadrant-top-axis {
             text-align: center;
             font-family: var(--font-body);
-            font-size: clamp(0.8rem, 1.3vw, 1.05rem);
+            font-size: clamp(0.95rem, 1.3vw, 1.05rem);
             color: var(--accent-gold);
             margin-bottom: clamp(0.15rem, 0.3vh, 0.25rem);
             letter-spacing: 0.5px;
@@ -442,20 +442,20 @@
         }
         .quadrant-side-label {
             font-family: var(--font-body);
-            font-size: clamp(0.75rem, 1.2vw, 1rem);
+            font-size: clamp(0.9rem, 1.2vw, 1rem);
             color: var(--text-primary);
-            opacity: 0.7;
             display: flex;
             align-items: center;
             gap: 4px;
             font-weight: 500;
         }
-        .quadrant-side-label .arrow { color: var(--accent-warm); opacity: 0.7; }
+        .quadrant-side-label .arrow { color: var(--accent-warm); }
 
         .scatter-quadrant {
             position: relative;
             width: 100%;
-            aspect-ratio: 1.3 / 1;
+            /* Height follows the window so the whole slide always fits */
+            height: clamp(330px, calc(100dvh - 300px), 585px);
             border: 1px solid rgba(255,255,255,0.08);
             border-radius: 12px;
             background: rgba(255,255,255,0.02);
@@ -486,10 +486,9 @@
         .q-label {
             position: absolute;
             font-family: var(--font-body);
-            font-size: clamp(0.65rem, 1vw, 0.85rem);
+            font-size: 0.875rem;
             font-weight: 600;
-            color: var(--text-primary);
-            opacity: 0.35;
+            color: var(--text-secondary);
             letter-spacing: 0.3px;
             z-index: 2;
             pointer-events: none;
@@ -505,7 +504,7 @@
             display: flex;
             align-items: center;
             gap: clamp(4px, 0.5vw, 6px);
-            font-size: clamp(0.85rem, 1.4vw, 1.15rem);
+            font-size: clamp(0.9rem, 1.3vw, 1.1rem);
             font-weight: 600;
             cursor: pointer;
             padding: clamp(2px, 0.3vh, 4px) clamp(4px, 0.5vw, 6px);
@@ -539,13 +538,14 @@
             transform: translateX(-50%);
             background: #222;
             color: #fff;
-            font-size: clamp(0.6rem, 0.95vw, 0.8rem);
+            font-size: 0.875rem;
             font-weight: 400;
             padding: 8px 12px;
             border-radius: 6px;
             z-index: 100;
             pointer-events: none;
             line-height: 1.4;
+            width: max-content;
             max-width: 200px;
             white-space: normal;
             text-align: center;
@@ -563,7 +563,7 @@
         .quadrant-bottom-axis {
             text-align: center;
             font-family: var(--font-body);
-            font-size: clamp(0.8rem, 1.3vw, 1.05rem);
+            font-size: clamp(0.95rem, 1.3vw, 1.05rem);
             color: var(--accent-gold);
             margin-top: clamp(0.15rem, 0.3vh, 0.25rem);
             letter-spacing: 0.5px;
@@ -574,8 +574,14 @@
             .quadrant-featured { flex-direction: column; align-items: center; }
             .phases { flex-direction: column; }
             .phase + .phase::before { display: none; }
-            .scatter-tool { font-size: clamp(0.5rem, 2.5vw, 0.65rem); }
-            .scatter-tool img.logo { width: 14px; height: 14px; }
+            .scatter-quadrant { height: clamp(440px, calc(100dvh - 300px), 560px); }
+            /* Category names wrap to two lines, so the tools start a little lower */
+            .q-label { max-width: 46%; line-height: 1.2; }
+            .q-label.tl, .q-label.bl { text-align: left; }
+            .scatter-tool[href*="aistudio"] { margin-left: -50px; } /* stay in its own quarter */
+            .accent-line { display: none; }
+            .scatter-tool { font-size: 0.875rem; padding: 2px; margin-top: 12px; }
+            .scatter-tool img.logo { width: 16px; height: 16px; }
         }
 
         /* --- Conversation Flow --- */
@@ -605,11 +611,9 @@
             border-bottom-left-radius: 4px;
         }
         .convo-label {
-            font-size: clamp(0.5rem, 0.8vw, 0.65rem);
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
+            font-size: 0.875rem;
             margin-bottom: clamp(0.15rem, 0.3vh, 0.25rem);
-            opacity: 0.6;
+            opacity: 0.85;
         }
 
         /* --- Workflow Pipeline --- */
@@ -621,7 +625,7 @@
             justify-content: center;
             position: relative;
             width: 100%;
-            max-width: min(90vw, 800px);
+            max-width: min(90vw, 1000px);
         }
         .pipe-step {
             flex: 1;
@@ -631,7 +635,7 @@
             gap: clamp(0.3rem, 0.6vh, 0.5rem);
             padding: clamp(0.6rem, 1.2vh, 1rem) clamp(0.4rem, 0.8vw, 0.8rem);
             border-radius: clamp(8px, 1vw, 12px);
-            font-size: clamp(0.55rem, 0.9vw, 0.75rem);
+            font-size: clamp(0.95rem, 1.25vw, 1.05rem);
             font-weight: 600;
             white-space: nowrap;
             position: relative;
@@ -652,9 +656,9 @@
             letter-spacing: 0.02em;
         }
         .pipe-desc {
-            font-size: clamp(0.45rem, 0.7vw, 0.6rem);
-            font-weight: 300;
-            opacity: 0.6;
+            font-size: 0.875rem;
+            font-weight: 400;
+            color: var(--text-primary);
             white-space: normal;
             line-height: 1.3;
         }
@@ -663,19 +667,19 @@
             align-items: center;
             padding: 0 clamp(0.15rem, 0.4vw, 0.3rem);
             color: var(--accent-warm);
-            opacity: 0.5;
-            font-size: clamp(0.8rem, 1.2vw, 1rem);
+            opacity: 0.8;
+            font-size: clamp(0.875rem, 1.2vw, 1rem);
             flex-shrink: 0;
         }
 
         /* --- Project Cards --- */
         .project-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
             gap: clamp(0.5rem, 1vw, 1rem);
             margin-top: var(--content-gap);
             width: 100%;
-            max-width: min(90vw, 900px);
+            max-width: min(90vw, 1040px);
         }
         .project-card {
             padding: clamp(0.8rem, 1.5vh, 1.2rem);
@@ -688,16 +692,17 @@
             border-color: rgba(212, 165, 116, 0.3);
         }
         .project-card h3 {
-            font-size: clamp(0.75rem, 1.2vw, 1rem);
+            font-size: clamp(1rem, 1.3vw, 1.15rem);
             color: var(--text-primary);
             margin-bottom: clamp(0.2rem, 0.4vh, 0.3rem);
         }
         .project-card p {
-            font-size: clamp(0.6rem, 0.9vw, 0.75rem);
+            font-size: clamp(0.875rem, 1.15vw, 1rem);
+            line-height: 1.45;
         }
         .project-tag {
             display: inline-block;
-            font-size: clamp(0.45rem, 0.7vw, 0.6rem);
+            font-size: 0.875rem;
             padding: 2px 6px;
             border-radius: 4px;
             background: rgba(232, 180, 184, 0.12);
@@ -809,7 +814,6 @@
             right: clamp(1rem, 3vw, 2rem);
             font-size: var(--small-size);
             color: var(--text-secondary);
-            opacity: 0.4;
             font-variant-numeric: tabular-nums;
         }
 
@@ -834,7 +838,7 @@
             color: var(--accent-warm);
             padding: 6px 12px;
             border-radius: 6px;
-            font-size: 0.75rem;
+            font-size: 0.875rem;
             cursor: pointer;
             opacity: 0;
             pointer-events: none;
@@ -868,7 +872,7 @@
             color: var(--bg-primary);
             padding: 0.5rem 1.5rem;
             border-radius: 8px;
-            font-size: 0.8rem;
+            font-size: 0.875rem;
             font-weight: 500;
             opacity: 0;
             transition: all 0.3s ease;
@@ -926,6 +930,29 @@
         @media (hover: none) {
             .cursor-dot, .cursor-ring, .cursor-trail { display: none; }
         }
+        /* --- Phones: a slide may grow past the screen instead of cutting text off --- */
+        @media (max-width: 600px) {
+            body { scroll-snap-type: y mandatory; } /* body is what scrolls, so the snap belongs here */
+            .slide { height: auto; min-height: 100vh; min-height: 100dvh; }
+            .slide-content { max-height: none; padding-bottom: 2.75rem; }
+            .pipeline { flex-direction: column; }
+            .pipe-step {
+                display: grid;
+                grid-template-columns: 2rem 1fr;
+                column-gap: 0.75rem;
+                row-gap: 0;
+                text-align: left;
+                padding: 0.5rem 1rem;
+            }
+            .pipe-icon { grid-row: 1 / 3; align-self: center; }
+            .pipe-arrow { justify-content: center; transform: rotate(90deg); line-height: 1.4; }
+            .phase { padding: 0.6rem; }
+            .project-grid { gap: 0.4rem; margin-top: 0.75rem; }
+            .project-card { padding: 0.5rem 0.75rem; text-align: left; }
+            .project-card p { line-height: 1.3; }
+            .project-card h3 { margin-bottom: 0.1rem; }
+            .project-tag { margin-top: 0.15rem; padding: 0; background: none; line-height: 1.3; }
+        }
         /* Hide when editing */
         .editing-active .cursor-dot,
         .editing-active .cursor-ring,
@@ -940,10 +967,12 @@
     <!-- Navigation Dots -->
     <nav class="nav-dots" id="navDots" aria-label="Slide navigation"></nav>
 
-    <!-- Inline Editing -->
+    <!-- Inline Editing: owner only. Open the page with ?edit to use it. -->
+    <template id="editUI">
     <div class="edit-hotzone" id="editHotzone"></div>
     <button class="edit-toggle" id="editToggle">Edit Mode (E)</button>
     <div class="edit-save-toast" id="saveToast">Saved to browser</div>
+    </template>
 
     <!-- Custom Cursor -->
     <div class="cursor-dot" id="cursorDot"></div>
@@ -1115,7 +1144,7 @@
                     <!-- Top-Left: Zero-Code App Builders -->
                     <a class="scatter-tool" href="https://lovable.dev" target="_blank" style="left:8%;top:10%;">
                         <img class="logo" src="https://www.google.com/s2/favicons?domain=lovable.dev&sz=64" alt="Lovable">
-                        <span style="font-family:'Nunito',sans-serif;color:#e11d48;">Lovable</span>
+                        <span style="font-family:'Nunito',sans-serif;color:#f4526f;">Lovable</span>
                         <span class="tooltip">Build full-stack apps with natural language. No coding needed.</span>
                     </a>
                     <a class="scatter-tool" href="https://bolt.new" target="_blank" style="left:3%;top:24%;">
@@ -1169,7 +1198,7 @@
                     <!-- Bottom-Left: Design - no code -->
                     <a class="scatter-tool" href="https://figma.com" target="_blank" style="left:3%;top:58%;">
                         <img class="logo" src="https://www.google.com/s2/favicons?domain=figma.com&sz=64" alt="Figma">
-                        <span style="font-family:'Inter',sans-serif;color:#a259ff;font-weight:700;">Figma Make</span>
+                        <span style="font-family:'Inter',sans-serif;color:#b57bff;font-weight:700;">Figma Make</span>
                         <span class="tooltip">AI design-to-code in Figma. Generates production layouts visually.</span>
                     </a>
                     <a class="scatter-tool" href="https://framer.com" target="_blank" style="left:14%;top:66%;">
@@ -1456,11 +1485,14 @@
                 this.waffleIframe = document.querySelector('.waffle-embed');
                 this.waffleSlideIndex = 2; // data-slide="2" is the waffle chart
                 this.waffleComplete = false;
+                this.fitWaffle();
 
                 // Listen for messages from the waffle chart iframe
                 window.addEventListener('message', (e) => {
                     if (e.data === 'waffle-complete') {
                         this.waffleComplete = true;
+                        // Take the keyboard back if the chart was clicked, so arrows keep working
+                        window.focus();
                     } else if (e.data === 'waffle-reset') {
                         this.waffleComplete = false;
                     }
@@ -1520,16 +1552,53 @@
                 });
             }
 
+            // Inside the deck the chart has one screen to fit in, so size it to the
+            // window and keep its small print readable. The chart's own page is unchanged.
+            fitWaffle() {
+                const apply = () => {
+                    try {
+                        const doc = this.waffleIframe.contentDocument;
+                        if (!doc || !doc.querySelector('.waffle-grid') || doc.getElementById('deckFit')) return;
+                        const style = doc.createElement('style');
+                        style.id = 'deckFit';
+                        style.textContent = `
+                            body { padding: 0.75rem; }
+                            .waffle-grid { max-width: max(180px, min(80vw, 550px, calc(100vh - 400px))); }
+                            .subtitle { font-size: 1rem; font-weight: 400; margin-bottom: 0.5rem; }
+                            .counter { margin: 0; }
+                            .counter-label { font-size: 0.95rem; text-transform: none; letter-spacing: 0; margin: 0; }
+                            .waffle-container { margin: 0.5rem 0; }
+                            .legend { margin: 0.75rem 0; gap: 0.3rem 1.5rem; }
+                            .legend-item, button, .source { font-size: 0.875rem; }
+                            .controls { margin-top: 0.75rem; }
+                            .hint { font-size: 0.875rem !important; color: #9a9590 !important; }
+                            .source { color: #9a9590; margin-top: 0.5rem; line-height: 1.4; }
+                            @media (max-width: 640px) { .waffle-grid { max-width: max(180px, min(80vw, calc(100vh - 510px))); } }
+                        `;
+                        doc.head.append(style);
+                    } catch { /* opened straight from disk: the chart keeps its own sizes */ }
+                };
+                this.waffleIframe.addEventListener('load', apply);
+                apply();
+            }
+
             setupTouchNav() {
                 let startY = 0;
+                let atTop = true;
+                let atBottom = true;
                 document.addEventListener('touchstart', (e) => {
                     startY = e.touches[0].clientY;
+                    // On a slide taller than the screen, scroll to its edge before moving on
+                    const box = this.slides[this.currentSlide].getBoundingClientRect();
+                    atTop = box.top >= -8;
+                    atBottom = box.bottom <= window.innerHeight + 8;
                 }, { passive: true });
 
                 document.addEventListener('touchend', (e) => {
                     const diff = startY - e.changedTouches[0].clientY;
                     if (Math.abs(diff) > 50) {
-                        diff > 0 ? this.nextSlide() : this.prevSlide();
+                        if (diff > 0 && atBottom) this.nextSlide();
+                        else if (diff < 0 && atTop) this.prevSlide();
                     }
                 }, { passive: true });
             }
@@ -1676,7 +1745,10 @@
             loadSaved() {
                 const saved = localStorage.getItem(this.storageKey);
                 if (saved) {
-                    const edits = JSON.parse(saved);
+                    let edits;
+                    try { edits = JSON.parse(saved); } catch { return; }
+                    // Edits are stored by position; ignore them if the slides have changed since
+                    if (!edits || Object.keys(edits).length !== this.editables.length) return;
                     this.editables.forEach((el, i) => {
                         if (edits[i] !== undefined) el.innerHTML = edits[i];
                     });
@@ -1770,7 +1842,12 @@
 
         // Initialize
         const presentation = new SlidePresentation();
-        const editor = new InlineEditor();
+        // Visitors always get the published slides: no editing, no saved edits.
+        // Add ?edit to the address to edit and see edits saved in this browser.
+        if (new URLSearchParams(window.location.search).has('edit')) {
+            document.body.append(document.getElementById('editUI').content.cloneNode(true));
+            const editor = new InlineEditor();
+        }
         // Only init cursor on non-touch devices
         if (window.matchMedia('(hover: hover)').matches) {
             const cursor = new CustomCursor();

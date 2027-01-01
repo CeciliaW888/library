@@ -16,7 +16,8 @@ Loaded from Google Fonts. `font-optical-sizing: auto` lets Fraunces adapt across
 
 What stays consistent across every artefact:
 
-- Mono, uppercase, letter-spaced "kicker" labels above section titles
+- Mono "kicker" labels above section titles, in sentence case
+- Body text 16px or more, nothing under 14px, contrast at least 4.5:1
 - Numbered sections and cards
 - Hairline (1px) borders and dividers
 - `fadeUp` entrance animation on scroll
