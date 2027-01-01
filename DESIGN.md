@@ -58,6 +58,10 @@ An ink notebook, in the soft-ink style of the `ceci-character` skill.
 - Hand lettering is for headings and short lines, never paragraphs.
 - New Chinese titles may need another Xiaolai file in `assets/fonts`. Until then they use a system font.
 
+## The motion gallery
+
+Curated and polished, not playful. White walls, Newsreader titles, lots of space, and one large piece beside two small ones. Movement is slow and eased, with no bounces, characters or thick outlines. Hand lettering never appears here. Replace a weak piece instead of adding a thirteenth.
+
 ## Conventions
 
 - **Light only.** No dark themes, and no switching to dark when the computer does.

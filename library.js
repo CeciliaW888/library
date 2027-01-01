@@ -92,8 +92,8 @@ const ITEMS = [
     find: 'spline react three fiber meshy tripo blender games' },
   { id: 'motion', type: 'play', shelf: 'three', title: 'Motion gallery',
     art: 'arc', paper: 'yellow',
-    takeaway: 'Sixteen small motion graphics to slow down, understand and borrow.',
-    size: '16 pieces, with code and prompts', updated: '2027-01', url: 'tools/motion-lab/',
+    takeaway: 'Twelve motion studies to slow down, understand and borrow.',
+    size: '12 pieces, with code and prompts', updated: '2027-01', url: 'tools/motion-lab/',
     find: 'motion lab graphics animation css svg title reveal chart bounce transition video design 动效 动画' },
 
   { id: 'berkshire', type: 'guide', shelf: 'world', title: 'Berkshire 13F, Q1 2026',
