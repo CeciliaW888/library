@@ -18,7 +18,7 @@ Search it in English, or try a few Chinese words like 爬虫 or 投资.
 |---|---|
 | [AI and code](https://ceciliaw888.github.io/library/?shelf=ai) | Build an AI agent, collect data from the web, run AI on your own PC |
 | [Data and maps](https://ceciliaw888.github.io/library/?shelf=data) | How a Power BI number is made, how web maps work, how Australia is cut into areas |
-| [3D and motion](https://ceciliaw888.github.io/library/?shelf=three) | Three.js from scratch, 3D with AI, four animations to take apart |
+| [3D and motion](https://ceciliaw888.github.io/library/?shelf=three) | Three.js from scratch, 3D with AI, sixteen small animations to borrow |
 | [Investing and the world](https://ceciliaw888.github.io/library/?shelf=world) | Berkshire’s holdings, who pays for defence, how the chip industry works |
 | [Stories and play](https://ceciliaw888.github.io/library/?shelf=play) | A 4x4 cube coach, Chinese classics, world myths, block worlds |
 
