@@ -95,6 +95,11 @@ const ITEMS = [
     takeaway: 'Twelve motion studies to slow down, understand and borrow.',
     size: '12 pieces, with code and prompts', updated: '2027-01', url: 'tools/motion-lab/',
     find: 'motion lab graphics animation css svg title reveal chart bounce transition video design 动效 动画' },
+  { id: 'websites', type: 'play', shelf: 'three', title: 'Website inspiration',
+    art: 'windows', paper: 'green',
+    takeaway: 'Twenty example websites. Start from what you’re making, then borrow what works.',
+    size: '20 sites, each with a guide', updated: '2027-01', url: 'https://ceciliaw888.github.io/website-inspiration/',
+    find: 'website web design gallery showcase landing page layout typography colour webgl canvas ideas examples 网站 网页 设计 灵感' },
 
   { id: 'berkshire', type: 'guide', shelf: 'world', title: 'Berkshire 13F, Q1 2026',
     art: 'cash', paper: 'green',
