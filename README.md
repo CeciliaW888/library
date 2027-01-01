@@ -2,8 +2,8 @@
 
 Everything I’ve made to understand something, in one searchable place: courses, guides and small tools.
 
-- **Library:** https://ceciliaw888.github.io/html-tools/
-- **Learn data and AI:** https://ceciliaw888.github.io/html-tools/learn/
+- **Library:** https://ceciliaw888.github.io/library/
+- **Learn data and AI:** https://ceciliaw888.github.io/library/learn/
 
 ## Add something
 
