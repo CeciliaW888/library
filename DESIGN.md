@@ -2,21 +2,27 @@
 
 Artefacts in this repo share one type system so the set reads as a family, while each keeps its own accent colour. Think of the gallery as a magazine: one house style, but every feature spread gets its own art direction.
 
-## Type system
+## Type for guides
 
-| Role | Typeface |
-|------|----------|
-| Display serif | **Fraunces** |
-| Body | **Inter** |
-| Mono / labels | **JetBrains Mono** |
+The title font follows the subject. Everything else stays the same.
 
-Loaded from Google Fonts. `font-optical-sizing: auto` lets Fraunces adapt across display and body sizes.
+| Role | Typeface | Use it for |
+|------|----------|------------|
+| Title, plain (default) | **Familjen Grotesk** 600 | Data, technical and work topics |
+| Title, reading | **Newsreader** 500 | Money, policy, history, ideas |
+| Title, hand | **Excalifont** 400 | Personal or playful pages only |
+| Text and labels | **Nunito Sans** | Everything that isn’t a title |
+| Code | **JetBrains Mono** | Real code only, never labels |
+
+Hand lettering on a serious subject makes it look less credible. If unsure, use plain.
+
+**Don’t use** Inter, Space Grotesk, Instrument Serif, Fraunces, Geist, Poppins, Montserrat, Roboto, Open Sans, Lato or Playfair Display. AI picks them by default, so pages look generated.
 
 ## Shared grammar
 
 What stays consistent across every artefact:
 
-- Mono "kicker" labels above section titles, in sentence case
+- No tiny spaced-out capitals above titles
 - Body text 16px or more, nothing under 14px, contrast at least 4.5:1
 - Numbered sections and cards
 - Hairline (1px) borders and dividers

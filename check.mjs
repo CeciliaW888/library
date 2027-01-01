@@ -27,5 +27,13 @@ const parts = ['artefacts/index.html', 'artefacts/waffle-chart-animated.html'];
 const pages = [...readdirSync('artefacts').filter(f => f.endsWith('.html')).map(f => 'artefacts/' + f), ...readdirSync('tools').map(d => `tools/${d}/`)];
 for (const p of pages) if (!parts.includes(p) && !ITEMS.some(i => i.url === p)) say(p, 'has no entry in library.js');
 
+// Fonts AI picks by default. Flags one that is loaded or named first, not one sitting in a fallback list.
+const no = '(Inter|Space[ +]Grotesk|Instrument[ +]Serif|Fraunces|Geist|Poppins|Montserrat|Roboto|Open[ +]Sans|Lato|Playfair[ +]Display)';
+const loaded = new RegExp(`family=${no}[:&"']`), first = new RegExp(`(?:font-family|--[\\w-]*(?:font|sans|serif|mono|display|body)[\\w-]*)\\s*[:=]\\s*["']?${no}["',;}]`);
+for (const p of pages) {
+  const html = readFileSync(p.endsWith('/') ? p + 'index.html' : p, 'utf8'), hit = html.match(loaded) ?? html.match(first);
+  if (hit) say(p, `uses ${hit[1].replace('+', ' ')}, see the font rules in DESIGN.md`);
+}
+
 console.log(bad.length ? bad.join('\n') + `\n\n${bad.length} to fix` : `All good: ${ITEMS.length} items`);
 process.exit(bad.length ? 1 : 0);

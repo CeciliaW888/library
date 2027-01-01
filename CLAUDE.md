@@ -22,6 +22,12 @@ It isn’t finished until it has an entry. Don’t hand-write cards in HTML.
 - Use an existing shelf. Suggest a new one only when three or more items would sit on it.
 - If investing content dates quickly, say “Snapshot” in `size`.
 
+## Font rules
+
+- Title font follows the subject: Familjen Grotesk for data and technical (the default), Newsreader for money, policy and ideas. Hand lettering only for personal or playful pages.
+- Text is Nunito Sans. JetBrains Mono is for real code only.
+- Never use the fonts listed under “Don’t use” in `DESIGN.md`. `check.mjs` fails on them.
+
 ## Drawing rules
 
 One palette for everything, and a different drawing for every item. Full version in `DESIGN.md`.
