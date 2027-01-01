@@ -41,22 +41,23 @@ What changes per artefact — accent colour and component density — chosen by 
 
 ## The library
 
-An ink notebook, in the soft-ink style of the `ceci-character` skill.
+A quiet white page with a row of printed posters. The page stays calm so the colour comes from the work.
 
 | Part | Choice |
 |------|--------|
-| Page | Dotted paper `#FBFAF6`, sheet `#FFFDF8` |
-| Ink | `#1D1B19` |
-| Colours | Coral `#E2694E`, blue `#2B478F`. Helpers: yellow `#F6C95C`, green `#8FB996` |
-| Headings | Excalifont, with Xiaolai 小赖 for Chinese |
-| Reading text | Nunito Sans |
+| Page | White `#FFFFFF`, with warm grey lines `#E6E5E1` |
+| Words | Deep green `#003F33`, titles `#0B755C` |
+| Highlight | Pink `#EE9CB2` for the name and lines, `#F8CDD8` behind the changing word, `#BF4269` for small labels |
+| One rule | Gold `#FFD372`, under the title of an opened poster |
+| Headline and titles | Mukta 200 and 300 |
+| Summaries | Source Serif 4, with italics for counts |
+| Name | Sacramento, only for “Ceci’s library” |
 
-**One palette, different drawings.** Every item uses the same colours, paper and line. Only the drawing changes. Nothing gets a colour of its own, so new items never need a colour decision.
-
-- Coral marks one thing at a time: the underline, the chosen shelf, the key part of a drawing.
-- Coral is too light for small text. Use blue or ink.
-- Hand lettering is for headings and short lines, never paragraphs.
-- New Chinese titles may need another Xiaolai file in `assets/fonts`. Until then they use a system font.
+- Pink is a highlight, never the page colour.
+- Category labels are small spaced capitals under an italic count. This is the one place they are allowed.
+- The carousel is the opening, not the whole page. The full list, with a name and summary for every item, starts just below it.
+- Posters hang straight when still and bend only while they move.
+- Everything works without the carousel: the list is plain links. People who turn off motion get still posters.
 
 ## The motion gallery
 

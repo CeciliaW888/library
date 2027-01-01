@@ -4,70 +4,42 @@
 <meta charset="utf-8">
 <title>Ceci’s library</title>
 <meta name="description" content="Courses, guides and small tools about AI, data, 3D, investing and stories, in one searchable place.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e2694e'/%3E%3Cpath d='M8 7h5v18H8zM14 10h5v15h-5z' fill='%23fff'/%3E%3Cpath d='M20 9l5-1 3 16-5 1z' fill='%232b478f'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ee9cb2'/%3E%3Cpath d='M8 7h5v18H8zM14 10h5v15h-5z' fill='%23fff'/%3E%3Cpath d='M20 9l5-1 3 16-5 1z' fill='%23003f33'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&display=swap">
-<link rel="preload" href="assets/fonts/excalifont.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@200;300;400;500;700&family=Sacramento&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="wrap">
-<nav aria-label="Main"><a href="https://ceciliawang.net">About Ceci</a></nav>
-<div class="hero">
-<div class="say">
-<h1>Ceci’s library</h1>
-<svg class="under" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C120 4 330 12 596 7" fill="none" stroke="#e2694e" stroke-width="7" stroke-linecap="round"/></svg>
-<p>Everything I learn makes my planet grow. This is where I keep it all.</p>
-<label class="search"><svg id="box" aria-hidden="true"></svg><input id="q" type="search" placeholder="What are you looking for?" aria-label="Search the library" autocomplete="off"></label>
+<div class="hero" id="hero">
+  <div class="stage" id="stage"></div>
+  <nav aria-label="Main"><a class="mark" href="#hero">Ceci’s library</a><a href="#all">Everything</a><a href="https://ceciliawang.net">About</a></nav>
+  <h1 id="h" aria-label="I wanted to understand something, so I built it.">I wanted to understand<br><span class="word" id="word"></span>, so I built it.</h1>
+  <div class="foot"><div class="ctl"><button id="prev" aria-label="Previous poster"><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg></button><p id="cap"></p><button id="next" aria-label="Next poster"><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button></div><div class="tabs" id="tabs" role="group" aria-label="Categories"></div></div>
+  <div class="open" id="open" role="region" aria-label="About this piece"><em id="ok"></em><h2 id="ot"></h2><hr><p id="op"></p><a class="go" id="og">Open it</a><button class="shut" id="shut" aria-label="Back to the posters"><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></div>
 </div>
-<img class="me" src="assets/ceci-reading.webp" width="1024" height="1024" alt="Ceci reading a book">
-<svg class="planet" viewBox="-60 -115 120 118" aria-hidden="true" stroke="#1d1b19" stroke-linecap="round"><ellipse cx="0" cy="-46" rx="42" ry="41" fill="#fffdf8" stroke-width="3.5"/><path d="M-41-38C-20-46-10-28 4-30C18-32 24-24 41-30C38-14 22-5 0-5C-22-5-38-16-41-38Z" fill="#2b478f" stroke-width="2.5"/><circle cx="-13" cy="-54" r="3.4" fill="#1d1b19" stroke="none"/><circle cx="13" cy="-54" r="3.4" fill="#1d1b19" stroke="none"/><path d="M-5-47q5 5 10 0M0-87V-98M0-98q-12-2-13-11q13-1 13 11q1-11 13-10q0 9-13 10" fill="none" stroke-width="3"/></svg>
-</div>
-</header>
-<svg class="edge" viewBox="0 0 1440 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6C300 3 700 8 1440 5" stroke="#1d1b19" stroke-width="5" fill="none"/></svg>
-<div class="chips"><div class="wrap" id="chips" role="group" aria-label="Choose a shelf"></div></div>
-<main><div class="wrap">
-<p id="count" class="count" role="status" hidden></p>
-<div id="shelves"></div>
-</div></main>
-<footer><div class="wrap"><a href="https://ceciliawang.net">ceciliawang.net</a><a href="https://www.xiaohongshu.com/user/profile/5dd4e8eb00000000010036a8">RedNote 小红书</a><a href="https://github.com/CeciliaW888/library">Source on GitHub</a></div></footer>
+<main id="all"><div class="head"><h2>Everything in the library</h2><div class="find"><label for="q">Search the library</label><input id="q" type="search" placeholder="Search maps, chips or 投资" autocomplete="off"></div></div><div id="list" aria-live="polite"></div></main>
+<footer><p>I’m Ceci. When I want to understand something, I build it.</p><a href="https://www.xiaohongshu.com/user/profile/5dd4e8eb00000000010036a8">RedNote 小红书</a><a href="https://github.com/CeciliaW888/library">Source on GitHub</a></footer>
 <script src="library.js"></script>
-<script src="assets/vendor/rough.js"></script>
-<script src="covers.js"></script>
 <script>
-{
-  const $ = id => document.getElementById(id), q = $('q'), params = new URLSearchParams(location.search);
-  let shelf = SHELVES.some(s => s.id === params.get('shelf')) ? params.get('shelf') : '';
-  q.value = params.get('q') || '';
-  const text = it => [it.title, it.takeaway, it.size, it.find, TYPE[it.type], SHELVES.find(s => s.id === it.shelf).name].join(' ').toLowerCase();
-  const index = new Map(ITEMS.map(it => [it, text(it)]));
-
-  function render() {
-    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const hits = ITEMS.filter(it => (!shelf || it.shelf === shelf) && words.every(w => index.get(it).includes(w) || (w.length > 3 && w.endsWith('s') && index.get(it).includes(w.slice(0, -1)))));
-    $('chips').innerHTML = [{ id: '', name: 'Everything' }, ...SHELVES].map(s => `<button data-shelf="${s.id}" aria-pressed="${s.id === shelf}">${s.name}</button>`).join('');
-    $('count').hidden = !words.length;
-    $('count').textContent = `${hits.length} ${hits.length === 1 ? 'match' : 'matches'}` + (shelf ? ' in ' + SHELVES.find(s => s.id === shelf).name : '');
-    $('shelves').innerHTML = !hits.length ? `<p class="empty">Nothing here matches that. Try one shorter word, or <button id="clear">show everything</button>.</p>`
-      : words.length ? `<ul class="grid">${hits.map(cardHTML).join('')}</ul>`
-      : SHELVES.map(s => [s, hits.filter(i => i.shelf === s.id)]).filter(x => x[1].length).map(([s, list]) => `<section><h2>${s.name}</h2><ul class="grid">${list.map(cardHTML).join('')}</ul></section>`).join('');
-    addSketches($('shelves'));
-    const p = new URLSearchParams(); if (words.length) p.set('q', q.value.trim()); if (shelf) p.set('shelf', shelf);
-    try { history.replaceState(null, '', p.size ? '?' + p : location.pathname); } catch {}
+  // The full list. It works even if the posters above cannot be drawn.
+  const $ = id => document.getElementById(id), params = new URLSearchParams(location.search), asked = params.get('shelf');
+  const KIND = { course: 'Course', guide: 'Guide', play: 'Interactive' }, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const on = id => ITEMS.filter(i => i.shelf === id), safe = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+  const text = new Map(ITEMS.map(i => [i, [i.title, i.takeaway, i.size, i.find, KIND[i.type], SHELVES.find(s => s.id === i.shelf).name].join(' ').toLowerCase()]));
+  const item = i => `<li><a href="${i.url}"><img src="posters/${i.id}.webp" width="900" height="1200" loading="lazy" alt=""><div><h4>${safe(i.title)}</h4><p>${safe(i.takeaway)}</p><small>${KIND[i.type]}, ${safe(i.size)}</small></div></a></li>`;
+  const shelf = (name, L, id = '') => `<section class="shelf" id="${id}"><h3><em>${L.length} ${L.length === 1 ? 'piece' : 'pieces'}</em><b>${name}</b></h3><ul>${L.map(item).join('')}</ul></section>`;
+  function list() {
+    const words = $('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean).map(w => w.length > 3 ? w.replace(/s$/, '') : w), hits = ITEMS.filter(i => words.every(w => text.get(i).includes(w)));
+    $('list').innerHTML = !words.length ? SHELVES.map(s => shelf(s.name, on(s.id), s.id)).join('') : hits.length ? shelf('Matches', hits) : '<p class="none">Nothing yet. Try one shorter word.</p>';
   }
-  q.addEventListener('input', render);
-  document.addEventListener('click', e => {
-    const b = e.target.closest('[data-shelf]');
-    if (b) { shelf = b.dataset.shelf; render(); document.querySelector(`[data-shelf="${shelf}"]`).focus({ preventScroll: true }); const y = document.querySelector('main').offsetTop - 66; if (scrollY > y) scrollTo(0, y); }
-    if (e.target.id === 'clear') { q.value = ''; shelf = ''; render(); q.focus(); }
-  });
-  document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); q.select(); } });
-  const box = $('box'), frame = () => box.replaceChildren(rough.svg(box).rectangle(2, 2, box.clientWidth - 4, box.clientHeight - 4, { fill: WHITE, fillStyle: 'solid', stroke: INK, strokeWidth: 3.2, roughness: 1.3, seed: 3 }));
-  addEventListener('resize', frame); frame();
-  render();
-}
+  $('q').value = params.get('q') || ''; list();
+  $('q').oninput = () => { list(); try { history.replaceState(null, '', $('q').value.trim() ? '?q=' + encodeURIComponent($('q').value.trim()) : location.pathname); } catch {} };
+  // old links such as ?shelf=data and ?q=map go straight to what they name
+  if ($('q').value) $('all').scrollIntoView({ behavior: 'instant' }); else if (asked) $(SHELVES.find(s => s.id === asked)?.id)?.scrollIntoView({ behavior: 'instant' });
+  addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); $('q').select(); } });
 </script>
+<script type="module" src="carousel.js"></script>
 </body>
 </html>

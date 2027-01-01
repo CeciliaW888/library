@@ -30,7 +30,7 @@ Open this repo in Claude Code and say:
 
 > Add this to the library.
 
-By hand, copy an entry in [`library.js`](library.js), change it, then run `node check.mjs`. It tells you if anything is missing. The rules are in [`CLAUDE.md`](CLAUDE.md) and the look is in [`DESIGN.md`](DESIGN.md).
+By hand, copy an entry in [`library.js`](library.js), change it, draw its poster in [`posters/draw.html`](posters/draw.html), then run `node check.mjs`. It tells you if anything is missing. The rules are in [`CLAUDE.md`](CLAUDE.md) and the look is in [`DESIGN.md`](DESIGN.md).
 
 ---
 
