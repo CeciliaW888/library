@@ -19,7 +19,7 @@ header p{margin:4px 0 0;color:var(--soft);font-size:18px}
 .dot.done::after{content:"✓";position:absolute;top:-8px;right:-8px;font-size:13px;background:#22c55e;border-radius:50%;width:20px;height:20px;line-height:18px;border:2px solid #fff}
 .dot.mix{background:#64748b}
 main{display:grid;grid-template-columns:minmax(320px,1.1fr) minmax(300px,1fr);gap:18px;max-width:1240px;margin:0 auto;padding:0 14px 30px}
-@media (max-width:860px){main{grid-template-columns:1fr}}
+@media (max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--card);border-radius:26px;box-shadow:0 6px 0 rgba(0,0,0,.08),0 10px 30px rgba(0,0,0,.06);padding:14px}
 #cubePanel{position:sticky;top:8px;align-self:start}
 @media (max-width:860px){#cubePanel{position:relative;top:0}}
@@ -46,6 +46,7 @@ main{display:grid;grid-template-columns:minmax(320px,1.1fr) minmax(300px,1fr);ga
 .chip.past{background:#dcfce7;color:#15803d}
 .chip.now{border-color:var(--ink);background:#fde68a}
 #controls{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:520px){#controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .btn{font-family:inherit;border:none;border-radius:20px;min-height:64px;font-size:20px;font-weight:800;color:#fff;cursor:pointer;
   box-shadow:0 6px 0 rgba(0,0,0,.22);transition:transform .08s,box-shadow .08s;padding:6px 12px;touch-action:manipulation;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
