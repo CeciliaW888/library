@@ -8,7 +8,7 @@ A public, searchable library of things Ceci made to understand something. It is 
    - One page to read: `artefacts/<name>.html`. One page to use: `tools/<name>/index.html`.
    - Has chapters or lessons: its own repo and page. Never merge a course into this repo.
 2. Add one entry to `ITEMS` in `library.js`. The fields are explained at the top of that file.
-3. Draw its cover: add a function to `ART` in `covers.js` (rules below).
+3. Draw it: add a function to `ART` in `covers.js` (rules below).
 4. Run `node check.mjs` and fix what it reports.
 5. Look at the library in a browser at desktop and phone width.
 
@@ -22,13 +22,15 @@ It isn’t finished until it has an entry. Don’t hand-write cards in HTML.
 - Use an existing shelf. Suggest a new one only when three or more items would sit on it.
 - If investing content dates quickly, say “Snapshot” in `size`.
 
-## Cover rules
+## Drawing rules
 
-Same object, different art. Full version in `DESIGN.md`.
+One palette for everything, and a different drawing for every item. Full version in `DESIGN.md`.
 
-- Never change cover size, lettering, title position or the three shapes (`course`, `guide`, `play`).
-- Draw something from the subject itself, in flat shapes, below y=170 of the 300 x 400 canvas.
-- One background, one lettering colour, one accent. Don’t repeat a neighbour’s colour.
+- Draw the subject itself: a map for maps, a cube for the cube. Two or three simple shapes, big enough to read on a phone.
+- Use only the colours named at the top of `covers.js`: paper, ink, coral, blue, with yellow and green as helpers.
+- Draw with the helpers (`p`, `c`, `b`, `l`, `d`, `curve`) so every line looks hand-inked. The page is 560 x 420; keep 40 clear at the edges.
+- `paper` is the colour behind the drawing. Don’t repeat the neighbour’s.
+- Never give an item its own brand colour, and no purple.
 
 ## Don’t
 
@@ -43,10 +45,11 @@ Same object, different art. Full version in `DESIGN.md`.
 | Path | What it is |
 |------|------------|
 | `library.js` | The list of everything. Usually the only file to edit. |
-| `covers.js`, `site.css`, `index.html` | The covers, the look and the library page |
+| `covers.js`, `site.css`, `index.html` | The drawings, the look and the library page |
 | `check.mjs` | Checks every entry. Run it before finishing. |
 | `artefacts/`, `tools/` | Single-page guides and tools. Each is one HTML file, with no build step. |
 | `learn/`, `artefacts/index.html` | Forward old addresses to the library |
+| `assets/` | Ceci’s picture, the hand lettering fonts and Rough.js, which makes the inked lines |
 | `assets/readme/` | README pictures, in the soft-ink Ceci style from the `ceci-character` skill |
 
 Preview with `python3 -m http.server 8000`.

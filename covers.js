@@ -1,66 +1,56 @@
-// Draws the covers. Same size, lettering and title position every time; only the art changes.
-// Shape shows the type: course = book, guide = folded sheet, play = rounded tag.
+// Draws the ink sketches with Rough.js (assets/vendor/rough.js), on a 560 x 420 page.
+// One palette for everything: paper, ink, coral and blue, with yellow and green as helpers. The drawing makes each item different.
+const INK = '#1d1b19', CORAL = '#e2694e', BLUE = '#2b478f', YELLOW = '#f6c95c', GREEN = '#8fb996', WHITE = '#fffdf8', SKY = '#cfe0ef';
+const PAPER = { pink: '#f9d5ca', blue: '#cfe0ef', yellow: '#fbe6b4', green: '#dfe8d6' };
+
+// Each drawing gets p(points, fill), c(x, y, diameter, fill), b(x, y, w, h, fill), l(x1, y1, x2, y2), d(path, fill), curve(points). Options last.
 const ART = (() => {
-  const C = (x, y, r, a = '') => `<circle cx="${x}" cy="${y}" r="${r}" ${a}/>`;
-  const R = (x, y, w, h, a = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" ${a}/>`;
-  const P = (d, a = '') => `<path d="${d}" ${a}/>`;
-  const line = (c, w = 2, o = 1) => `fill="none" stroke="${c}" stroke-width="${w}" opacity="${o}" stroke-linecap="round" stroke-linejoin="round"`;
-  const range = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
-  // one isometric block: top, left and right faces
-  const block = (x, y, s, t, l, r) => { const a = s * .866, b = s / 2;
-    return P(`M${x} ${y}l${a} ${b}l${-a} ${b}l${-a} ${-b}z`, `fill="${t}"`) + P(`M${x - a} ${y + b}l${a} ${b}v${s}l${-a} ${-b}z`, `fill="${l}"`) + P(`M${x + a} ${y + b}l${-a} ${b}v${s}l${a} ${-b}z`, `fill="${r}"`); };
+  const T = Math.PI * 2, n = (k, f) => Array.from({ length: k }, (_, i) => f(i)), ring = (x, y, r, k, a = 0) => n(k, i => [x + r * Math.cos(a + i * T / k), y + r * Math.sin(a + i * T / k)]);
+  const thin = { strokeWidth: 2.6 }, blue = { stroke: BLUE, strokeWidth: 9 };
+  const block = (g, x, y, s, t, l, r) => { const a = s * .866, h = s / 2; g.p([[x, y], [x + a, y + h], [x, y + s], [x - a, y + h]], t); g.p([[x - a, y + h], [x, y + s], [x, y + 2 * s], [x - a, y + h + s]], l); g.p([[x + a, y + h], [x, y + s], [x, y + 2 * s], [x + a, y + h + s]], r); };
   return {
-    loop: (k, p) => C(150, 272, 84, line(k, 2, .35)) + C(150, 272, 58, line(k, 2, .35)) + P('M150 188a84 84 0 0 1 73 126', line(p, 9)) + P('M235 300l-13 18l-17 -14', line(p, 9)) + C(150, 272, 27, `fill="${p}"`) + C(77, 230, 13, `fill="${k}"`) + C(92, 333, 13, `fill="${k}"`) + C(208, 272, 8, `fill="${k}"`),
-    stairs: (k, p) => C(214, 226, 44, `fill="${p}"`) + P('M0 400V362H60V332H118V300H176V268H234V236H300V400z', `fill="${k}"`) + P('M0 362H60V332H118V300H176V268H234V236H300', line('#fff', 2, .5)),
-    bricks: (k, p) => range(6, r => range(5, c => { const x = -38 + c * 78 + (r % 2) * 38, y = 212 + r * 32; return r === 2 && c === 2 ? '' : R(x, y, 72, 26, `rx="2" fill="${k}" opacity="${.14 + r * .04}"`); })) + R(158, 246, 72, 26, `rx="2" fill="${p}" transform="rotate(-9 194 259)"`),
-    web: (k, p) => range(12, i => { const a = i * Math.PI / 6; const l = Math.sin(a) < -.4 ? 128 : 260; return P(`M196 296L${196 + l * Math.cos(a)} ${296 + l * Math.sin(a)}`, line(k, 1.5, .55)); }) + range(6, r => P(range(13, i => { const a = i * Math.PI / 6, d = 16 + r * 21; return (i ? `Q${196 + d * .86 * Math.cos(a - .26)} ${296 + d * .86 * Math.sin(a - .26)} ` : 'M') + `${196 + d * Math.cos(a)} ${296 + d * Math.sin(a)}`; }), line(k, 1.5, .55))) + R(112, 282, 34, 34, `fill="${p}" transform="rotate(14 129 299)"`),
-    gpu: (k, p) => R(30, 212, 240, 120, `rx="10" fill="${k}" opacity=".16"`) + R(30, 212, 240, 120, `rx="10" ${line(k, 2, .8)}`) + [92, 208].map(x => C(x, 272, 45, line(k, 2, .8)) + range(9, i => P(`M${x} 272q18 -14 14 -40`, line(p, 5) + ` transform="rotate(${i * 40} ${x} 272)"`)) + C(x, 272, 10, `fill="${p}"`)).join('') + R(62, 332, 120, 14, `fill="${p}"`) + range(11, i => R(66 + i * 10.5, 334, 5, 12, 'fill="#a8d8cb"')),
-    nest: (k, p) => range(5, i => R(34 + i * 22, 206 + i * 15, 232 - i * 44, 158 - i * 30, `rx="${14 - i * 2}" ${line(i === 4 ? p : k, i === 4 ? 0 : 2.5, .35 + i * .15)}`)) + P('M134 274l14 11l-14 11M156 298h16', line(p, 6)),
-    graph: (k, p) => { const v = [...Array(7)].map((_, i) => [150 + 92 * Math.sin(i * 2 * Math.PI / 7), 280 - 92 * Math.cos(i * 2 * Math.PI / 7)]); return v.map((a, i) => v.slice(i + 1).map(b => P(`M${a}L${b}`, line(k, 1.6, .55))).join('')).join('') + v.map((a, i) => C(a[0], a[1], 11, `fill="${i % 3 ? '#fff' : p}" stroke="${k}" stroke-width="2"`)).join(''); },
-    layers: (k, p) => range(6, i => P(`M150 ${318 - i * 23}l104 34l-104 34l-104 -34z`, `fill="${i === 0 ? p : '#fff'}" fill-opacity="${i === 0 ? 1 : .82}" stroke="${k}" stroke-width="2"`)) + [0, 1, 2, 3].map(i => R(112 + i * 20, 226 - i * 9, 12, 16 + i * 9, `fill="${p}"`)).join(''),
-    tiles: (k, p) => [[1, 190, 34], [2, 236, 66], [4, 296, 104]].map(([n, y, w]) => { const h = w * .36, pt = (u, v) => `${150 + (u - v) * w} ${y + (u + v - 1) * h}`; let s = ''; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) s += P(`M${pt(i / n, j / n)}L${pt((i + 1) / n, j / n)}L${pt((i + 1) / n, (j + 1) / n)}L${pt(i / n, (j + 1) / n)}z`, `fill="${i === n - 1 && j === (n >> 1) ? p : k}" fill-opacity="${i === n - 1 && j === (n >> 1) ? 1 : .2}" stroke="${k}" stroke-width="1.6"`); return s; }).join(''),
-    areas: (k, p) => P('M24 250L92 196L150 222L214 186L282 236L270 322L204 372L118 352L50 366z', `fill="#fff" fill-opacity=".55" stroke="${k}" stroke-width="2.5"`) + P('M150 222L138 290L50 366M138 290L204 372M138 290L222 274L214 186M222 274L270 322M92 196L84 268L138 290M84 268L30 290', line(k, 1.8, .8)) + P('M62 312C96 232 170 250 190 224S262 262 236 318S96 372 62 312z', `fill="${p}" fill-opacity=".16" stroke="${p}" stroke-width="4" stroke-dasharray="9 7"`),
-    tree: (k, p) => P('M52 292H96M96 226V358M96 226H150M96 292H150M96 358H150M172 292H206M206 262V322M206 262H232M206 322H232', line(k, 2.5, .6)) + C(46, 292, 18, `fill="${k}"`) + [226, 292, 358].map((y, i) => C(160, y, 13, `fill="${i === 1 ? p : k}"`)).join('') + C(242, 262, 9, `fill="${k}"`) + C(242, 322, 13, `fill="${p}"`),
-    sphere: (k, p) => C(150, 284, 92, line(k, 2, .8)) + [26, 54, 78].map(r => `<ellipse cx="150" cy="284" rx="${r}" ry="92" ${line(k, 1.5, .55)}/>`).join('') + [-60, -30, 0, 30, 60].map(y => { const w = Math.sqrt(92 * 92 - y * y); return `<ellipse cx="150" cy="${284 + y}" rx="${w}" ry="${w * .16}" ${line(y ? k : p, y ? 1.5 : 4, y ? .55 : 1)}/>`; }).join('') + C(238, 290, 10, `fill="${p}"`),
-    facets: (k, p) => P('M150 188L232 236L150 262z', 'fill="#fff"') + P('M150 188L68 236L150 262z', 'fill="#b9a8e6"') + P('M68 236L150 262L150 378L68 326z', 'fill="#7a64c4"') + P('M232 236L150 262L150 378L232 326z', `fill="${k}"`) + P('M150 262L232 326L150 378z', `fill="${p}"`),
-    arc: (k, p) => P('M20 356C70 150 190 150 280 330', line(k, 2, .5)) + [[28, 326, .12], [52, 268, .2], [88, 222, .32], [134, 200, .48], [184, 212, .7]].map(([x, y, o], i) => C(x, y, 12 + i * 4, `fill="${p}" opacity="${o}"`)).join('') + C(238, 262, 34, `fill="${p}"`),
-    cash: (k, p) => [[30, 62], [54, 44], [78, 30], [102, 22], [126, 15]].map(([x, h]) => R(x, 364 - h, 18, h, `fill="${k}" opacity=".55"`)).join('') + R(156, 196, 114, 168, `fill="${p}"`) + range(13, i => P(`M156 ${208 + i * 12}H270`, line('#23503d', 1.5, .45))) + P('M24 364H276', line(k, 2.5)),
-    wafer: (k, p) => { let s = C(168, 290, 100, 'fill="#eef2f6"') + C(168, 290, 100, line(k, 2)); for (let i = -4; i < 4; i++) for (let j = -4; j < 4; j++) { const x = 168 + i * 23, y = 290 + j * 23; if ([[0, 0], [23, 0], [0, 23], [23, 23]].every(([a, b]) => Math.hypot(x + a - 168, y + b - 290) < 95)) s += R(x + 2, y + 2, 19, 19, `fill="${i === 1 && j === -2 ? p : k}" opacity="${i === 1 && j === -2 ? 1 : .18 + ((i * 5 + j * 3 + 40) % 4) * .1}"`); } return s; },
-    radar: (k, p) => [30, 62, 94, 126, 158].map(r => C(214, 318, r, line(k, 1.6, .45))).join('') + P('M214 318L96 212A159 159 0 0 1 176 164z', `fill="${p}" opacity=".35"`) + P('M214 318L96 212', line(p, 3)) + C(214, 318, 9, `fill="${p}"`) + C(112, 286, 7, `fill="${k}"`) + C(160, 236, 7, `fill="${k}"`) + C(246, 226, 7, `fill="${k}"`),
-    network: (k, p) => { const n = [[150, 280, 24], [72, 226, 13], [226, 212, 15], [248, 302, 11], [196, 358, 14], [94, 348, 17], [42, 292, 8], [150, 204, 8], [270, 250, 6], [140, 372, 7]]; return [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [1, 6], [1, 7], [2, 7], [2, 8], [3, 8], [4, 9], [5, 9], [5, 6], [3, 4]].map(([a, b], i) => P(`M${n[a][0]} ${n[a][1]}L${n[b][0]} ${n[b][1]}`, line(k, 2, .7) + (i % 3 ? '' : ' stroke-dasharray="6 6"'))).join('') + n.map(([x, y, r], i) => C(x, y, r, `fill="${i ? (i % 4 ? k : '#fff') : p}"`)).join(''); },
-    cube: (k) => { const col = ['#f7cf3c', '#2f9e5b', '#e2533a'], a = 22.5, b = 13, h = 26; let s = ''; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const q = `stroke="${k}" stroke-width="2.5" stroke-linejoin="round"`, mix = (n, d) => (i * 3 + j * 5 + n) % 7 === 0 ? col[(d + 1) % 3] : col[d]; s += P(`M${150 + (i - j) * a} ${178 + (i + j) * b}l${a} ${b}l${-a} ${b}l${-a} ${-b}z`, `fill="${mix(1, 0)}" ${q}`) + P(`M${60 + i * a} ${230 + i * b + j * h}l${a} ${b}v${h}l${-a} ${-b}z`, `fill="${mix(3, 1)}" ${q}`) + P(`M${150 + i * a} ${282 - i * b + j * h}l${a} ${-b}v${h}l${-a} ${b}z`, `fill="${mix(2, 2)}" ${q}`); } return s; },
-    hills: (k, p) => C(214, 210, 30, `fill="${p}"`) + P('M0 300Q50 210 96 268T190 250T300 290V400H0z', `fill="${k}" opacity=".22"`) + P('M0 336Q70 254 132 318T300 318V400H0z', `fill="${k}" opacity=".45"`) + P('M0 372Q90 318 170 360T300 352V400H0z', `fill="${k}"`) + P('M70 232q9 -9 18 0q9 -9 18 0M112 212q7 -7 14 0q7 -7 14 0', line(k, 2.5)),
-    sunsea: (k, p) => C(150, 290, 62, `fill="${p}"`) + range(16, i => P('M150 212V192', line(p, 5) + ` transform="rotate(${i * 22.5} 150 290)"`)) + R(0, 306, 300, 94, 'fill="#3f74b5"') + range(4, r => P(`M${-20 - (r % 2) * 20} ${318 + r * 24}` + range(9, () => 'q20 -18 40 0'), line('#fff', 3.5, .95 - r * .18))),
-    voxels: (k, p) => { const g = ['#8cc068', p, '#466b36'], d = ['#d9a066', '#b57a44', '#8f5c31'], s = 30, at = (x, y, z) => [150 + (x - y) * s * .866, 276 + (x + y) * s / 2 - z * s]; return [[0, 0, 2], [1, 0, 1], [0, 1, 1], [2, 0, 0], [1, 1, 0], [0, 2, 0]].map(([x, y, h]) => range(h + 1, z => block(...at(x, y, z), s, ...(z === h ? g : d)))).join('') + P('M30 232h44v-12h-12v-12h-20v12h-12zM214 214h48v-12h-14v-10h-20v10h-14z', 'fill="#fff"'); },
-    plain: (k, p) => [110, 84, 58, 32].map((r, i) => C(190, 320, r, i === 3 ? `fill="${p}"` : line(k, 2, .5))).join(''),
+    loop(g) { g.c(280, 212, 300); g.d('M280 62A150 150 0 0 1 418 272', undefined, { stroke: CORAL, strokeWidth: 12 }); g.p([[440, 246], [414, 302], [384, 252]], CORAL); g.b(222, 168, 116, 90, WHITE); g.c(256, 206, 15, INK); g.c(304, 206, 15, INK); g.l(262, 234, 298, 234); g.l(280, 168, 280, 138); g.c(280, 130, 20, YELLOW); g.c(140, 162, 52, YELLOW); g.c(192, 336, 52, BLUE); },
+    stairs(g) { g.c(420, 104, 96, YELLOW); n(5, i => g.b(60 + i * 88, 330 - i * 52, 88, 52 + i * 52, [WHITE, '#f9d5ca', WHITE, '#f9d5ca', CORAL][i])); g.l(456, 122, 456, 52); g.p([[456, 52], [506, 70], [456, 88]], BLUE); },
+    bricks(g) { for (let y = 0; y < 5; y++) for (let x = -1; x < 5; x++) { const X = 70 + x * 104 + (y % 2) * 52, w = Math.min(100, 490 - X); if (X < 66 || w < 40 || (y === 2 && x === 2)) continue; g.b(X, 104 + y * 50, w - 6, 44, (y * 3 + x) & 1 ? CORAL : '#f08f78'); } g.p([[300, 70], [398, 52], [406, 96], [308, 114]], YELLOW); },
+    web(g) { const q = [300, 214]; ring(...q, 185, 12).forEach(e => g.l(...q, ...e, thin)); n(5, k => g.p(ring(...q, (k + 1) * 33, 12), undefined, thin)); g.b(150, 230, 62, 48, YELLOW); g.c(372, 150, 54, INK); g.c(372, 118, 30, INK); [366, 380].forEach(x => g.c(x, 114, 8, WHITE, { strokeWidth: 1 })); },
+    gpu(g) { g.b(66, 120, 428, 190, WHITE); [180, 380].forEach(x => { g.c(x, 215, 150, '#dfe8d6'); n(6, i => { const a = i * T / 6; g.curve([[x, 215], [x + 34 * Math.cos(a + .5), 215 + 34 * Math.sin(a + .5)], [x + 68 * Math.cos(a), 215 + 68 * Math.sin(a)]], { stroke: CORAL, strokeWidth: 8 }); }); g.c(x, 215, 36, BLUE); }); g.b(110, 310, 190, 26, YELLOW); n(8, i => g.l(128 + i * 22, 314, 128 + i * 22, 334, thin)); },
+    nest(g) { n(3, i => g.b(70 + i * 40, 60 + i * 34, 420 - i * 80, 300 - i * 68, [WHITE, SKY, WHITE][i])); g.curve([[222, 186], [258, 212], [222, 238]], { stroke: CORAL, strokeWidth: 10 }); g.l(284, 240, 338, 240, { stroke: CORAL, strokeWidth: 10 }); [94, 118, 142].forEach((x, i) => g.c(x, 78, 14, [CORAL, YELLOW, GREEN][i], thin)); },
+    graph(g) { const v = ring(280, 212, 150, 7, -T / 4); v.forEach((a, i) => v.slice(i + 1).forEach(b => g.l(...a, ...b, { stroke: BLUE, strokeWidth: 2.4, roughness: 1 }))); v.forEach((a, i) => g.c(...a, 42, i % 3 ? WHITE : YELLOW)); },
+    layers(g) { n(5, i => g.p([[280, 306 - i * 40], [462, 346 - i * 40], [280, 386 - i * 40], [98, 346 - i * 40]], [CORAL, WHITE, SKY, WHITE, YELLOW][i])); [[226, 52], [262, 82], [298, 112]].forEach(([x, h]) => g.b(x, 186 - h, 28, h, BLUE)); },
+    tiles(g) { const m = (p, f) => g.p(p, f); m([[70, 130], [210, 80], [210, 330], [70, 380]], WHITE); m([[210, 80], [350, 130], [350, 380], [210, 330]], '#eaf1f6'); m([[350, 130], [490, 80], [490, 330], [350, 380]], WHITE); g.curve([[96, 210], [150, 180], [200, 230], [262, 214], [300, 270], [380, 250], [470, 300]], blue); g.d('M355 226L324 176C300 130 322 92 356 92C392 92 412 132 386 176Z', CORAL); g.c(355, 138, 32, WHITE); },
+    areas(g) { const q = [[[78, 190], [190, 96], [262, 150], [236, 262], [110, 300]], [[190, 96], [330, 70], [392, 132], [262, 150]], [[262, 150], [392, 132], [420, 244], [236, 262]], [[392, 132], [492, 176], [470, 296], [420, 244]], [[110, 300], [236, 262], [300, 360], [168, 366]], [[236, 262], [420, 244], [470, 296], [392, 366], [300, 360]]]; q.forEach((p, i) => g.p(p, [WHITE, CORAL, YELLOW, WHITE, SKY, WHITE][i])); g.curve([[140, 220], [220, 130], [340, 170], [380, 270], [260, 320], [150, 282], [140, 220]], { stroke: BLUE, strokeWidth: 7, strokeLineDash: [16, 13], roughness: .7 }); },
+    tree(g) { [[118, 212, 240, 110], [118, 212, 240, 212], [118, 212, 240, 314], [300, 212, 420, 160], [300, 212, 420, 264]].forEach(a => g.l(...a)); g.b(56, 166, 92, 92, CORAL); [110, 212, 314].forEach((y, i) => g.b(232, y - 34, 76, 68, i === 1 ? YELLOW : WHITE)); g.c(446, 160, 62, WHITE); g.c(446, 264, 62, BLUE); },
+    sphere(g) { g.c(280, 212, 290, WHITE); [90, 190].forEach(w => g.e(280, 212, w, 290, thin)); [-84, 0, 84].forEach(y => { const w = 2 * Math.sqrt(145 * 145 - y * y); g.e(280, 212 + y, w, w * .17, y ? thin : { stroke: CORAL, strokeWidth: 9 }); }); g.c(426, 212, 44, BLUE); },
+    facets(g) { const o = [280, 190]; g.p([[280, 56], [416, 134], o], WHITE); g.p([[280, 56], [144, 134], o], YELLOW); g.p([[144, 134], o, [280, 368], [144, 290]], CORAL); g.p([[416, 134], o, [416, 290]], SKY); g.p([o, [416, 290], [280, 368]], BLUE); g.l(450, 92, 450, 40); g.l(424, 66, 476, 66); },
+    arc(g) { g.curve([[60, 340], [150, 150], [280, 96], [410, 160], [500, 330]], { strokeLineDash: [14, 14], roughness: .6 }); [[92, 280, 36], [150, 166, 50], [256, 102, 64]].forEach(([x, y, r], i) => g.c(x, y, r, [WHITE, '#f9d5ca', '#f08f78'][i])); g.c(408, 170, 92, CORAL); [[470, 120, 506, 100], [482, 160, 522, 156], [474, 200, 508, 214]].forEach(a => g.l(...a)); g.l(50, 364, 510, 364); },
+    cash(g) { [[74, 110], [122, 82], [170, 58], [218, 38]].forEach(([x, h]) => g.b(x, 356 - h, 36, h, WHITE)); n(7, i => g.b(300 + (i % 2) * 6, 312 - i * 40, 176, 40, i % 2 ? YELLOW : '#fbe6b4')); n(7, i => g.c(390 + (i % 2) * 6, 332 - i * 40, 22, CORAL, thin)); g.l(50, 358, 510, 358); },
+    wafer(g) { g.c(280, 212, 320, WHITE); for (let i = -3; i < 3; i++) for (let j = -3; j < 3; j++) if ([[0, 0], [1, 0], [0, 1], [1, 1]].every(([a, b]) => Math.hypot(i + a, j + b) < 3.4)) g.b(280 + i * 44 + 4, 212 + j * 44 + 4, 36, 36, i === 1 && j === -2 ? CORAL : (i + j) % 3 ? SKY : BLUE, { strokeWidth: 2.8, roughness: 1 }); },
+    radar(g) { [300, 200, 100].forEach((r, i) => g.c(280, 222, r, [WHITE, SKY, WHITE][i])); g.p([[280, 222], [350, 90], [408, 148]], YELLOW); g.l(280, 72, 280, 372, thin); g.l(130, 222, 430, 222, thin); [[214, 166], [330, 292], [196, 282]].forEach(q => g.c(...q, 24, CORAL)); g.c(280, 222, 20, INK); },
+    network(g) { const q = [[280, 210, 92, BLUE], [120, 110, 58, CORAL], [430, 96, 64, GREEN], [470, 290, 54, WHITE], [330, 362, 62, CORAL], [126, 318, 70, WHITE]]; [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [1, 5], [3, 4], [1, 2]].forEach(([a, b]) => g.l(q[a][0], q[a][1], q[b][0], q[b][1])); q.forEach(a => g.c(...a)); },
+    cube(g) { const a = 40, b = 23, h = 45, k = [YELLOW, '#5c9e74', CORAL], w = { strokeWidth: 3.4, roughness: .9 }, m = (i, j, s, d) => k[(i * 3 + j * 5 + s) % 6 ? d : (d + 1) % 3]; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const X = 280 + (i - j) * a, Y = 24 + (i + j) * b, x = 120 + i * a, y = 116 + i * b + j * h, u = 280 + i * a, v = 208 - i * b + j * h; g.p([[X, Y], [X + a, Y + b], [X, Y + 2 * b], [X - a, Y + b]], m(i, j, 1, 0), w); g.p([[x, y], [x + a, y + b], [x + a, y + b + h], [x, y + h]], m(i, j, 3, 1), w); g.p([[u, v], [u + a, v - b], [u + a, v - b + h], [u, v + h]], m(i, j, 2, 2), w); } },
+    hills(g) { g.c(400, 120, 92, CORAL); g.p([[40, 380], [170, 190], [250, 300], [330, 210], [520, 380]], GREEN); g.p([[170, 190], [136, 240], [166, 254], [184, 234], [207, 240]], WHITE); g.b(206, 300, 148, 82, WHITE); g.p([[180, 302], [214, 256], [346, 256], [380, 302]], CORAL); g.b(262, 328, 38, 54, INK); g.l(30, 382, 530, 382); },
+    sunsea(g) { ring(280, 220, 168, 16).forEach((e, i) => { const s = ring(280, 220, 128, 16)[i]; if (e[1] < 250) g.l(...s, ...e, { stroke: CORAL, strokeWidth: 8 }); }); g.c(280, 220, 210, CORAL); g.c(246, 206, 12, INK); g.c(314, 206, 12, INK); g.curve([[256, 234], [280, 248], [304, 234]]); g.p([[30, 272], [530, 272], [530, 384], [30, 384]], BLUE); [302, 338].forEach((y, k) => g.curve(n(13, i => [44 + i * 39, y + (i % 2 ? -9 : 9) * (k ? 1 : -1)]), { stroke: WHITE, strokeWidth: 5 })); },
+    voxels(g) { const s = 62, at = (x, y, z) => [280 + (x - y) * s * .866, 150 + (x + y) * s / 2 - z * s]; [[0, 0, 1], [1, 0, 1], [0, 1, 0], [1, 1, 0], [2, 0, 0], [0, 2, 0], [2, 1, 0], [1, 2, 0]].forEach(([x, y, h]) => { for (let z = 0; z <= h; z++) block(g, ...at(x, y, z), s, z === h ? GREEN : YELLOW, '#e9b97a', CORAL); }); },
+    plain(g) { g.b(170, 60, 220, 290, WHITE); n(5, i => g.l(200, 130 + i * 42, i === 4 ? 290 : 360, 130 + i * 42, { stroke: BLUE })); g.l(200, 92, 300, 92, { stroke: CORAL, strokeWidth: 9 }); },
   };
 })();
 
-let coverCount = 0;
-function esc(s) { return String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`); }
-function coverSVG(it) {
-  const id = 'cv' + coverCount++, { bg, ink, pop, type } = it;
-  const shape = {
-    course: 'M0 5Q0 0 5 0H278Q288 0 288 10V382Q288 392 278 392H5Q0 392 0 387z',
-    guide: 'M0 0H258L300 42V400H0z',
-    play: 'M34 0H266Q300 0 300 34V366Q300 400 266 400H34Q0 400 0 366V34Q0 0 34 0zM130 18a7 7 0 0 0 0 14h40a7 7 0 0 0 0 -14z',
-  }[type];
-  const back = type === 'course' ? '<path d="M8 8H290Q300 8 300 18V390Q300 400 290 400H8z" fill="#fff" stroke="#b9b0c6" stroke-width="1.5"/><path d="M8 396H293Q296 396 296 390V16" fill="none" stroke="#b9b0c6"/>' : '';
-  const front = type === 'course' ? `<path d="M0 0H15V392H0z" fill="#000" opacity=".16"/><path d="M16.5 0V392" stroke="#fff" opacity=".3"/>`
-    : type === 'guide' ? `<path d="M258 0V42H300z" fill="#fff" opacity=".45"/><path d="M258 42H300L268 52z" fill="#000" opacity=".13"/>` : '';
-  const big = it.cover.length > 2 ? 35 : 41, zh = /[\u4e00-\u9fff]/;
-  const text = it.cover.map((l, i) => `<text x="32" y="${({ course: 72, guide: 90, play: 86 })[type] + i * big * 1.1}" font-size="${zh.test(l) ? big * .95 : big}" fill="${ink}" ${zh.test(l) ? 'class="zh"' : ''}>${esc(l)}</text>`).join('');
-  return `<svg class="cover" viewBox="0 0 300 400" aria-hidden="true">${back}<clipPath id="${id}"><path d="${shape}" clip-rule="evenodd"/></clipPath><g clip-path="url(#${id})"><path d="M0 0H300V400H0z" fill="${bg}"/>${(ART[it.art] || ART.plain)(ink, pop)}${front}</g>${text}</svg>`;
+const sketches = new Map();
+function sketch(it) { // draws once, then reuses the same canvas
+  if (sketches.has(it.id)) return sketches.get(it.id);
+  const c = Object.assign(document.createElement('canvas'), { width: 1120, height: 840 }), x = c.getContext('2d'); x.scale(2, 2);
+  x.fillStyle = PAPER[it.paper] || PAPER.blue; x.fillRect(6, 6, 548, 408);
+  const r = rough.canvas(c), o = (fill, more) => ({ stroke: INK, strokeWidth: 4.2, roughness: 1.5, seed: 7, fill, fillStyle: 'solid', ...more });
+  (ART[it.art] || ART.plain)({
+    p: (q, f, m) => r.polygon(q, o(f, m)), c: (X, Y, d, f, m) => r.circle(X, Y, d, o(f, m)), b: (X, Y, w, h, f, m) => r.rectangle(X, Y, w, h, o(f, m)),
+    e: (X, Y, w, h, m) => r.ellipse(X, Y, w, h, o(undefined, m)), l: (a, b, d, e, m) => r.line(a, b, d, e, o(undefined, m)), d: (s, f, m) => r.path(s, o(f, m)), curve: (q, m) => r.curve(q, o(undefined, m)),
+  });
+  r.rectangle(6, 6, 548, 408, o(undefined, { strokeWidth: 4.8 }));
+  c.setAttribute('aria-hidden', 'true'); sketches.set(it.id, c); return c;
 }
 
-// ---------- shared by the library and the learning path ----------
-const BASE = document.documentElement.dataset.base || '';
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const TYPE = { course: 'Course', guide: 'Guide', play: 'Play' };
-const byId = id => ITEMS.find(i => i.id === id);
-const href = it => /^https?:/.test(it.url) ? it.url : BASE + it.url;
-function when(ym) { if (!ym) return ''; const [y, m] = ym.split('-'); return 'Updated ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1] + ' ' + y; }
-function cardHTML(it) {
-  return `<li><a class="card" href="${esc(href(it))}">${coverSVG(it)}
-    <h3>${esc(it.title)}</h3><p>${esc(it.takeaway)}</p>
-    <small><b>${TYPE[it.type]}</b> ${esc(it.size)}${it.updated ? '<br>' + when(it.updated) : ''}</small></a></li>`;
-}
+const when = ym => { if (!ym) return ''; const [y, m] = ym.split('-'); return 'Updated ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1] + ' ' + y; };
+const cardHTML = it => `<li><a class="card" href="${esc(it.url)}"><span class="pic" data-sketch="${it.id}"></span><h3>${esc(it.title)}</h3><p>${esc(it.takeaway)}</p><small><b>${TYPE[it.type]}</b> ${esc(it.size)}${it.updated ? '<br>' + when(it.updated) : ''}</small></a></li>`;
+const addSketches = root => root.querySelectorAll('[data-sketch]').forEach(el => el.append(sketch(ITEMS.find(i => i.id === el.dataset.sketch))));

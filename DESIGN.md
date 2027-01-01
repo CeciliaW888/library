@@ -35,24 +35,26 @@ What changes per artefact — accent colour and component density — chosen by 
 
 ## The library
 
-The library matches ceciliawang.net: **DM Serif Display** and **DM Sans**, a morning sky and one dusky pink accent.
+An ink notebook, in the soft-ink style of the `ceci-character` skill.
 
-**Covers: same object, different art.** Size, lettering and title position never change. Colour and drawing always do.
+| Part | Choice |
+|------|--------|
+| Page | Dotted paper `#FBFAF6`, sheet `#FFFDF8` |
+| Ink | `#1D1B19` |
+| Colours | Coral `#E2694E`, blue `#2B478F`. Helpers: yellow `#F6C95C`, green `#8FB996` |
+| Headings | Excalifont, with Xiaolai 小赖 for Chinese |
+| Reading text | Nunito Sans |
 
-| Shape | Meaning |
-|-------|---------|
-| Book with pages | Course |
-| Sheet with a folded corner | Guide |
-| Rounded tag with a slot | Something to play with |
+**One palette, different drawings.** Every item uses the same colours, paper and line. Only the drawing changes. Nothing gets a colour of its own, so new items never need a colour decision.
 
-- The drawing comes from the subject: a map pyramid for maps, a wafer for chips. No stock icons.
-- Flat shapes, one background, one lettering colour, one accent.
-- Keep drawings below the title, in the lower 60% of the cover.
-- Put different colours next to each other on a shelf.
+- Coral marks one thing at a time: the underline, the chosen shelf, the key part of a drawing.
+- Coral is too light for small text. Use blue or ink.
+- Hand lettering is for headings and short lines, never paragraphs.
+- New Chinese titles may need another Xiaolai file in `assets/fonts`. Until then they use a system font.
 
 ## Conventions
 
-- **Light only.** No dark themes, and no switching to dark when the computer does. Covers use light or bright colours.
+- **Light only.** No dark themes, and no switching to dark when the computer does.
 - One self-contained `.html` per guide or tool, with no build step.
 - Relative links inside the repo, so it stays portable on GitHub Pages.
 - Everything listed lives in `library.js`.

@@ -5,43 +5,43 @@
 <title>Ceci’s library</title>
 <meta name="description" content="Courses, guides and small tools about AI, data, 3D, investing and stories, in one searchable place.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1542'/%3E%3Cpath d='M8 7h5v18H8zM14 10h5v15h-5z' fill='%23fff'/%3E%3Cpath d='M20 9l5-1 3 16-5 1z' fill='%23e0a399'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e2694e'/%3E%3Cpath d='M8 7h5v18H8zM14 10h5v15h-5z' fill='%23fff'/%3E%3Cpath d='M20 9l5-1 3 16-5 1z' fill='%232b478f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Noto+Serif+SC:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&display=swap">
+<link rel="preload" href="assets/fonts/excalifont.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header class="top">
-<svg class="sky" viewBox="0 0 1200 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-<defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#dfe3f8"/><stop offset="1" stop-color="#ffdcc4"/></linearGradient></defs>
-<path fill="url(#dawn)" d="M0 0H1200V400H0z"/>
-<circle cx="960" cy="318" r="74" fill="#ff9d6b"/>
-<path fill="#e9b3a6" d="M0 352Q180 296 380 336T760 330Q980 290 1200 318V400H0z"/>
-<path fill="#c98a86" d="M0 376Q260 336 520 368T1200 352V400H0z"/>
-</svg>
-<div class="wrap">
-<nav aria-label="Main"><a href="./" aria-current="page">Library</a><a class="me" href="https://ceciliawang.net">About Ceci</a></nav>
+<header class="wrap">
+<nav aria-label="Main"><a href="https://ceciliawang.net">About Ceci</a></nav>
 <div class="hero">
+<div class="say">
 <h1>Ceci’s library</h1>
-<p>Everything I’ve made to understand something, kept where I can find it again. Borrow whatever helps.</p>
-<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="q" type="search" placeholder="What are you looking for?" aria-label="Search the library" autocomplete="off"></label>
-</div></div>
+<svg class="under" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C120 4 330 12 596 7" fill="none" stroke="#e2694e" stroke-width="7" stroke-linecap="round"/></svg>
+<p>Everything I learn makes my planet grow. This is where I keep it all.</p>
+<label class="search"><svg id="box" aria-hidden="true"></svg><input id="q" type="search" placeholder="What are you looking for?" aria-label="Search the library" autocomplete="off"></label>
+</div>
+<img class="me" src="assets/ceci-reading.webp" width="1024" height="1024" alt="Ceci reading a book">
+<svg class="planet" viewBox="-60 -115 120 118" aria-hidden="true" stroke="#1d1b19" stroke-linecap="round"><ellipse cx="0" cy="-46" rx="42" ry="41" fill="#fffdf8" stroke-width="3.5"/><path d="M-41-38C-20-46-10-28 4-30C18-32 24-24 41-30C38-14 22-5 0-5C-22-5-38-16-41-38Z" fill="#2b478f" stroke-width="2.5"/><circle cx="-13" cy="-54" r="3.4" fill="#1d1b19" stroke="none"/><circle cx="13" cy="-54" r="3.4" fill="#1d1b19" stroke="none"/><path d="M-5-47q5 5 10 0M0-87V-98M0-98q-12-2-13-11q13-1 13 11q1-11 13-10q0 9-13 10" fill="none" stroke-width="3"/></svg>
+</div>
 </header>
+<svg class="edge" viewBox="0 0 1440 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6C300 3 700 8 1440 5" stroke="#1d1b19" stroke-width="5" fill="none"/></svg>
 <div class="chips"><div class="wrap" id="chips" role="group" aria-label="Choose a shelf"></div></div>
-<main class="wrap">
-<p id="count" role="status" hidden style="padding-top:28px;font-weight:600"></p>
+<main><div class="wrap">
+<p id="count" class="count" role="status" hidden></p>
 <div id="shelves"></div>
-</main>
+</div></main>
 <footer><div class="wrap"><a href="https://ceciliawang.net">ceciliawang.net</a><a href="https://www.xiaohongshu.com/user/profile/5dd4e8eb00000000010036a8">RedNote 小红书</a><a href="https://github.com/CeciliaW888/library">Source on GitHub</a></div></footer>
 <script src="library.js"></script>
+<script src="assets/vendor/rough.js"></script>
 <script src="covers.js"></script>
 <script>
 {
   const $ = id => document.getElementById(id), q = $('q'), params = new URLSearchParams(location.search);
   let shelf = SHELVES.some(s => s.id === params.get('shelf')) ? params.get('shelf') : '';
   q.value = params.get('q') || '';
-  const text = it => [it.title, it.cover.join(' '), it.takeaway, it.size, it.find, TYPE[it.type], SHELVES.find(s => s.id === it.shelf).name].join(' ').toLowerCase();
+  const text = it => [it.title, it.takeaway, it.size, it.find, TYPE[it.type], SHELVES.find(s => s.id === it.shelf).name].join(' ').toLowerCase();
   const index = new Map(ITEMS.map(it => [it, text(it)]));
 
   function render() {
@@ -53,6 +53,7 @@
     $('shelves').innerHTML = !hits.length ? `<p class="empty">Nothing here matches that. Try one shorter word, or <button id="clear">show everything</button>.</p>`
       : words.length ? `<ul class="grid">${hits.map(cardHTML).join('')}</ul>`
       : SHELVES.map(s => [s, hits.filter(i => i.shelf === s.id)]).filter(x => x[1].length).map(([s, list]) => `<section><h2>${s.name}</h2><ul class="grid">${list.map(cardHTML).join('')}</ul></section>`).join('');
+    addSketches($('shelves'));
     const p = new URLSearchParams(); if (words.length) p.set('q', q.value.trim()); if (shelf) p.set('shelf', shelf);
     try { history.replaceState(null, '', p.size ? '?' + p : location.pathname); } catch {}
   }
@@ -63,6 +64,8 @@
     if (e.target.id === 'clear') { q.value = ''; shelf = ''; render(); q.focus(); }
   });
   document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); q.select(); } });
+  const box = $('box'), frame = () => box.replaceChildren(rough.svg(box).rectangle(2, 2, box.clientWidth - 4, box.clientHeight - 4, { fill: WHITE, fillStyle: 'solid', stroke: INK, strokeWidth: 3.2, roughness: 1.3, seed: 3 }));
+  addEventListener('resize', frame); frame();
   render();
 }
 </script>
