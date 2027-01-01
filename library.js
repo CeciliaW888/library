@@ -1,0 +1,165 @@
+// THE LIBRARY LIST. To add something, copy an entry, change it, save. Nothing else to edit.
+//
+//   id        short unique name
+//   type      'course' (many lessons) | 'guide' (something to read) | 'play' (something to use)
+//   shelf     one of the SHELVES ids below
+//   title     full name, shown under the cover
+//   cover     the short title printed on the cover, one string per line (about 13 letters a line)
+//   art       drawing name from covers.js. Leave out and it gets a simple pattern.
+//   bg, ink   cover colour and lettering colour. pop = the one accent colour.
+//   takeaway  the one thing to remember. This matters most: it can save you opening the page.
+//   size      how long or how big it is
+//   updated   year-month
+//   url       relative for pages in this repo, full address for everything else
+//   find      extra search words, English or Chinese
+//   progress  (courses only) the localStorage key the course saves finished days under, and its total
+//
+// This file is public. No private notes, work material or family details.
+
+const SHELVES = [
+  { id: 'ai',    name: 'AI and code' },
+  { id: 'data',  name: 'Data and maps' },
+  { id: 'three', name: '3D and motion' },
+  { id: 'world', name: 'Investing and the world' },
+  { id: 'play',  name: 'Stories and play' },
+];
+
+const ITEMS = [
+  { id: 'agents', type: 'course', shelf: 'ai', title: '21-day AI Agent course', cover: ['AI agents', 'in 21 days'],
+    art: 'loop', bg: '#2b2367', ink: '#fff', pop: '#f2c14e',
+    takeaway: 'How to go from using AI to building agents that use tools, remember things and act.',
+    size: '21 days, 1 hour a day', updated: '2026-10', url: 'https://ceciliaw888.github.io/ai-agent-learning/',
+    find: 'langchain rag memory function calling tools 智能体', progress: ['ai-agent-learning-progress', 21] },
+  { id: 'journey', type: 'guide', shelf: 'ai', title: 'My AI learning journey', cover: ['From zero', 'to building'],
+    art: 'stairs', bg: '#f0b8a6', ink: '#3a1d3f', pop: '#e2533a',
+    takeaway: 'Most people stop at watching tutorials. Things change when you build something.',
+    size: '14 slides', updated: '2026-06', url: 'artefacts/ai-learning-journey.html',
+    find: 'presentation talk slides beginner start waffle chart adoption 入门' },
+  { id: 'software', type: 'course', shelf: 'ai', title: 'Software fundamentals', cover: ['Software', 'you can trust'],
+    art: 'bricks', bg: '#c9553d', ink: '#fff', pop: '#ffd9a0',
+    takeaway: 'How to turn a script AI wrote for you into software you would trust in production.',
+    size: '24 lessons, 30 to 45 min each', updated: '2026-11', url: 'https://ceciliaw888.github.io/software-fundamentals/',
+    find: 'python design testing complexity modules clean code 软件', progress: ['course-software-fundamentals-progress', 24] },
+  { id: 'scraping', type: 'guide', shelf: 'ai', title: 'Web scraping field guide', cover: ['The scraper', 'is a stack'],
+    art: 'web', bg: '#f2c14e', ink: '#2a2012', pop: '#c9402b',
+    takeaway: 'Try the simplest way of getting data first, and stop as soon as one works.',
+    size: '6 tool types, 8 traps', updated: '2026-06', url: 'artefacts/scraping-field-guide.html',
+    find: 'crawler xhr json-ld css selectors xpath playwright browser automation api 爬虫' },
+  { id: 'hardware', type: 'guide', shelf: 'ai', title: 'Local AI hardware in Australia', cover: ['Run AI on', 'your own PC'],
+    art: 'gpu', bg: '#1f3b3a', ink: '#fff', pop: '#ff9f5a',
+    takeaway: 'Memory size decides which models you can run. Memory speed decides how fast they run.',
+    size: 'VRAM calculator, 4 budgets', updated: '2026-07', url: 'artefacts/local-ai-hardware-guide.html',
+    find: 'gpu vram rtx mac ollama lm studio llama.cpp llm quantisation computer 显卡' },
+  { id: 'claude-code', type: 'course', shelf: 'ai', title: 'Claude Code 源码解析', cover: ['Claude Code', '源码解析'],
+    art: 'nest', bg: '#efe6dc', ink: '#2b2367', pop: '#c9553d',
+    takeaway: 'What sits inside a coding agent: the loop, tools, permissions and context. Advanced.',
+    size: '21 days, in Chinese', updated: '2026-04', url: 'https://ceciliaw888.github.io/claude-code-learning/',
+    find: 'source code architecture typescript mcp cli subagent chinese 源码 架构', progress: ['course-claude-code-learning-progress', 21] },
+  { id: 'maths', type: 'course', shelf: 'ai', title: 'Maths for computer science', cover: ['Maths for', 'computing'],
+    art: 'graph', bg: '#8fb8de', ink: '#14233f', pop: '#14233f',
+    takeaway: 'Proofs, graphs, counting and probability: the maths that programming rests on.',
+    size: '24 days, from MIT 6.1200J', updated: '2026-11', url: 'https://ceciliaw888.github.io/math-for-cs/',
+    find: 'math number theory induction discrete mit 数学', progress: ['course-math-for-cs-progress', 24] },
+
+  { id: 'powerbi', type: 'guide', shelf: 'data', title: 'How your Power BI dashboard works', cover: ['Where did', 'this number', 'come from?'],
+    art: 'layers', bg: '#f7dc84', ink: '#33260a', pop: '#b4572b',
+    takeaway: 'Every number on a dashboard has passed through six layers. Start at the bottom.',
+    size: '6 layers', updated: '', url: 'https://powerbi-story.vercel.app/',
+    find: 'dax semantic model power query bi report visual 仪表板' },
+  { id: 'maps', type: 'guide', shelf: 'data', title: 'How a web map is built', cover: ['How a web', 'map is built'],
+    art: 'tiles', bg: '#3f7fa6', ink: '#fff', pop: '#ffd166',
+    takeaway: 'Every map goes through the same chain: choose, get data, project, tile, style, draw.',
+    size: 'Interactive, 9 steps', updated: '2026-10', url: 'artefacts/map-stack-explained.html',
+    find: 'maplibre mercator vector raster tile pyramid power bi python geojson 地图' },
+  { id: 'asgs', type: 'guide', shelf: 'data', title: 'How Australia is cut into areas', cover: ['Who cuts up', 'Australia?'],
+    art: 'areas', bg: '#e9d3b4', ink: '#4a2313', pop: '#c9402b',
+    takeaway: 'Postcodes never line up neatly with ABS areas, because someone else drew them.',
+    size: 'Reference', updated: '2026-06', url: 'artefacts/asgs-geography-explainer.html',
+    find: 'abs asgs sa1 sa2 sa3 sa4 mesh block lga postcode seifa remoteness geography census' },
+  { id: 'anzsic', type: 'guide', shelf: 'data', title: 'What ANZSIC classifies', cover: ['What does', 'this business', 'do?'],
+    art: 'tree', bg: '#6b3a63', ink: '#fff', pop: '#f4b6a6',
+    takeaway: 'Code a business by what it does, never by who it sells to.',
+    size: 'Reference, ABS sources', updated: '2026-08', url: 'artefacts/anzsic-principles.html',
+    find: 'industry classification abs predominant activity value added code division' },
+
+  { id: 'threejs', type: 'course', shelf: 'three', title: 'Three.js in 21 days', cover: ['Three.js', 'from scratch'],
+    art: 'sphere', bg: '#16122e', ink: '#fff', pop: '#e0a399',
+    takeaway: 'Learn 3D on the web by building one real project: a 3D portfolio generator.',
+    size: '21 days, 1 hour a day', updated: '2026-04', url: 'https://ceciliaw888.github.io/threejs-learning/',
+    find: 'webgl javascript 3d portfolio', progress: ['threejs-course-progress', 21] },
+  { id: '3d-ai', type: 'course', shelf: 'three', title: '3D AI for the web', cover: ['3D worlds', 'with AI'],
+    art: 'facets', bg: '#dcd3f2', ink: '#2b2367', pop: '#e2533a',
+    takeaway: 'How to make 3D models with AI and put them in websites, apps and games.',
+    size: '21 days, 30 min a day', updated: '2026-10', url: 'https://ceciliaw888.github.io/3d-ai/',
+    find: 'spline react three fiber meshy tripo blender games', progress: ['course-3d-ai-progress', 21] },
+  { id: 'motion', type: 'play', shelf: 'three', title: 'Motion Lab', cover: ['Motion Lab'],
+    art: 'arc', bg: '#e2674a', ink: '#fff', pop: '#ffe2a8',
+    takeaway: 'Four film-style animations you can slow down, replay and take apart.',
+    size: '4 scenes', updated: '2026-04', url: 'tools/motion-lab/',
+    find: 'animation css parallax glow timing easing title design 动效' },
+
+  { id: 'berkshire', type: 'guide', shelf: 'world', title: 'Berkshire 13F, Q1 2026', cover: ['Berkshire’s', 'cash pile'],
+    art: 'cash', bg: '#23503d', ink: '#fff', pop: '#f2c14e',
+    takeaway: 'Sixteen exits, Alphabet tripled, and US$397B held in cash. A snapshot, not advice.',
+    size: 'Snapshot, Q1 2026', updated: '2026-06', url: 'artefacts/berkshire-13f-q1-2026.html',
+    find: 'buffett greg abel portfolio stocks investing shares 巴菲特 投资' },
+  { id: 'chips', type: 'course', shelf: 'world', title: 'Chip knowledge', cover: ['Chips and', 'their moats'],
+    art: 'wafer', bg: '#c6cfd8', ink: '#1a2433', pop: '#c9402b',
+    takeaway: 'How to read the chip industry well enough to tell which advantages last.',
+    size: '3 lessons and a glossary', updated: '2026-06', url: 'https://ceciliaw888.github.io/chip-knowledge/',
+    find: 'semiconductor nvidia tsmc dram nand hbm memory moat investing 芯片 半导体' },
+  { id: 'defence', type: 'guide', shelf: 'world', title: 'US National Defense Strategy, from Canberra', cover: ['Who pays', 'for security?'],
+    art: 'radar', bg: '#2f4258', ink: '#fff', pop: '#ff8d6b',
+    takeaway: 'The US isn’t leaving. It wants its allies to pay for more of their own defence.',
+    size: 'Snapshot, 2026', updated: '2026-05', url: 'artefacts/us-national-defense-strategy.html',
+    find: 'aukus china geopolitics gold defense trump aud 地缘政治' },
+  { id: 'world-order', type: 'play', shelf: 'world', title: 'World order concept network', cover: ['World order,', 'mapped'],
+    art: 'network', bg: '#e0a399', ink: '#2c1630', pop: '#2b2367',
+    takeaway: 'A 2.5-hour interview as a map, with background kept apart from opinion and prediction.',
+    size: '353 terms, 8 pathways', updated: '2026-08', url: 'artefacts/world-order-concept-network.html',
+    find: 'jiang raj shamani knowledge graph geopolitics history 世界秩序' },
+
+  { id: 'cube', type: 'play', shelf: 'play', title: 'Cubey’s 4x4 adventure', cover: ['Solve the', 'big cube'],
+    art: 'cube', bg: '#fbf3e4', ink: '#2b2367', pop: '#e2533a',
+    takeaway: 'Scramble a real 4x4 cube, then solve that exact mix one move at a time.',
+    size: '3D step-by-step', updated: '2026-10', url: 'tools/rubiks-revenge-guide/',
+    find: 'rubik rubiks revenge puzzle parity 魔方' },
+  { id: 'guoxue', type: 'play', shelf: 'play', title: '国学小书童 Guo Xue Storybook', cover: ['国学', '小书童'],
+    art: 'hills', bg: '#d9e3cf', ink: '#1f3327', pop: '#c4352a',
+    takeaway: 'Step inside the Three Character Classic and Di Zi Gui, and choose what happens.',
+    size: '11 chapters, EN and 中文', updated: '2026-09', url: 'https://ceciliaw888.github.io/guo-xue/',
+    find: 'chinese classics story 三字经 弟子规 children' },
+  { id: 'myths', type: 'play', shelf: 'play', title: '世界神话地图 World mythology map', cover: ['世界', '神话地图'],
+    art: 'sunsea', bg: '#1d2b5a', ink: '#fff', pop: '#f2a541',
+    takeaway: 'Where the world’s old stories come from, on one map.',
+    size: '85 stories, 19 countries', updated: '2026-05', url: 'https://ceciliaw888.github.io/world-mythology-map/',
+    find: 'myth legend gods greek norse egypt chinese 神话' },
+  { id: 'voxel', type: 'play', shelf: 'play', title: 'Voxel School', cover: ['Voxel School'],
+    art: 'voxels', bg: '#a9d3e8', ink: '#16324a', pop: '#5f8a4b',
+    takeaway: 'Five small block worlds to build, explore and fix.',
+    size: '5 games', updated: '2026-12', url: 'https://ceciliaw888.github.io/voxel-school/',
+    find: 'game children blocks minecraft learning 游戏' },
+];
+
+// THE LEARNING PATH, shown on learn/. The notes are drafts: rewrite them in your own voice.
+const PATH = [
+  { id: 'journey', q: 'Where do I even start?',
+    why: 'See what the first six months can look like before you pick any tools.',
+    then: 'Choose one small, annoying task of your own to work on.', skip: 'you have already built something with AI.' },
+  { id: 'powerbi', q: 'How does data become an answer?',
+    why: 'AI is only as good as the data under it. This shows the whole trip, from raw source to screen.',
+    then: 'Pick a number you use at work and trace it back to its source.', skip: 'you build reports for a living.' },
+  { id: 'scraping', q: 'How do I get data of my own?',
+    why: 'Your first project needs something to work on. This shows the easy routes before the hard ones.',
+    then: 'Collect one small table from a public page that allows it.', skip: 'you already have the data you need.' },
+  { id: 'software', q: 'AI wrote my code. Can I trust it?',
+    why: 'Getting code is now easy. Knowing whether it is right, and changing it safely, is the skill.',
+    then: 'Take one script AI wrote for you and add a check that would catch a wrong answer.', skip: 'you already test and review code.' },
+  { id: 'agents', q: 'How do I build something that acts?',
+    why: 'This is where the pieces join up: a model that uses tools, remembers and takes steps.',
+    then: 'Build a small agent for the task you chose in step 1.', skip: 'you have shipped an agent.' },
+  { id: 'claude-code', q: 'What is really going on inside?',
+    why: 'A close look at how a full coding agent is put together. It is advanced, and in Chinese.',
+    then: 'Compare its main loop with the agent you built in step 5.', skip: 'you only want to use agents, not design them.' },
+];
+const SIDE_TRIPS = ['maps', 'hardware', 'maths', '3d-ai'];

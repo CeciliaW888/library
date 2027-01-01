@@ -1,36 +1,39 @@
-# HTML Tools
+# Ceci’s library
 
-A collection of self-contained, single-file HTML tools and artefacts — published with GitHub Pages.
+Everything I’ve made to understand something, in one searchable place: courses, guides and small tools.
 
-Each file is one `.html` with no build step and no dependencies beyond Google Fonts. Open any file directly in a browser, or host the repo on GitHub Pages.
+- **Library:** https://ceciliaw888.github.io/html-tools/
+- **Learn data and AI:** https://ceciliaw888.github.io/html-tools/learn/
 
-## Live site
+## Add something
 
-- **Landing page:** https://ceciliaw888.github.io/html-tools/
-- **Artefact gallery:** https://ceciliaw888.github.io/html-tools/artefacts/
+Open `library.js`, copy an entry, change it and save. It gets a cover, a place on its shelf and becomes searchable. Every field is explained at the top of the file.
 
-## Structure
+- **One page?** Put the HTML file in `artefacts/` (to read) or `tools/` (to use), then add an entry.
+- **A course with chapters?** Give it its own repo and page, then add an entry with the full address.
+
+It isn’t finished until it has an entry. The library is public, so keep private notes, work material and family details out of it.
+
+## Files
 
 | Path | What it is |
 |------|------------|
-| [`index.html`](index.html) | Landing page — links to every tool and the gallery |
-| [`tools/motion-lab/`](tools/motion-lab/) | Motion Lab — an interactive motion-study tool |
-| [`tools/rubiks-revenge-guide/`](tools/rubiks-revenge-guide/) | Cubey's 4x4 Adventure — kid-friendly Rubik's Revenge guide with an interactive 3D cube |
-| [`artefacts/`](artefacts/) | Artefact gallery — see its [README](artefacts/README.md) |
+| `library.js` | The list of everything, and the learning path. The only file you need to edit. |
+| `covers.js` | Draws the covers, and shared code |
+| `site.css` | The look of the library pages |
+| `index.html` | The library |
+| `learn/` | The learning path |
+| `artefacts/` | Single-page guides. Its index sends old gallery links to the library. |
+| `tools/` | Single-page tools |
 
-## The artefact gallery
+There is no build step. Each guide and tool is one self-contained HTML file, though a few load a library or map data from the web.
 
-The gallery lives in [`artefacts/`](artefacts/); its `index.html` links out to every artefact (Berkshire 13F, US National Defense Strategy, ASGS geography explainer, Web Scraping Field Guide Ed II). Full index is in [`artefacts/README.md`](artefacts/README.md).
+## Progress and recent items
 
-## Design
+Courses save finished days in the browser. They share the `ceciliaw888.github.io` address with the library, so it can show where you’re up to. This works per browser, and would stop if the library moved to another domain. Nothing is sent anywhere.
 
-All tools and artefacts share one type system and a common component grammar, with per-theme accent and mood. See [`DESIGN.md`](DESIGN.md).
-
-## Local preview
+## Preview
 
 ```bash
-# from the repo root
-python3 -m http.server 8000
-# landing page:   http://localhost:8000/
-# gallery:        http://localhost:8000/artefacts/
+python3 -m http.server 8000   # then open http://localhost:8000/
 ```

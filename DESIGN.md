@@ -31,10 +31,26 @@ What changes per artefact — accent colour, light/dark mood, and component dens
 | US National Defense Strategy | Dark, steel | Steel blue |
 | ASGS explainer | Dark, technical | Teal / azure |
 | Web Scraping Field Guide | Light, editorial | Warm paper |
-| Gallery (`artefacts/index.html`) | Light, editorial | Crimson |
+
+## The library
+
+The library and learning path match ceciliawang.net: **DM Serif Display** and **DM Sans**, a dawn sky and one dusky pink accent.
+
+**Covers: same object, different art.** Size, lettering and title position never change. Colour and drawing always do.
+
+| Shape | Meaning |
+|-------|---------|
+| Book with pages | Course |
+| Sheet with a folded corner | Guide |
+| Rounded tag with a slot | Something to play with |
+
+- The drawing comes from the subject: a map pyramid for maps, a wafer for chips. No stock icons.
+- Flat shapes, one background, one lettering colour, one accent.
+- Keep drawings below the title, in the lower 60% of the cover.
+- Put different colours next to each other on a shelf.
 
 ## Conventions
 
-- One self-contained `.html` per artefact — no build step, no JS dependencies beyond Google Fonts.
-- Relative links only, so the folders stay portable on GitHub Pages.
-- `index.html` is the entry page at each level; artefacts link back to the gallery via a "← Artefact gallery" link where present.
+- One self-contained `.html` per guide or tool, with no build step.
+- Relative links inside the repo, so it stays portable on GitHub Pages.
+- Everything listed lives in `library.js`.
