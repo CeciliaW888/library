@@ -9,19 +9,19 @@
      Palette: "spec sheet" — warm charcoal, amber + teal data accents.
      All text colours verified ≥ 5.7:1 against their backgrounds (WCAG AA). */
   :root{
-    --bg:#14110d;            /* warm charcoal */
-    --panel:#1f1a14;         /* raised panel */
-    --panel-2:#2a231a;       /* inset / inputs */
-    --line:#3a3024;          /* hairlines */
-    --line-strong:#4c4030;
+    --bg:#ffffff;            /* warm charcoal */
+    --panel:#f8f4ec;         /* raised panel */
+    --panel-2:#efe8db;       /* inset / inputs */
+    --line:#ddd3c2;          /* hairlines */
+    --line-strong:#bfb199;
 
-    --ink:#f0e9dd;           /* 15.6:1 body */
-    --dim:#c9bca8;           /* 10.1:1 secondary */
-    --faint:#a3937c;         /* 6.3:1 captions */
+    --ink:#231c12;           /* 15.6:1 body */
+    --dim:#51473a;           /* 10.1:1 secondary */
+    --faint:#675b4b;         /* 6.3:1 captions */
 
-    --amber:#f4b14e;         /* 10.1:1 primary accent */
-    --teal:#5fd0c0;          /* 10.1:1 secondary accent */
-    --rose:#f08a8a;          /* 7.8:1 warning/no */
+    --amber:#8f5a06;         /* 10.1:1 primary accent */
+    --teal:#0b6f63;          /* 10.1:1 secondary accent */
+    --rose:#b3372a;          /* 7.8:1 warning/no */
 
     --mono:'SF Mono',ui-monospace,'Cascadia Code',Menlo,Consolas,monospace;
     --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
@@ -30,9 +30,9 @@
     --focus:0 0 0 3px var(--bg),0 0 0 6px var(--teal);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;background:#14110d;min-height:100%;color-scheme:dark}
+  html{scroll-behavior:smooth;background:#ffffff;min-height:100%;color-scheme:light}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-  body{margin:0;background:#14110d;color:var(--ink);font-family:var(--sans);
+  body{margin:0;background:#ffffff;color:var(--ink);font-family:var(--sans);
     line-height:1.65;font-size:18px;min-height:100vh;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   .wrap{max-width:880px;margin:0 auto;padding:0 24px}
 
@@ -40,7 +40,7 @@
   :focus-visible{outline:none;box-shadow:var(--focus);border-radius:6px}
 
   /* skip link */
-  .skip{position:absolute;left:-9999px;top:0;background:var(--amber);color:#14110d;
+  .skip{position:absolute;left:-9999px;top:0;background:var(--amber);color:#ffffff;
     padding:12px 18px;font-weight:700;z-index:100;border-radius:0 0 8px 0}
   .skip:focus{left:0}
 
@@ -49,14 +49,14 @@
   .eyebrow{font-family:var(--mono);font-size:14px;letter-spacing:.16em;
     text-transform:uppercase;color:var(--amber);margin:0 0 18px;font-weight:600}
   h1{font-family:var(--serif);font-size:clamp(34px,6vw,52px);line-height:1.08;
-    margin:0 0 20px;font-weight:700;letter-spacing:-.01em;color:#fff}
+    margin:0 0 20px;font-weight:700;letter-spacing:-.01em;color:#231c12}
   .lede{color:var(--dim);font-size:21px;max-width:660px;margin:0;line-height:1.55}
   .lede em{color:var(--ink);font-style:italic}
   .stamp{margin-top:26px;font-family:var(--mono);font-size:14px;color:var(--faint)}
   .stamp b{color:var(--teal)}
 
   /* ============ NAV ============ */
-  nav.toc{position:sticky;top:0;z-index:30;background:rgba(20,17,13,.94);
+  nav.toc{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);
     backdrop-filter:blur(12px);border-bottom:2px solid var(--line)}
   nav.toc ul{display:flex;gap:4px;overflow-x:auto;list-style:none;margin:0;
     padding:8px 24px;max-width:928px;margin:0 auto;scrollbar-width:thin}
@@ -69,11 +69,11 @@
   /* ============ SECTIONS ============ */
   section{padding:52px 0;border-bottom:2px solid var(--line)}
   h2{font-family:var(--serif);font-size:30px;margin:0 0 22px;letter-spacing:-.01em;
-    color:#fff;display:flex;align-items:baseline;gap:12px;line-height:1.2}
+    color:#231c12;display:flex;align-items:baseline;gap:12px;line-height:1.2}
   h2 .n{font-family:var(--mono);font-size:17px;color:var(--amber);font-weight:600}
-  h3{font-size:21px;margin:30px 0 12px;color:#fff;font-weight:650;line-height:1.3}
+  h3{font-size:21px;margin:30px 0 12px;color:#231c12;font-weight:650;line-height:1.3}
   p{margin:0 0 16px}
-  strong{color:#fff;font-weight:650}
+  strong{color:#231c12;font-weight:650}
   em{color:var(--dim)}
   ul{margin:0 0 16px;padding-left:24px}
   li{margin:8px 0}
@@ -112,7 +112,7 @@
   th{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;
     color:var(--faint);background:var(--panel);font-weight:600}
   td{color:var(--dim)}
-  td:first-child{color:#fff;font-weight:600}
+  td:first-child{color:#231c12;font-weight:600}
   tbody tr:hover td{background:rgba(244,177,78,.05)}
 
   /* callouts */
@@ -125,7 +125,7 @@
   /* glossary terms — keyboard accessible */
   button.term{font:inherit;color:var(--teal);background:none;border:none;padding:0;
     cursor:help;border-bottom:2px dotted var(--teal);line-height:inherit}
-  button.term:hover{color:#fff;border-color:#fff}
+  button.term:hover{color:#231c12;border-color:#231c12}
 
   /* ============ CALCULATOR ============ */
   .calc{background:var(--panel);border:2px solid var(--line-strong);border-radius:16px;padding:28px}
@@ -157,7 +157,7 @@
 
   /* glossary */
   .gloss{margin:0}
-  .gloss dt{font-weight:700;color:#fff;margin-top:24px;font-size:18px}
+  .gloss dt{font-weight:700;color:#231c12;margin-top:24px;font-size:18px}
   .gloss dt:first-child{margin-top:0}
   .gloss dt .kind{font-family:var(--mono);font-size:13px;color:var(--faint);
     margin-left:10px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
@@ -167,10 +167,10 @@
   footer p{color:var(--faint);font-size:15px;margin:0}
 
   /* tooltip popover */
-  #tip{position:fixed;z-index:90;max-width:300px;background:#0c0a07;
+  #tip{position:fixed;z-index:90;max-width:300px;background:#ffffff;
     border:2px solid var(--teal);border-radius:12px;padding:14px 16px;font-size:15px;
     line-height:1.5;color:var(--ink);pointer-events:none;opacity:0;visibility:hidden;
-    transition:opacity .12s;box-shadow:0 12px 40px rgba(0,0,0,.7)}
+    transition:opacity .12s;box-shadow:0 12px 40px rgba(35,28,18,.18)}
   #tip.show{opacity:1;visibility:visible}
   #tip b{color:var(--teal);display:block;margin-bottom:4px;font-family:var(--mono);font-size:14px}
 </style>

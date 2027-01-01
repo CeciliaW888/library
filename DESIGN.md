@@ -1,6 +1,6 @@
 # Design System
 
-Artefacts in this repo share one type system so the set reads as a family, while each keeps its own accent colour and light/dark mood by theme. Think of the gallery as a magazine: one house style, but every feature spread gets its own art direction.
+Artefacts in this repo share one type system so the set reads as a family, while each keeps its own accent colour. Think of the gallery as a magazine: one house style, but every feature spread gets its own art direction.
 
 ## Type system
 
@@ -24,18 +24,18 @@ What stays consistent across every artefact:
 
 ## Varied by theme
 
-What changes per artefact — accent colour, light/dark mood, and component density — chosen by domain:
+What changes per artefact — accent colour and component density — chosen by domain:
 
 | Artefact | Mood | Accent |
 |----------|------|--------|
-| Berkshire 13F | Dark, financial | Gold |
-| US National Defense Strategy | Dark, steel | Steel blue |
-| ASGS explainer | Dark, technical | Teal / azure |
+| Berkshire 13F | Light, financial | Gold |
+| US National Defense Strategy | Light, steel | Steel blue |
+| ASGS explainer | Light, technical | Teal / azure |
 | Web Scraping Field Guide | Light, editorial | Warm paper |
 
 ## The library
 
-The library and learning path match ceciliawang.net: **DM Serif Display** and **DM Sans**, a dawn sky and one dusky pink accent.
+The library matches ceciliawang.net: **DM Serif Display** and **DM Sans**, a morning sky and one dusky pink accent.
 
 **Covers: same object, different art.** Size, lettering and title position never change. Colour and drawing always do.
 
@@ -52,6 +52,7 @@ The library and learning path match ceciliawang.net: **DM Serif Display** and **
 
 ## Conventions
 
+- **Light only.** No dark themes, and no switching to dark when the computer does. Covers use light or bright colours.
 - One self-contained `.html` per guide or tool, with no build step.
 - Relative links inside the repo, so it stays portable on GitHub Pages.
 - Everything listed lives in `library.js`.

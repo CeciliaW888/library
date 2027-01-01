@@ -6,18 +6,18 @@
   <title>Motion Lab</title>
   <style>
     :root {
-      --bg: #06070d;
-      --bg-soft: #10131f;
-      --panel: rgba(11, 15, 31, 0.82);
-      --panel-strong: rgba(12, 16, 28, 0.94);
-      --line: rgba(224, 193, 128, 0.2);
-      --text: #f5eedc;
-      --muted: #b4ab96;
-      --gold: #e0c180;
-      --gold-strong: #f4ddb0;
+      --bg: #f8f6fc;
+      --bg-soft: #ffffff;
+      --panel: rgba(255, 255, 255, 0.95);
+      --panel-strong: #ffffff;
+      --line: #ddd6ea;
+      --text: #241c3a;
+      --muted: #574e6c;
+      --gold: #7d5a10;
+      --gold-strong: #6b4b08;
       --sky: #8faef7;
       --ember: #cb6a47;
-      --shadow: 0 20px 60px rgba(0, 0, 0, 0.42);
+      --shadow: 0 6px 20px rgba(36, 28, 58, 0.08);
       --radius: 26px;
       --glow: 0.9;
       --speed: 1;
@@ -34,7 +34,7 @@
       background:
         radial-gradient(circle at top, rgba(143, 174, 247, 0.15), transparent 34%),
         radial-gradient(circle at 78% 10%, rgba(224, 193, 128, 0.14), transparent 20%),
-        linear-gradient(180deg, #080910 0%, #04050a 100%);
+        linear-gradient(180deg, #f8f6fc 0%, #f1ecf8 100%);
       color: var(--text);
       font-family: "Georgia", "Iowan Old Style", "Palatino Linotype", serif;
     }
@@ -77,7 +77,7 @@
       gap: 16px;
       padding: 16px 18px;
       border-radius: 22px;
-      background: rgba(10, 12, 22, 0.84);
+      background: rgba(255, 255, 255, 0.95);
       position: sticky;
       top: 10px;
       z-index: 10;
@@ -149,8 +149,8 @@
     }
 
     .button {
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-strong) 100%);
-      color: #1c1305;
+      background: #2b2367;
+      color: #fff;
       font-weight: 700;
     }
 
@@ -185,7 +185,7 @@
       border-radius: 28px;
       position: relative;
       overflow: hidden;
-      background: linear-gradient(180deg, rgba(7, 9, 17, 0.92), rgba(6, 7, 12, 0.98));
+      background: #ffffff;
     }
 
     .hero::before,
@@ -239,6 +239,11 @@
     }
 
     .stage {
+      --text: #f5eedc;
+      --muted: #b4ab96;
+      --gold: #e0c180;
+      --gold-strong: #f4ddb0;
+      color: var(--text);
       position: relative;
       min-height: min(70vh, 760px);
       border-radius: 24px;
@@ -753,7 +758,7 @@
       gap: 12px;
       align-items: center;
       font-size: 0.95rem;
-      color: #dfd6c1;
+      color: var(--text);
     }
 
     input[type="range"] {
@@ -822,7 +827,7 @@
 
     .footer {
       margin-top: 16px;
-      color: #988f7b;
+      color: var(--muted);
       line-height: 1.65;
       text-align: center;
     }
@@ -975,6 +980,11 @@
       }
 
       .stage {
+      --text: #f5eedc;
+      --muted: #b4ab96;
+      --gold: #e0c180;
+      --gold-strong: #f4ddb0;
+      color: var(--text);
         min-height: 560px;
       }
 

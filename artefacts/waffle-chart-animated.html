@@ -14,8 +14,8 @@
 
     body {
       font-family: 'Work Sans', -apple-system, sans-serif;
-      background: #0f0f0f;
-      color: #e8e4df;
+      background: #ffffff;
+      color: #2a1d2e;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -33,14 +33,14 @@
       font-family: 'Fraunces', serif;
       font-size: clamp(1.2rem, 3vw, 2rem);
       font-weight: 700;
-      color: #e8e4df;
+      color: #2a1d2e;
       text-align: center;
       margin-bottom: 0.3rem;
     }
 
     .subtitle {
       font-size: clamp(0.7rem, 1.5vw, 0.9rem);
-      color: #9a9590;
+      color: #5f5260;
       text-align: center;
       margin-bottom: clamp(0.8rem, 2vh, 1.5rem);
       font-weight: 300;
@@ -63,7 +63,7 @@
 
     .square {
       aspect-ratio: 1;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(42, 29, 46, 0.08);
       border-radius: 3px;
       transition: background 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -78,9 +78,9 @@
       100% { transform: scale(1); }
     }
 
-    .square.not-using, .legend-color.not-using { background: #3a3632; }
-    .square.some-use, .legend-color.some-use { background: #d4a574; }
-    .square.heavy-use, .legend-color.heavy-use { background: #e8b4b8; }
+    .square.not-using, .legend-color.not-using { background: #b9aeb4; }
+    .square.some-use, .legend-color.some-use { background: #e39a4b; }
+    .square.heavy-use, .legend-color.heavy-use { background: #c9485f; }
 
     .legend {
       display: flex;
@@ -106,12 +106,12 @@
     }
 
     .legend-label {
-      color: #9a9590;
+      color: #5f5260;
       font-weight: 400;
     }
 
     .legend-percentage {
-      color: #e8e4df;
+      color: #2a1d2e;
       font-weight: 600;
     }
 
@@ -120,7 +120,7 @@
       font-family: 'Fraunces', serif;
       font-size: clamp(1.5rem, 4vw, 2.5rem);
       font-weight: 900;
-      color: #d4a574;
+      color: #96561a;
       margin: clamp(0.3rem, 1vh, 0.5rem) 0;
       font-variant-numeric: tabular-nums;
       min-height: 1.2em;
@@ -130,7 +130,7 @@
     .counter-label {
       text-align: center;
       font-size: clamp(0.55rem, 1vw, 0.7rem);
-      color: #9a9590;
+      color: #5f5260;
       text-transform: uppercase;
       letter-spacing: 0.15em;
       margin-bottom: clamp(0.3rem, 0.5vh, 0.5rem);
@@ -154,32 +154,32 @@
       border-radius: 6px;
       cursor: pointer;
       transition: all 0.2s;
-      color: #d4a574;
+      color: #96561a;
       background: rgba(212, 165, 116, 0.08);
     }
 
     button:hover {
       background: rgba(212, 165, 116, 0.15);
-      border-color: #d4a574;
+      border-color: #96561a;
     }
 
     .source {
       text-align: center;
       font-size: clamp(0.5rem, 0.8vw, 0.65rem);
-      color: #6b6560;
+      color: #5f5260;
       margin-top: clamp(0.8rem, 1.5vh, 1.2rem);
       line-height: 1.6;
     }
 
     .source a {
-      color: #9a9590;
+      color: #5f5260;
       text-decoration: none;
       border-bottom: 1px solid rgba(154, 149, 144, 0.3);
       transition: color 0.2s;
     }
 
     .source a:hover {
-      color: #d4a574;
+      color: #96561a;
     }
 
     @media (max-width: 640px) {
@@ -221,7 +221,7 @@
       <button onclick="stepNextPhase()" id="btnStep">&#9654; Next (Space)</button>
       <button onclick="resetAnimation()">&#8635; Reset</button>
     </div>
-    <p class="hint" style="text-align:center;font-size:clamp(0.5rem,0.8vw,0.6rem);color:#6b6560;margin-top:clamp(0.3rem,0.5vh,0.4rem)">Press <kbd style="background:rgba(255,255,255,0.06);padding:1px 5px;border-radius:3px;font-family:inherit">Space</kbd> or <kbd style="background:rgba(255,255,255,0.06);padding:1px 5px;border-radius:3px;font-family:inherit">&rarr;</kbd> to reveal each group</p>
+    <p class="hint" style="text-align:center;font-size:clamp(0.5rem,0.8vw,0.6rem);color:#5f5260;margin-top:clamp(0.3rem,0.5vh,0.4rem)">Press <kbd style="background:rgba(42,29,46,0.06);padding:1px 5px;border-radius:3px;font-family:inherit">Space</kbd> or <kbd style="background:rgba(42,29,46,0.06);padding:1px 5px;border-radius:3px;font-family:inherit">&rarr;</kbd> to reveal each group</p>
 
     <p class="source">
       Source: <a href="https://www.pewresearch.org/short-reads/2025/10/06/about-1-in-5-us-workers-now-use-ai-in-their-job-up-since-last-year/" target="_blank" rel="noopener">Pew Research Center (Oct 6, 2025)</a> &mdash; Survey of U.S. workers on AI use at work (all AI tools, not just ChatGPT)
@@ -256,9 +256,9 @@
     // 3 phases: step through one at a time with keyboard
     const legendIds = ['legend-heavy', 'legend-some', 'legend-not'];
     const phases = [
-      { count: 2,  label: 'AI does all/most of their work', displayCount: '2%',  color: '#e8b4b8', legendId: legendIds[0] },
-      { count: 19, label: 'Using AI for some tasks',        displayCount: '19%', color: '#d4a574', legendId: legendIds[1] },
-      { count: 79, label: 'Not using AI at work',           displayCount: '79%', color: '#9a9590', legendId: legendIds[2] }
+      { count: 2,  label: 'AI does all/most of their work', displayCount: '2%',  color: '#a8485a', legendId: legendIds[0] },
+      { count: 19, label: 'Using AI for some tasks',        displayCount: '19%', color: '#96561a', legendId: legendIds[1] },
+      { count: 79, label: 'Not using AI at work',           displayCount: '79%', color: '#5f5260', legendId: legendIds[2] }
     ];
 
     let currentPhase = -1;

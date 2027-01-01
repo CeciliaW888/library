@@ -3,8 +3,8 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 process.chdir(import.meta.dirname);
 const ctx = vm.createContext({ document: { documentElement: { dataset: {} }, addEventListener() {} } });
-vm.runInContext(readFileSync('library.js', 'utf8') + readFileSync('covers.js', 'utf8') + ';globalThis.L={SHELVES,ITEMS,PATH,SIDE_TRIPS,ART}', ctx);
-const { SHELVES, ITEMS, PATH, SIDE_TRIPS, ART } = ctx.L;
+vm.runInContext(readFileSync('library.js', 'utf8') + readFileSync('covers.js', 'utf8') + ';globalThis.L={SHELVES,ITEMS,ART}', ctx);
+const { SHELVES, ITEMS, ART } = ctx.L;
 const bad = [], say = (id, m) => bad.push(`${id}: ${m}`), ids = ITEMS.map(i => i.id);
 const light = h => { const n = h.length === 4 ? h.slice(1).replace(/./g, '$&$&') : h.slice(1);
   const [r, g, b] = [0, 2, 4].map(i => parseInt(n.slice(i, i + 2), 16) / 255).map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4);
@@ -25,7 +25,6 @@ ITEMS.forEach((it, n) => {
   if (n && ITEMS[n - 1].shelf === it.shelf && ITEMS[n - 1].bg === it.bg) say(it.id, 'same colour as the cover next to it');
   if (it.url && !/^https:/.test(it.url) && !existsSync(it.url.endsWith('/') ? it.url + 'index.html' : it.url)) say(it.id, `no file at ${it.url}`);
 });
-for (const id of [...PATH.map(p => p.id), ...SIDE_TRIPS]) if (!ids.includes(id)) say(id, 'is on the learning path but not in the library');
 
 // Every page in this repo needs an entry. These two are parts of other pages.
 const parts = ['artefacts/index.html', 'artefacts/waffle-chart-animated.html'];

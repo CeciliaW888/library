@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;--bg:light-dark(#fcfbfd,#131024);--panel:light-dark(#f0ecf7,#211c3a);--ink:light-dark(#1c1638,#f4f0fa);--soft:light-dark(#575070,#b9b2cf);--line:light-dark(#d9d2e6,#3a3358);--accent:light-dark(#a84f45,#eba99e);--night:#1b1542;
+:root{color-scheme:light;--bg:#fcfbfd;--panel:#f0ecf7;--ink:#1c1638;--soft:#575070;--line:#d9d2e6;--accent:#a84f45;
 --serif:'DM Serif Display','Noto Serif SC','Songti SC',Georgia,serif;--sans:'DM Sans','PingFang SC','Noto Sans SC',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px}
@@ -10,17 +10,16 @@ a{color:inherit}:focus-visible{outline:3px solid var(--accent);outline-offset:4p
 .wrap{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}
 [hidden]{display:none!important}
 
-.top{background:var(--night);color:#fff;position:relative;overflow:hidden}
-.top :focus-visible{outline-color:#ffd9a0}
+.top{background:#dfe3f8;color:var(--ink);position:relative;overflow:hidden}
 .top nav{display:flex;gap:8px 24px;padding-block:14px;align-items:center;font-size:15px}
 .top nav a{text-decoration:none;padding:10px 0}.top nav a:hover,.top nav [aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .top nav .me{margin-left:auto}
 .sky{position:absolute;inset:auto 0 0;width:100%;height:100%;pointer-events:none}
 .top .wrap{position:relative}
 .hero{padding-block:clamp(20px,4vw,48px) clamp(72px,9vw,118px)}
-.hero p{max-width:54ch;margin-top:12px;color:#dcd5f0;font-size:17px}
+.hero p{max-width:54ch;margin-top:12px;color:#453d60;font-size:17px}
 .search{display:flex;align-items:center;max-width:620px;margin-top:24px;background:#fff;color:#1c1638;border-radius:14px;padding-left:16px}
-.search:focus-within{outline:3px solid #ffd9a0;outline-offset:3px}
+.search:focus-within{outline:3px solid var(--accent);outline-offset:3px}
 .search svg{flex:none;width:22px}
 .search input{flex:1;border:0;background:none;color:inherit;font:18px var(--sans);padding:16px 12px;outline:0}
 .search input::placeholder{color:#6b6485}
@@ -42,20 +41,8 @@ main{padding-bottom:72px}
 .card p{margin-top:6px;font-size:15.5px;line-height:1.45}
 small{display:block;margin-top:8px;font-size:14px;color:var(--soft);line-height:1.45}small b{color:var(--accent);font-weight:700;margin-right:4px}
 
-.path{display:grid;grid-template-columns:1fr 1.25fr;gap:24px 48px;align-items:center;background:var(--panel);border-radius:22px;padding:clamp(22px,3.5vw,44px);text-decoration:none}
-.path p{margin-top:10px;max-width:46ch}.path .go{display:inline-block;margin-top:18px;background:var(--ink);color:var(--bg);border-radius:24px;padding:12px 20px;font-weight:600}
-.path:hover .go{text-decoration:underline}
-.fan{display:flex}.fan .cover{flex:1 1 0;margin-right:-5%}.fan .cover:last-child{margin-right:0}
 .empty{padding-block:40px;font-size:18px}.empty button{font:inherit;color:var(--accent);background:none;border:0;text-decoration:underline;cursor:pointer;padding:10px 0}
 
-.steps{margin-top:36px}
-.steps li{display:grid;grid-template-columns:200px 1fr;gap:clamp(20px,5vw,64px);align-items:center;padding-block:34px;border-bottom:1px solid var(--line)}
-.steps li:last-child{border:0}
-.steps h2 i{font-style:normal;color:var(--accent);margin-right:.35em}
-.steps p{max-width:60ch;margin-top:10px;font-size:17px}.steps .open{display:inline-block;margin-top:14px;padding:10px 0;font-weight:700;text-underline-offset:4px}
-.steps p.skip{font-size:15px;color:var(--soft)}
 footer{border-top:1px solid var(--line);padding-block:26px;font-size:15px;color:var(--soft)}footer a{display:inline-block;padding:8px 0;margin-right:20px}
-@media(max-width:760px){.path{grid-template-columns:1fr}}
-@media(max-width:560px){.sky circle{display:none}.grid{grid-template-columns:1fr 1fr;gap:30px 18px}.card h3{font-size:16px;margin-top:12px}.card p{font-size:15px}
-.steps li{grid-template-columns:92px 1fr;align-items:start}.steps p{font-size:16px}.hero{padding-bottom:84px}}
+@media(max-width:560px){.sky circle{display:none}.grid{grid-template-columns:1fr 1fr;gap:30px 18px}.card h3{font-size:16px;margin-top:12px}.card p{font-size:15px}.hero{padding-bottom:84px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

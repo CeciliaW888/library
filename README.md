@@ -3,7 +3,6 @@
 Everything I’ve made to understand something, in one searchable place: courses, guides and small tools.
 
 - **Library:** https://ceciliaw888.github.io/library/
-- **Learn data and AI:** https://ceciliaw888.github.io/library/learn/
 
 ## Add something
 
@@ -20,12 +19,12 @@ It isn’t finished until it has an entry. The library is public, so keep privat
 
 | Path | What it is |
 |------|------------|
-| `library.js` | The list of everything, and the learning path. Usually the only file you need to edit. |
+| `library.js` | The list of everything. Usually the only file you need to edit. |
 | `covers.js` | Draws the covers, and shared code |
 | `site.css` | The look of the library pages |
 | `CLAUDE.md`, `check.mjs` | The rules for adding things, and the check that enforces them |
 | `index.html` | The library |
-| `learn/` | The learning path |
+| `learn/` | Forwards to the library. It was a learning path, now removed. |
 | `artefacts/` | Single-page guides. Its index sends old gallery links to the library. |
 | `tools/` | Single-page tools |
 

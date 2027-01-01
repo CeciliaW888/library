@@ -32,7 +32,8 @@ Same object, different art. Full version in `DESIGN.md`.
 
 ## Don’t
 
+- Don’t use dark themes, near-black backgrounds or automatic dark mode. Ceci dislikes them.
 - Don’t add a framework, build step, login or database.
-- Don’t change or remove existing addresses, including `artefacts/index.html`, which forwards old links.
+- Don’t change or remove existing addresses, including `artefacts/index.html` and `learn/index.html`, which forward old links.
 - This repo is public. No family details, colleagues’ names, work material or private notes.
-- Don’t add to the learning path (`PATH`) unless asked. It is a short route, not a second list.
+- Don’t add a learning path or course order. This is a collection, not a curriculum.

@@ -1,46 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-base="../">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Learn data and AI</title>
-<meta name="description" content="Six steps from first questions about AI to building your own agent, using free guides and courses.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1542'/%3E%3Cpath d='M8 7h5v18H8zM14 10h5v15h-5z' fill='%23fff'/%3E%3Cpath d='M20 9l5-1 3 16-5 1z' fill='%23e0a399'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Noto+Serif+SC:wght@700&display=swap">
-<link rel="stylesheet" href="../site.css">
+<title>Ceci’s library</title>
+<!-- The old learning path address. Kept so existing links still work. -->
+<meta http-equiv="refresh" content="0; url=../">
+<link rel="canonical" href="https://ceciliaw888.github.io/library/">
 </head>
-<body>
-<header class="top">
-<svg class="sky" viewBox="0 0 1200 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-<defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset=".25" stop-color="#1b1542"/><stop offset="1" stop-color="#8d4a72"/></linearGradient></defs>
-<path fill="url(#dawn)" d="M0 0H1200V400H0z"/>
-<g fill="#fff" opacity=".7"><circle cx="690" cy="62" r="1.8"/><circle cx="790" cy="120" r="1.3"/><circle cx="880" cy="48" r="1.6"/><circle cx="1010" cy="96" r="2"/><circle cx="1120" cy="52" r="1.4"/><circle cx="740" cy="180" r="1.3"/><circle cx="1160" cy="160" r="1.6"/></g>
-<circle cx="960" cy="318" r="74" fill="#f5b08c"/>
-<path fill="#5b2f63" d="M0 352Q180 296 380 336T760 330Q980 290 1200 318V400H0z"/>
-<path fill="#33205a" d="M0 376Q260 336 520 368T1200 352V400H0z"/>
-</svg>
-<div class="wrap">
-<nav aria-label="Main"><a href="../">Library</a><a href="./" aria-current="page">Learn data and AI</a><a class="me" href="https://ceciliawang.net">About Ceci</a></nav>
-<div class="hero"><h1>Learn data and AI, one step at a time</h1>
-<p>Six steps, from first questions to building your own agent. Go in order, or start at the question you’re stuck on.</p></div></div>
-</header>
-<main class="wrap">
-<ol class="steps" id="steps"></ol>
-<section><h2>Side trips</h2><p style="margin-top:8px">Not needed for the path. Take one when you’re curious.</p><ul class="grid" id="side"></ul></section>
-</main>
-<footer><div class="wrap"><a href="../">Back to the library</a><a href="https://www.xiaohongshu.com/user/profile/5dd4e8eb00000000010036a8">RedNote 小红书</a></div></footer>
-<script src="../library.js"></script>
-<script src="../covers.js"></script>
-<script>
-{
-    document.getElementById('steps').innerHTML = PATH.map((s, i) => { const it = byId(s.id), a = `href="${esc(href(it))}"`;
-      return `<li><a ${a} class="card" tabindex="-1" aria-hidden="true">${coverSVG(it)}</a><div><h2><i>${i + 1}</i>${esc(s.q)}</h2>
-        <p>${esc(s.why)}</p><p><b>Then try this:</b> ${esc(s.then)}</p><p class="skip">Skip it if ${esc(s.skip)}</p>
-        <a class="open" ${a}>${esc(it.title)}</a><small><b>${TYPE[it.type]}</b> ${esc(it.size)}</small></div></li>`; }).join('');
-    document.getElementById('side').innerHTML = SIDE_TRIPS.map(id => cardHTML(byId(id))).join('');
-}
-</script>
-</body>
+<body><p>The learning path is now part of <a href="../">Ceci’s library</a>.</p></body>
 </html>

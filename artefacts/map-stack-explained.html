@@ -9,18 +9,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0e1c27;
-    --panel:#142a3a;
-    --panel2:#183247;
-    --line:#26445c;
-    --ink:#e7eef3;
-    --muted:#93a8b8;
-    --sea:#173a52;
-    --land:#c9b47e;
-    --flow:#53cfc2;     /* interaction, selection, requests */
-    --flow-soft:rgba(83,207,194,.12);
-    --asked:#f2846f;    /* tools you asked about */
-    --ok:#7fd18b; --no:#f2846f;
+    --bg:#ffffff;
+    --panel:#f2f8fb;
+    --panel2:#e3eff5;
+    --line:#c3d6e2;
+    --ink:#13242e;
+    --muted:#47606f;
+    --sea:#bfe0ee;
+    --land:#efe2b4;
+    --flow:#0b7a70;     /* interaction, selection, requests */
+    --flow-soft:rgba(11,122,112,.12);
+    --asked:#b5432a;    /* tools you asked about */
+    --ok:#1f7a43; --no:#b5432a;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
@@ -82,9 +82,9 @@
   .warn{margin-top:18px;border:1px solid var(--asked);border-radius:6px;padding:14px 18px;max-width:820px;font-size:15px;background:var(--panel)}
 
   /* code (light) */
-  pre{background:#0b1720;border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.65;color:var(--ink)}
-  pre .c{color:#7d93a4}
-  pre .s{color:#9fd6a6}
+  pre{background:#eef4f8;border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.65;color:var(--ink)}
+  pre .c{color:#52697a}
+  pre .s{color:#1f6b38}
   pre .k{color:var(--flow)}
 
   /* ---------- 1. map types ---------- */
@@ -113,18 +113,18 @@
   /* ---------- 4. pyramid ---------- */
   .hero{display:grid;grid-template-columns:1fr;gap:20px}
   @media(min-width:980px){.hero{grid-template-columns:1fr 340px;align-items:start}}
-  .scene{position:relative;height:560px;perspective:1500px;cursor:grab;touch-action:none;user-select:none;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:radial-gradient(ellipse at 50% 40%,#16334a 0%,var(--bg) 70%)}
+  .scene{position:relative;height:560px;perspective:1500px;cursor:grab;touch-action:none;user-select:none;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#f2f8fb}
   .scene.dragging{cursor:grabbing}
   .rig{position:absolute;left:46%;top:50%;width:0;height:0;transform-style:preserve-3d}
   @media(max-width:600px){.scene{height:440px}.rig{left:38%}}
   .level{position:absolute;transform-style:preserve-3d;transition:opacity .3s}
-  .level canvas{position:absolute;inset:0;width:100%;height:100%;box-shadow:0 0 0 1px rgba(231,238,243,.25),0 24px 40px -18px rgba(0,0,0,.5)}
+  .level canvas{position:absolute;inset:0;width:100%;height:100%;box-shadow:0 0 0 1px rgba(19,36,46,.25),0 24px 40px -18px rgba(0,0,0,.5)}
   .level .grid{position:absolute;inset:0;display:grid}
-  .level .t{box-shadow:inset 0 0 0 .5px rgba(231,238,243,.28);transition:background .15s}
-  .level .t:hover{background:rgba(83,207,194,.3)}
-  .level .t.sel{background:rgba(83,207,194,.5);box-shadow:inset 0 0 0 2px var(--flow)}
-  .level .t.kid{background:rgba(83,207,194,.25);box-shadow:inset 0 0 0 1px var(--flow)}
-  .level .t.par{background:rgba(242,132,111,.35)}
+  .level .t{box-shadow:inset 0 0 0 .5px rgba(19,36,46,.28);transition:background .15s}
+  .level .t:hover{background:rgba(11,122,112,.3)}
+  .level .t.sel{background:rgba(11,122,112,.5);box-shadow:inset 0 0 0 2px var(--flow)}
+  .level .t.kid{background:rgba(11,122,112,.25);box-shadow:inset 0 0 0 1px var(--flow)}
+  .level .t.par{background:rgba(181,67,42,.35)}
   .level .tag{position:absolute;left:100%;top:0;margin-left:14px;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);transform-origin:left center;transform:rotateZ(calc(var(--rz) * -1)) rotateX(calc(var(--rx) * -1))}
   .scene[data-focus] .level{opacity:.2}
   .scene[data-focus="0"] .level[data-z="0"],.scene[data-focus="1"] .level[data-z="1"],
@@ -165,7 +165,7 @@
   .controls label{font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px;width:100%;margin-top:6px}
   .controls select{font:inherit;font-size:14px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 8px}
   .log{background:var(--panel);border:1px solid var(--line);border-radius:8px;height:360px;overflow:auto;font-family:'JetBrains Mono',monospace;font-size:12.5px}
-  .log .row{display:grid;grid-template-columns:40px 1fr;gap:10px;padding:6px 12px;border-bottom:1px solid #1d3547}
+  .log .row{display:grid;grid-template-columns:40px 1fr;gap:10px;padding:6px 12px;border-bottom:1px solid #d5e4ec}
   .log .s200{color:var(--ok)} .log .s4xx{color:var(--no)}
   .log .why{grid-column:2;color:var(--muted);font-family:Inter,sans-serif;font-size:12.5px}
   .log .empty{padding:14px;color:var(--muted);font-family:Inter,sans-serif}
@@ -647,7 +647,7 @@ map.on(<span class="s">'load'</span>, () =&gt; {
   <span class="k">const</span> firstLabel = map.getStyle().layers.find(l =&gt; l.type === <span class="s">'symbol'</span>).id;
   map.addLayer({
     id: <span class="s">'stores'</span>, type: <span class="s">'circle'</span>, source: <span class="s">'stores'</span>,
-    paint: { <span class="s">'circle-radius'</span>: 6, <span class="s">'circle-color'</span>: <span class="s">'#f2846f'</span> }
+    paint: { <span class="s">'circle-radius'</span>: 6, <span class="s">'circle-color'</span>: <span class="s">'#b5432a'</span> }
   }, firstLabel);
 
   map.on(<span class="s">'click'</span>, <span class="s">'stores'</span>, e =&gt;
@@ -756,10 +756,10 @@ ax.figure.savefig(<span class="s">"stores_map.png"</span>, dpi=200, bbox_inches=
   }
 
   const PALETTES = {
-    standard: { sea: '#173a52', land: '#c9b47e', border: '#7f6e45', coast: '#e7dcb8', grat: 'rgba(231,238,243,.12)' },
-    night:    { sea: '#0b1620', land: '#1d3242', border: '#4d6f86', coast: '#5fb8ad', grat: 'rgba(95,184,173,.08)' },
+    standard: { sea: '#bfe0ee', land: '#efe2b4', border: '#9b8a52', coast: '#9b8a52', grat: 'rgba(19,36,46,.12)' },
+    night:    { sea: '#0b1620', land: '#1d3242', border: '#4d6f86', coast: '#5fb8ad', grat: 'rgba(11,122,112,.08)' },
     print:    { sea: '#e4e4e4', land: '#ffffff', border: '#9a9a9a', coast: '#555555', grat: 'rgba(0,0,0,.06)' },
-    borders:  { sea: '#0e1c27', land: '#0e1c27', border: '#53cfc2', coast: '#e7eef3', grat: 'rgba(0,0,0,0)' },
+    borders:  { sea: '#ffffff', land: '#ffffff', border: '#0b7a70', coast: '#13242e', grat: 'rgba(0,0,0,0)' },
   };
   function proj(worldPx, ox, oy, S) {
     return d3.geoMercator().scale(worldPx / TAU).translate([worldPx / 2 - ox, worldPx / 2 - oy])
@@ -796,37 +796,37 @@ ax.figure.savefig(<span class="s">"stores_map.png"</span>, dpi=200, bbox_inches=
   const tproj = d3.geoMercator().center([10, 18]).scale(TW / TAU * 1.08).translate([TW / 2, TH / 2]);
   const tpath = d3.geoPath(tproj, tctx);
   const hash = id => { let x = parseInt(id, 10) || 7; x = (x * 2654435761) % 4294967296; return (x % 1000) / 1000; };
-  const seq = d3.scaleSequential(d3.interpolateRgb('#1f3d52', '#53cfc2')).domain([0, 1]);
+  const seq = d3.scaleSequential(d3.interpolateRgb('#1f3d52', '#0b7a70')).domain([0, 1]);
   function drawType(key) {
     tctx.clearRect(0, 0, TW, TH);
-    tctx.fillStyle = '#173a52'; tctx.fillRect(0, 0, TW, TH);
+    tctx.fillStyle = '#bfe0ee'; tctx.fillRect(0, 0, TW, TH);
     if (land) {
       if (key === 'choropleth') {
         countries.forEach(f => { tctx.beginPath(); tpath(f); tctx.fillStyle = seq(hash(f.id)); tctx.fill(); });
-        tctx.beginPath(); tpath(borders); tctx.strokeStyle = '#0e1c27'; tctx.lineWidth = .8; tctx.stroke();
+        tctx.beginPath(); tpath(borders); tctx.strokeStyle = '#ffffff'; tctx.lineWidth = .8; tctx.stroke();
       } else {
-        tctx.beginPath(); tpath(land); tctx.fillStyle = '#2a4a63'; tctx.fill();
-        tctx.beginPath(); tpath(borders); tctx.strokeStyle = '#3c5f79'; tctx.lineWidth = .7; tctx.stroke();
+        tctx.beginPath(); tpath(land); tctx.fillStyle = '#dfe3df'; tctx.fill();
+        tctx.beginPath(); tpath(borders); tctx.strokeStyle = '#b3bfc4'; tctx.lineWidth = .7; tctx.stroke();
       }
     }
     const pts = CITIES.map(c => [...tproj([c[0], c[1]]), c[2]]);
     if (key === 'points') {
-      pts.forEach(([x, y]) => { tctx.beginPath(); tctx.arc(x, y, 4.5, 0, TAU); tctx.fillStyle = '#f2846f'; tctx.fill(); tctx.strokeStyle = '#0e1c27'; tctx.lineWidth = 1.5; tctx.stroke(); });
+      pts.forEach(([x, y]) => { tctx.beginPath(); tctx.arc(x, y, 4.5, 0, TAU); tctx.fillStyle = '#b5432a'; tctx.fill(); tctx.strokeStyle = '#ffffff'; tctx.lineWidth = 1.5; tctx.stroke(); });
     } else if (key === 'bubbles') {
-      [...pts].sort((a, b) => b[2] - a[2]).forEach(([x, y, v]) => { tctx.beginPath(); tctx.arc(x, y, Math.sqrt(v) * 4.2, 0, TAU); tctx.fillStyle = 'rgba(242,132,111,.45)'; tctx.fill(); tctx.strokeStyle = '#f2846f'; tctx.lineWidth = 1; tctx.stroke(); });
+      [...pts].sort((a, b) => b[2] - a[2]).forEach(([x, y, v]) => { tctx.beginPath(); tctx.arc(x, y, Math.sqrt(v) * 4.2, 0, TAU); tctx.fillStyle = 'rgba(181,67,42,.45)'; tctx.fill(); tctx.strokeStyle = '#b5432a'; tctx.lineWidth = 1; tctx.stroke(); });
     } else if (key === 'heat') {
       tctx.globalCompositeOperation = 'screen';
       pts.forEach(([x, y, v]) => {
         const r = 22 + v * 1.6, g = tctx.createRadialGradient(x, y, 0, x, y, r);
-        g.addColorStop(0, `rgba(242,132,111,${Math.min(.85, .25 + v / 50)})`); g.addColorStop(1, 'rgba(242,132,111,0)');
+        g.addColorStop(0, `rgba(181,67,42,${Math.min(.85, .25 + v / 50)})`); g.addColorStop(1, 'rgba(181,67,42,0)');
         tctx.fillStyle = g; tctx.beginPath(); tctx.arc(x, y, r, 0, TAU); tctx.fill();
       });
       tctx.globalCompositeOperation = 'source-over';
     } else if (key === 'lines') {
       const hubs = [[-0.13, 51.51], [103.82, 1.35], [-74.01, 40.71]];
-      tctx.lineWidth = 1.4; tctx.strokeStyle = 'rgba(83,207,194,.7)';
+      tctx.lineWidth = 1.4; tctx.strokeStyle = 'rgba(11,122,112,.7)';
       hubs.forEach(h => CITIES.forEach((c, i) => { if (i % 3 === hubs.indexOf(h)) { tctx.beginPath(); tpath({ type: 'LineString', coordinates: [h, [c[0], c[1]]] }); tctx.stroke(); } }));
-      hubs.forEach(h => { const [x, y] = tproj(h); tctx.beginPath(); tctx.arc(x, y, 5, 0, TAU); tctx.fillStyle = '#53cfc2'; tctx.fill(); });
+      hubs.forEach(h => { const [x, y] = tproj(h); tctx.beginPath(); tctx.arc(x, y, 5, 0, TAU); tctx.fillStyle = '#0b7a70'; tctx.fill(); });
     }
     const t = TYPES[key];
     R('ty-name').textContent = t.name; R('ty-use').textContent = t.use; R('ty-data').textContent = t.data; R('ty-trap').textContent = t.trap;
@@ -840,16 +840,16 @@ ax.figure.savefig(<span class="s">"stores_map.png"</span>, dpi=200, bbox_inches=
   const cproj = d3.geoMercator().center([0, -2]).scale(CW / TAU * .78).translate([CW / 2, CH / 2]);
   const cpath = d3.geoPath(cproj, cctx);
   function drawCoord(mode) {
-    cctx.fillStyle = '#173a52'; cctx.fillRect(0, 0, CW, CH);
-    if (land) { cctx.beginPath(); cpath(land); cctx.fillStyle = '#c9b47e'; cctx.fill(); cctx.beginPath(); cpath(coast); cctx.strokeStyle = '#e7dcb8'; cctx.lineWidth = .8; cctx.stroke(); }
+    cctx.fillStyle = '#bfe0ee'; cctx.fillRect(0, 0, CW, CH);
+    if (land) { cctx.beginPath(); cpath(land); cctx.fillStyle = '#efe2b4'; cctx.fill(); cctx.beginPath(); cpath(coast); cctx.strokeStyle = '#9b8a52'; cctx.lineWidth = .8; cctx.stroke(); }
     const ny = [-74.01, 40.71], swapped = [40.71, -74.01];
     const pin = (p, col, label) => {
       const [x, y] = cproj(p);
-      cctx.beginPath(); cctx.arc(x, y, 8, 0, TAU); cctx.fillStyle = col; cctx.fill(); cctx.strokeStyle = '#0e1c27'; cctx.lineWidth = 2; cctx.stroke();
-      cctx.font = '600 15px Inter, sans-serif'; cctx.fillStyle = '#e7eef3'; cctx.fillText(label, x + 14, y + 5);
+      cctx.beginPath(); cctx.arc(x, y, 8, 0, TAU); cctx.fillStyle = col; cctx.fill(); cctx.strokeStyle = '#ffffff'; cctx.lineWidth = 2; cctx.stroke();
+      cctx.font = '600 15px Inter, sans-serif'; cctx.fillStyle = '#13242e'; cctx.fillText(label, x + 14, y + 5);
     };
-    if (mode === 'right') pin(ny, '#53cfc2', 'New York');
-    else { pin(ny, 'rgba(83,207,194,.35)', 'meant to be here'); pin(swapped, '#f2846f', 'lands here: Antarctica'); }
+    if (mode === 'right') pin(ny, '#0b7a70', 'New York');
+    else { pin(ny, 'rgba(11,122,112,.35)', 'meant to be here'); pin(swapped, '#b5432a', 'lands here: Antarctica'); }
     R('co-val').textContent = mode === 'right' ? '[-74.01, 40.71]' : '[40.71, -74.01]';
     R('co-note').textContent = mode === 'right'
       ? 'New York, read correctly as longitude −74.01, latitude 40.71.'
@@ -863,10 +863,10 @@ ax.figure.savefig(<span class="s">"stores_map.png"</span>, dpi=200, bbox_inches=
   const svg = R('merc'), NS = 'http://www.w3.org/2000/svg';
   const mp = d3.geoMercator().scale(600 / TAU).translate([300, 300]).clipExtent([[0, 0], [600, 600]]);
   const mk = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); svg.appendChild(el); return el; };
-  if (land) mk('path', { d: d3.geoPath(mp)(land), fill: '#c9b47e', stroke: '#7f6e45', 'stroke-width': .6 });
-  mk('line', { x1: 0, x2: 600, y1: 300, y2: 300, stroke: 'rgba(231,238,243,.35)', 'stroke-dasharray': '4 4' });
-  const sq = mk('path', { fill: 'rgba(83,207,194,.25)', stroke: '#53cfc2', 'stroke-width': 2 });
-  const ref = mk('rect', { fill: 'none', stroke: 'rgba(231,238,243,.6)', 'stroke-dasharray': '3 3' });
+  if (land) mk('path', { d: d3.geoPath(mp)(land), fill: '#efe2b4', stroke: '#9b8a52', 'stroke-width': .6 });
+  mk('line', { x1: 0, x2: 600, y1: 300, y2: 300, stroke: 'rgba(19,36,46,.35)', 'stroke-dasharray': '4 4' });
+  const sq = mk('path', { fill: 'rgba(11,122,112,.25)', stroke: '#0b7a70', 'stroke-width': 2 });
+  const ref = mk('rect', { fill: 'none', stroke: 'rgba(19,36,46,.6)', 'stroke-dasharray': '3 3' });
   const LON = 20;
   function square(lat) {
     // 1,000 km on the ground: about 9° of latitude, and 9°/cos(lat) of longitude.
@@ -1039,7 +1039,7 @@ ax.figure.savefig(<span class="s">"stores_map.png"</span>, dpi=200, bbox_inches=
   function drawSim() {
     const z = sim.z, n = 2 ** z, world = TS * n, rule = R('rules').value;
     const ox = sim.cx * world - VW / 2, oy = sim.cy * world - VH / 2;
-    vpx.fillStyle = '#0b1720'; vpx.fillRect(0, 0, VW, VH);
+    vpx.fillStyle = '#eef4f8'; vpx.fillRect(0, 0, VW, VH);
     const x0 = Math.floor(ox / TS), y0 = Math.floor(oy / TS), x1 = Math.floor((ox + VW - 1) / TS), y1 = Math.floor((oy + VH - 1) / TS);
     for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
       if (ty < 0 || ty >= n) continue;
@@ -1055,15 +1055,15 @@ ax.figure.savefig(<span class="s">"stores_map.png"</span>, dpi=200, bbox_inches=
         paint(vpx, TS, TS, proj(world, wx * TS, ty * TS, TS), Math.min(z, 3), PALETTES.standard);
         vpx.restore();
       } else {
-        vpx.fillStyle = '#1a2a37'; vpx.fillRect(px, py, TS, TS);
-        vpx.fillStyle = '#f2846f'; vpx.font = '600 30px "JetBrains Mono", monospace'; vpx.textAlign = 'center';
+        vpx.fillStyle = '#e3eff5'; vpx.fillRect(px, py, TS, TS);
+        vpx.fillStyle = '#b5432a'; vpx.font = '600 30px "JetBrains Mono", monospace'; vpx.textAlign = 'center';
         vpx.fillText(status, px + TS / 2, py + TS / 2 + 10);
       }
-      vpx.strokeStyle = 'rgba(231,238,243,.18)'; vpx.lineWidth = 1; vpx.strokeRect(px + .5, py + .5, TS, TS);
+      vpx.strokeStyle = 'rgba(19,36,46,.18)'; vpx.lineWidth = 1; vpx.strokeRect(px + .5, py + .5, TS, TS);
       vpx.font = '15px "JetBrains Mono", monospace'; vpx.textAlign = 'left';
       const lw = vpx.measureText(key).width;
-      vpx.fillStyle = 'rgba(14,28,39,.85)'; vpx.beginPath(); vpx.roundRect(px + 8, py + 8, lw + 16, 24, 12); vpx.fill();
-      vpx.fillStyle = '#e7eef3'; vpx.fillText(key, px + 16, py + 25);
+      vpx.fillStyle = 'rgba(255,255,255,.85)'; vpx.beginPath(); vpx.roundRect(px + 8, py + 8, lw + 16, 24, 12); vpx.fill();
+      vpx.fillStyle = '#13242e'; vpx.fillText(key, px + 16, py + 25);
     }
     R('st-n').textContent = sim.n; R('st-ok').textContent = sim.ok; R('st-no').textContent = sim.no;
   }

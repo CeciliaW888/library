@@ -9,20 +9,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0f1720; --bg-2:#13202c; --surface:#172533; --surface-2:#1d3040;
-  --border:#2a3f52; --border-strong:#3a566e;
-  --text:#eaf1f7; --muted:#9bb2c6; --faint:#6f8aa1;
-  --accent:#46c2a8; --accent-2:#5aa9e6; --brass:#d8a657; --rose:#e8716d;
-  --mb:#7c5cff; --sa1:#5aa9e6; --sa2:#46c2a8; --sa3:#7bd389; --sa4:#d8a657;
-  --st:#e8956d; --au:#e8716d;
-  --shadow:0 10px 40px rgba(0,0,0,.35);
+  --bg:#f7fafc; --bg-2:#ffffff; --surface:#ffffff; --surface-2:#eaf2f6;
+  --border:#cddce5; --border-strong:#9fb7c6;
+  --text:#142430; --muted:#46606f; --faint:#567080;
+  --accent:#0b7a64; --accent-2:#1f64a6; --brass:#8a5f0c; --rose:#b3372a;
+  --mb:#5a3fd6; --sa1:#1f64a6; --sa2:#0b7a64; --sa3:#2c7a3f; --sa4:#8a5f0c;
+  --st:#a9501c; --au:#b3372a;
+  --shadow:0 10px 40px rgba(20,36,48,.1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
   font-family:'Inter',system-ui,sans-serif;background:
-    radial-gradient(1200px 600px at 80% -10%, #1b3346 0%, transparent 60%),
-    radial-gradient(900px 500px at -10% 20%, #15283a 0%, transparent 55%),
+    radial-gradient(1200px 600px at 80% -10%, #dcedf5 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, #eef5f1 0%, transparent 55%),
     var(--bg);
   color:var(--text);line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased;
 }
@@ -72,7 +72,7 @@ h1 em{font-style:italic;color:var(--brass)}
   padding:12px 14px;transition:.18s;position:relative;text-align:left;width:100%;
   font-family:inherit;color:inherit}
 .rung:hover{border-color:var(--border-strong);transform:translateX(3px)}
-.rung.active{border-color:var(--lc);box-shadow:0 0 0 1px var(--lc), 0 8px 24px rgba(0,0,0,.3)}
+.rung.active{border-color:var(--lc);box-shadow:0 0 0 1px var(--lc), 0 8px 24px rgba(20,36,48,.1)}
 .rung .swatch{width:14px;height:42px;border-radius:6px;background:var(--lc);flex:0 0 auto}
 .rung .rinfo{flex:1;min-width:0}
 .rung .rname{font-weight:600;font-size:.98rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -112,14 +112,14 @@ h1 em{font-style:italic;color:var(--brass)}
 .unit .utop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
 .unit .uname{font-weight:600;font-size:1.02rem}
 .unit .uabbr{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--bg);
-  background:var(--uc,#5aa9e6);border-radius:6px;padding:2px 7px;font-weight:600}
+  background:var(--uc,#1f64a6);border-radius:6px;padding:2px 7px;font-weight:600}
 .unit .ucount{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--muted);margin-bottom:8px}
 .unit .udesc{font-size:.88rem;color:var(--muted)}
 .unit .ufoot{margin-top:11px;padding-top:10px;border-top:1px solid var(--border);
   font-size:.78rem;display:flex;align-items:center;gap:7px}
 .pill{font-size:.68rem;font-family:'JetBrains Mono',monospace;padding:2px 8px;border-radius:20px;font-weight:600}
-.pill.yes{background:rgba(123,211,137,.14);color:#9be0a8;border:1px solid rgba(123,211,137,.3)}
-.pill.no{background:rgba(232,113,109,.13);color:#f0a09d;border:1px solid rgba(232,113,109,.3)}
+.pill.yes{background:rgba(123,211,137,.14);color:#1f6b38;border:1px solid rgba(123,211,137,.3)}
+.pill.no{background:rgba(232,113,109,.13);color:#a3302a;border:1px solid rgba(232,113,109,.3)}
 
 /* compare table */
 .tbl{width:100%;border-collapse:collapse;margin-top:6px;font-size:.9rem}
@@ -151,9 +151,9 @@ footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--border);
 footer a{color:var(--accent-2);text-decoration:none}
 .tip{position:relative;border-bottom:1px dotted var(--accent);cursor:help;color:var(--text)}
 .tip:hover::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 9px);
-  transform:translateX(-50%);background:#0a1118;color:var(--text);border:1px solid var(--border-strong);
+  transform:translateX(-50%);background:#ffffff;color:var(--text);border:1px solid var(--border-strong);
   border-radius:9px;padding:9px 12px;font-family:'Inter',sans-serif;font-weight:400;font-size:.8rem;
-  line-height:1.45;width:max-content;max-width:270px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.55);
+  line-height:1.45;width:max-content;max-width:270px;z-index:60;box-shadow:0 10px 30px rgba(20,36,48,.18);
   white-space:normal;text-align:left;pointer-events:none}
 .tip:hover::before{content:"";position:absolute;left:50%;bottom:calc(100% + 3px);transform:translateX(-50%);
   border:6px solid transparent;border-top-color:var(--border-strong);z-index:60;pointer-events:none}
@@ -334,26 +334,26 @@ const MAIN = [
 ];
 
 const NONABS = [
-  {abbr:'POA', name:'Postal Area', uc:'#d8a657', count:'~2,640 areas', nests:false,
+  {abbr:'POA', name:'Postal Area', uc:'#8a5f0c', count:'~2,640 areas', nests:false,
    desc:'ABS approximation of Australia Post postcodes, glued from whole Mesh Blocks. Can straddle SA2s, LGAs, even states.'},
-  {abbr:'SAL', name:'Suburb / Locality', uc:'#46c2a8', count:'~15,350 areas', nests:false,
+  {abbr:'SAL', name:'Suburb / Locality', uc:'#0b7a64', count:'~15,350 areas', nests:false,
    desc:'Gazetted suburb & locality names from state authorities, approximated to Mesh Blocks. Best ABS match to a suburb name.'},
-  {abbr:'LGA', name:'Local Government Area', uc:'#5aa9e6', count:'~560 areas', nests:false,
+  {abbr:'LGA', name:'Local Government Area', uc:'#1f64a6', count:'~560 areas', nests:false,
    desc:'Council areas (e.g. Central Coast Council). Owned by state local-government departments; ABS fits Mesh Blocks to them.'},
-  {abbr:'CED', name:'Commonwealth Electoral Div.', uc:'#e8716d', count:'151 divisions', nests:false,
+  {abbr:'CED', name:'Commonwealth Electoral Div.', uc:'#b3372a', count:'151 divisions', nests:false,
    desc:'Federal electorates. The legal versions are the AEC\'s; ABS rebuilds them from Mesh Blocks for census data.'},
-  {abbr:'SED', name:'State Electoral Division', uc:'#7c5cff', count:'varies by state', nests:false,
+  {abbr:'SED', name:'State Electoral Division', uc:'#5a3fd6', count:'varies by state', nests:false,
    desc:'State/territory electorates from each state electoral commission, approximated to Mesh Blocks.'},
-  {abbr:'DZN', name:'Destination Zone', uc:'#7bd389', count:'~10,000+ zones', nests:false,
+  {abbr:'DZN', name:'Destination Zone', uc:'#2c7a3f', count:'~10,000+ zones', nests:false,
    desc:'Transport-planning zones for journey-to-work data, defined with state transport authorities.'},
 ];
 
 const RAMP = [
-  {t:'Major Cities of Australia', d:'Sydney, Melbourne, Brisbane & other metros', w:100, c:'#46c2a8'},
-  {t:'Inner Regional Australia', d:'e.g. much of the northern Central Coast', w:74, c:'#7bd389'},
-  {t:'Outer Regional Australia', d:'Larger country towns & their surrounds', w:54, c:'#d8a657'},
-  {t:'Remote Australia', d:'Sparsely settled, long drives to services', w:36, c:'#e8956d'},
-  {t:'Very Remote Australia', d:'Most isolated parts of the country', w:22, c:'#e8716d'},
+  {t:'Major Cities of Australia', d:'Sydney, Melbourne, Brisbane & other metros', w:100, c:'#0b7a64'},
+  {t:'Inner Regional Australia', d:'e.g. much of the northern Central Coast', w:74, c:'#2c7a3f'},
+  {t:'Outer Regional Australia', d:'Larger country towns & their surrounds', w:54, c:'#8a5f0c'},
+  {t:'Remote Australia', d:'Sparsely settled, long drives to services', w:36, c:'#a9501c'},
+  {t:'Very Remote Australia', d:'Most isolated parts of the country', w:22, c:'#b3372a'},
 ];
 
 const AUTH = [

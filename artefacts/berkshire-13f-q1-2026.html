@@ -9,18 +9,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #0c0c0c;
-    --surface: #141414;
-    --surface2: #1c1c1c;
-    --border: #2a2a2a;
-    --gold: #c9a84c;
-    --gold-dim: #8a6e2f;
-    --red: #e57373;
-    --green: #4cc97a;
-    --blue: #6aa8de;
-    --text: #e8e2d6;
-    --muted: #b5ab98;
-    --accent: #c9a84c;
+    --bg: #ffffff;
+    --surface: #f8f5ec;
+    --surface2: #f0ebdc;
+    --border: #ddd6c3;
+    --gold: #8a6510;
+    --gold-dim: #8a6510;
+    --red: #b3372a;
+    --green: #1f7a43;
+    --blue: #2566a0;
+    --text: #1f1b12;
+    --muted: #5f5844;
+    --accent: #8a6510;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -177,9 +177,9 @@
   .bar-track { flex: 1; height: 8px; background: var(--surface2); border-radius: 1px; overflow: hidden; }
   .bar-fill { height: 100%; background: var(--gold); border-radius: 1px; transition: width 1s ease; }
   .bar-pct { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--gold); width: 56px; text-align: right; }
-  .bar-fill.fin { background: #c9a84c; }
+  .bar-fill.fin { background: #8a6510; }
   .bar-fill.tech { background: #4c8fc9; }
-  .bar-fill.staples { background: #4cc97a; }
+  .bar-fill.staples { background: #1f7a43; }
   .bar-fill.energy { background: #c97a4c; }
   .bar-fill.comms { background: #a84cc9; }
   .bar-fill.other { background: #4cc9c9; }
@@ -224,7 +224,7 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 40px;
     font-weight: 600;
-    color: #a08340;
+    color: #8a6510;
     line-height: 1;
     margin-bottom: 12px;
   }

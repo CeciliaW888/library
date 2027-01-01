@@ -25,7 +25,7 @@ const SHELVES = [
 
 const ITEMS = [
   { id: 'agents', type: 'course', shelf: 'ai', title: '21-day AI Agent course', cover: ['AI agents', 'in 21 days'],
-    art: 'loop', bg: '#2b2367', ink: '#fff', pop: '#f2c14e',
+    art: 'loop', bg: '#c9cff5', ink: '#2b2367', pop: '#e2533a',
     takeaway: 'How to go from using AI to building agents that use tools, remember things and act.',
     size: '21 days, 1 hour a day', updated: '2026-10', url: 'https://ceciliaw888.github.io/ai-agent-learning/',
     find: 'langchain rag memory function calling tools 智能体' },
@@ -45,7 +45,7 @@ const ITEMS = [
     size: '6 tool types, 8 traps', updated: '2026-06', url: 'artefacts/scraping-field-guide.html',
     find: 'crawler xhr json-ld css selectors xpath playwright browser automation api 爬虫' },
   { id: 'hardware', type: 'guide', shelf: 'ai', title: 'Local AI hardware in Australia', cover: ['Run AI on', 'your own PC'],
-    art: 'gpu', bg: '#1f3b3a', ink: '#fff', pop: '#ff9f5a',
+    art: 'gpu', bg: '#a8d8cb', ink: '#12332f', pop: '#d2552f',
     takeaway: 'Memory size decides which models you can run. Memory speed decides how fast they run.',
     size: 'VRAM calculator, 4 budgets', updated: '2026-07', url: 'artefacts/local-ai-hardware-guide.html',
     find: 'gpu vram rtx mac ollama lm studio llama.cpp llm quantisation computer 显卡' },
@@ -76,13 +76,13 @@ const ITEMS = [
     size: 'Reference', updated: '2026-06', url: 'artefacts/asgs-geography-explainer.html',
     find: 'abs asgs sa1 sa2 sa3 sa4 mesh block lga postcode seifa remoteness geography census' },
   { id: 'anzsic', type: 'guide', shelf: 'data', title: 'What ANZSIC classifies', cover: ['What does', 'this business', 'do?'],
-    art: 'tree', bg: '#6b3a63', ink: '#fff', pop: '#f4b6a6',
+    art: 'tree', bg: '#dcb9d8', ink: '#3f1d3b', pop: '#b5452e',
     takeaway: 'Code a business by what it does, never by who it sells to.',
     size: 'Reference, ABS sources', updated: '2026-08', url: 'artefacts/anzsic-principles.html',
     find: 'industry classification abs predominant activity value added code division' },
 
   { id: 'threejs', type: 'course', shelf: 'three', title: 'Three.js in 21 days', cover: ['Three.js', 'from scratch'],
-    art: 'sphere', bg: '#16122e', ink: '#fff', pop: '#e0a399',
+    art: 'sphere', bg: '#f3c3b4', ink: '#2c1630', pop: '#b5452e',
     takeaway: 'Learn 3D on the web by building one real project: a 3D portfolio generator.',
     size: '21 days, 1 hour a day', updated: '2026-04', url: 'https://ceciliaw888.github.io/threejs-learning/',
     find: 'webgl javascript 3d portfolio' },
@@ -98,7 +98,7 @@ const ITEMS = [
     find: 'animation css parallax glow timing easing title design 动效' },
 
   { id: 'berkshire', type: 'guide', shelf: 'world', title: 'Berkshire 13F, Q1 2026', cover: ['Berkshire’s', 'cash pile'],
-    art: 'cash', bg: '#23503d', ink: '#fff', pop: '#f2c14e',
+    art: 'cash', bg: '#b5dabb', ink: '#153a29', pop: '#e0a92e',
     takeaway: 'Sixteen exits, Alphabet tripled, and US$397B held in cash. A snapshot, not advice.',
     size: 'Snapshot, Q1 2026', updated: '2026-06', url: 'artefacts/berkshire-13f-q1-2026.html',
     find: 'buffett greg abel portfolio stocks investing shares 巴菲特 投资' },
@@ -108,7 +108,7 @@ const ITEMS = [
     size: '3 lessons and a glossary', updated: '2026-06', url: 'https://ceciliaw888.github.io/chip-knowledge/',
     find: 'semiconductor nvidia tsmc dram nand hbm memory moat investing 芯片 半导体' },
   { id: 'defence', type: 'guide', shelf: 'world', title: 'US National Defense Strategy, from Canberra', cover: ['Who pays', 'for security?'],
-    art: 'radar', bg: '#2f4258', ink: '#fff', pop: '#ff8d6b',
+    art: 'radar', bg: '#9cc3e0', ink: '#14283c', pop: '#c9402b',
     takeaway: 'The US isn’t leaving. It wants its allies to pay for more of their own defence.',
     size: 'Snapshot, 2026', updated: '2026-05', url: 'artefacts/us-national-defense-strategy.html',
     find: 'aukus china geopolitics gold defense trump aud 地缘政治' },
@@ -129,7 +129,7 @@ const ITEMS = [
     size: '11 chapters, EN and 中文', updated: '2026-09', url: 'https://ceciliaw888.github.io/guo-xue/',
     find: 'chinese classics story 三字经 弟子规 children' },
   { id: 'myths', type: 'play', shelf: 'play', title: '世界神话地图 World mythology map', cover: ['世界', '神话地图'],
-    art: 'sunsea', bg: '#1d2b5a', ink: '#fff', pop: '#f2a541',
+    art: 'sunsea', bg: '#ffe0a3', ink: '#1f3a6b', pop: '#e8743b',
     takeaway: 'Where the world’s old stories come from, on one map.',
     size: '85 stories, 19 countries', updated: '2026-05', url: 'https://ceciliaw888.github.io/world-mythology-map/',
     find: 'myth legend gods greek norse egypt chinese 神话' },
@@ -139,26 +139,3 @@ const ITEMS = [
     size: '5 games', updated: '2026-12', url: 'https://ceciliaw888.github.io/voxel-school/',
     find: 'game children blocks minecraft learning 游戏' },
 ];
-
-// THE LEARNING PATH, shown on learn/. The notes are drafts: rewrite them in your own voice.
-const PATH = [
-  { id: 'journey', q: 'Where do I even start?',
-    why: 'See what the first six months can look like before you pick any tools.',
-    then: 'Choose one small, annoying task of your own to work on.', skip: 'you have already built something with AI.' },
-  { id: 'powerbi', q: 'How does data become an answer?',
-    why: 'AI is only as good as the data under it. This shows the whole trip, from raw source to screen.',
-    then: 'Pick a number you use at work and trace it back to its source.', skip: 'you build reports for a living.' },
-  { id: 'scraping', q: 'How do I get data of my own?',
-    why: 'Your first project needs something to work on. This shows the easy routes before the hard ones.',
-    then: 'Collect one small table from a public page that allows it.', skip: 'you already have the data you need.' },
-  { id: 'software', q: 'AI wrote my code. Can I trust it?',
-    why: 'Getting code is now easy. Knowing whether it is right, and changing it safely, is the skill.',
-    then: 'Take one script AI wrote for you and add a check that would catch a wrong answer.', skip: 'you already test and review code.' },
-  { id: 'agents', q: 'How do I build something that acts?',
-    why: 'This is where the pieces join up: a model that uses tools, remembers and takes steps.',
-    then: 'Build a small agent for the task you chose in step 1.', skip: 'you have shipped an agent.' },
-  { id: 'claude-code', q: 'What is really going on inside?',
-    why: 'A close look at how a full coding agent is put together. It is advanced, and in Chinese.',
-    then: 'Compare its main loop with the agent you built in step 5.', skip: 'you only want to use agents, not design them.' },
-];
-const SIDE_TRIPS = ['maps', 'hardware', 'maths', '3d-ai'];
