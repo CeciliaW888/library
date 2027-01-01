@@ -181,8 +181,9 @@
 <header>
   <div class="wrap">
     <p class="eyebrow">Buyer's Guide · 2026 · Prices in AUD</p>
-    <h1>Running powerful AI models on your own PC</h1>
+    <h1>Local AI hardware in Australia</h1>
     <p class="lede">A tiered guide to local LLM hardware for a builder who wants a PC that's customizable, can grow over time, and ideally travels. Built around one rule: <em>capacity decides what you can run, bandwidth decides how fast.</em></p>
+    <p style="margin:18px 0 0">New to this? Start with <a href="running-local-ai.html">Run AI on your own computer</a>. It explains the ideas and lets you try them for free.</p>
     <p class="stamp">Tap any <b>dotted term</b> for its definition. Full glossary at the end.</p>
   </div>
 </header>
@@ -209,10 +210,10 @@
     <div class="tldr">
       <h2 id="tldr-h">The short version</h2>
       <ul>
-        <li><strong>Best balance for you</strong> (PC, customizable, upgradeable): a full ATX tower around a single <strong>RTX 5090 (32GB)</strong> — card ~AU$5,400–6,300, or ~AU$7,800 prebuilt. Runs 32B models instantly and large <button class="term" data-term="MoE" data-def="Mixture-of-Experts: a model that holds all weights in memory but activates only a few billion per token, so it runs fast even on slower memory.">MoE</button> models very well, and you can add a second GPU later.</li>
+        <li><strong>Best balance for you</strong> (PC, customizable, upgradeable): a full ATX tower around a single <strong>RTX 5090 (32GB)</strong> — card ~AU$5,400–6,300, or ~AU$7,800 prebuilt. Runs 32B models instantly, plus any <button class="term" data-term="MoE" data-def="Mixture-of-Experts: a model that holds all weights in memory but activates only a few billion per token, so it runs fast even on slower memory.">MoE</button> model that fits in 32GB, such as Qwen3-30B-A3B. You can add a second GPU later.</li>
         <li><strong>Best value entry:</strong> a used <strong>RTX 3090 (24GB)</strong> at ~AU$1,200–1,600 in a basic, expansion-ready tower.</li>
         <li><strong>The hard truth:</strong> "small &amp; travels" and "upgradeable" are opposites. Mini-PCs and Macs are sealed; only a tower lets you add chips.</li>
-        <li><strong>For your bilingual RedNote work:</strong> the <strong>Qwen</strong> family (Apache 2.0, strong at Chinese + English) is the standout open model and runs on every tier here.</li>
+        <li><strong>For your bilingual RedNote work:</strong> the <strong>Qwen</strong> family (Apache 2.0, strong at Chinese + English) is the standout open model, with sizes that fit every tier here.</li>
       </ul>
     </div>
   </section>
@@ -231,7 +232,7 @@
     <p>Roughly: <strong>5 tok/s</strong> is slow but usable (good for overnight batches), <strong>10–15 tok/s</strong> reads comfortably, <strong>30+ tok/s</strong> feels instant. Text generation is almost entirely <strong>bandwidth-bound</strong> — it depends on how many bytes of weights are read per token, not raw compute. That's why a 5090 feels instant and a unified-memory box feels deliberate.</p>
 
     <div class="note">
-      <strong>The MoE trick.</strong> Modern Mixture-of-Experts models (gpt-oss 120B, Qwen3 235B, Qwen3-30B-A3B) keep all weights resident but fire only a few billion per token — gpt-oss 120B uses ~5B of ~117B each step. So a slow-bandwidth box can run a 120B MoE at usable speed yet crawl on a dense 70B. On any unified-memory machine, prefer MoE models.
+      <strong>The MoE trick.</strong> Modern Mixture-of-Experts models (gpt-oss 120B, Qwen3 235B, Qwen3-30B-A3B) keep all weights resident but fire only a few billion per token — gpt-oss 120B uses ~5B of ~117B each step. So a slow-bandwidth box can run a 120B MoE at usable speed yet crawl on a dense 70B. On any unified-memory machine, prefer MoE models. <strong>It saves reading, not space:</strong> all the weights still have to fit, and gpt-oss 120B needs roughly 65–80GB.
     </div>
 
     <h3>Why bandwidth differs so much</h3>
@@ -317,7 +318,7 @@
     <div class="card lead">
       <p class="tag-price">card ~AU$5,399–6,299</p>
       <h3>RTX 5090 — 32GB · the enthusiast pick <span class="star">★</span></h3>
-      <p>1,792 GB/s. Runs dense Qwen3 32B at ~61 tok/s, Qwen3-30B MoE at ~234 tok/s, gpt-oss 120B MoE very fast, and holds 250K+ token contexts in VRAM. <strong>Can't fit a dense 70B</strong> (needs ~40GB). ~575W, wants a 1000W+ PSU. Fully upgradeable in a tower.</p>
+      <p>1,792 GB/s. Runs dense Qwen3 32B at ~61 tok/s, Qwen3-30B MoE at ~234 tok/s, with room left over for long conversations. <strong>Can't fit a dense 70B</strong> (needs ~40GB) <strong>or gpt-oss 120B</strong> (needs ~65–80GB). Those spill into system RAM and slow down a lot. ~575W, wants a 1000W+ PSU. Fully upgradeable in a tower.</p>
       <div class="pills"><span class="pill up">▲ Upgradeable</span><span class="pill no">✕ Not portable</span><span class="pill">~575W</span><span class="pill">32GB</span></div>
     </div>
 
@@ -426,11 +427,11 @@
     </div>
     <div class="card lead">
       <h3>Stage 2 — Best balance for you <span class="star">★</span></h3>
-      <p>A full ATX tower around a single <strong>RTX 5090 (32GB)</strong>, 1200–1600W PSU, two spaced PCIe slots, Ryzen 9 CPU (~AU$7,500–9,000 complete). Runs everything up to 32B instantly and big MoE models very well — then <strong>add a second GPU later</strong> for 56–64GB. This nails all three of your priorities: PC, customizable, upgradeable.</p>
+      <p>A full ATX tower around a single <strong>RTX 5090 (32GB)</strong>, 1200–1600W PSU, two spaced PCIe slots, Ryzen 9 CPU (~AU$7,500–9,000 complete). Runs models up to 32B instantly, including MoE models that size — then <strong>add a second GPU later</strong> for 56–64GB. This nails all three of your priorities: PC, customizable, upgradeable.</p>
     </div>
     <div class="card">
-      <h3>Stage 3 — Only if you must run dense 70B+ in one box</h3>
-      <p>Either <strong>dual RTX 3090/5090</strong> (stays upgradeable) or a sealed <strong>96GB RTX PRO 6000</strong> workstation (~AU$18,000+). Confirm you truly need dense 70B rather than an MoE alternative first — a single 5090 already handles those.</p>
+      <h3>Stage 3 — Only if you must run 70B or bigger in one box</h3>
+      <p>Either <strong>dual RTX 3090/5090</strong> (stays upgradeable) or a sealed <strong>96GB RTX PRO 6000</strong> workstation (~AU$18,000+). Confirm you truly need something that big first — Qwen3-30B-A3B runs on a single 5090. A 120B MoE does not: it needs the 96GB card, or a 128GB unified-memory box if you can accept slower answers.</p>
     </div>
     <div class="note">
       <strong>The portability fork:</strong> if travelling with the machine matters most, a <strong>Strix Halo 128GB mini-PC</strong> (~AU$3,000 imported / ~AU$4,750 local) is the best travelable PC for big-but-slow models — just accept it's sealed and slow on dense models.
