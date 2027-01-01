@@ -59,6 +59,49 @@ A quiet white page with a row of printed posters. The page stays calm so the col
 - Posters hang straight when still and bend only while they move.
 - Everything works without the carousel: the list is plain links. People who turn off motion get still posters.
 
+### Posters
+
+Think of a museum exhibition poster: one clear idea, elegant lettering, calm colour.
+
+| Part | Choice |
+|------|--------|
+| Size | 900 x 1200, drawn in code in `posters/draw.html` |
+| Title | Libre Caslon Display, about 105 to 240 px, near the top |
+| Second line | Libre Caslon italic, about 60 to 105 px, under the title or near the bottom |
+| Small line | Mukta, about 30 to 38 px, optional |
+| Chinese titles | Noto Serif SC for technical topics, Ma Shan Zheng brush for stories |
+| Artwork | Flat shapes in the middle, filling most of the width |
+
+| Name in the code | Colour | Name in the code | Colour |
+|---|---|---|---|
+| `G` deep green | `#003F33` | `T` teal | `#2F7183` |
+| `E` green | `#1C6A58` | `S` pale blue | `#CFE2E6` |
+| `R` coral | `#D96B57` | `M` mint | `#C9DFD1` |
+| `Y` gold | `#EFC766` | `K` pink, a touch only | `#F2B3C2` |
+| `C` cream | `#FAF6EC` | | |
+
+Three or four of these are enough for one poster. Choose a background its neighbours in the ring don’t have.
+
+A complete poster, to copy and change:
+
+```js
+P.tides = () => bg(T) + ci(450, 620, 300 + 20 * sw(), Y)
+  + tx('Tides', 450, 230, 220, D, C)
+  + tx('twice a day', 450, 1110, 90, I2, C);
+```
+
+`bg` fills the page, `ci` is a circle, `rc` a rectangle, `ln` a line, `poly` any shape, `tx` a title and `small` a small line. `t` runs from 0 to 1 over four seconds, and `sw()` is a gentle wave that always loops.
+
+### Tried and turned down
+
+Ceci saw these and said no. Don’t bring them back.
+
+- Smooth, plastic-looking 3D people and scenes. They looked fake.
+- Huge type on one loud colour, and walls of raw screenshots. Too loud, too messy.
+- Fat or cartoonish lettering and very bright colours on posters. Too informal.
+- Posters that ripple all the time. They looked crooked.
+- Pink as the main colour. As a highlight it is right.
+
 ## The motion gallery
 
 Curated and polished, not playful. White walls, light Public Sans titles, lots of space, and a different hang in every room. The page opens on the best piece. Controls live in the viewer, beside the piece they change. Movement is slow and eased, with no bounces, characters or thick outlines. Hand lettering never appears here. Replace a weak piece instead of adding a thirteenth.

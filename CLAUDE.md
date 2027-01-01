@@ -8,9 +8,11 @@ A public, searchable library of things Ceci made to understand something. It is 
    - One page to read: `artefacts/<name>.html`. One page to use: `tools/<name>/index.html`.
    - Has chapters or lessons: its own repo and page. Never merge a course into this repo.
 2. Add one entry to `ITEMS` in `library.js`. The fields are explained at the top of that file.
-3. Draw its poster: add a function to `P` in `posters/draw.html`, named after the item’s `id`, then run `node posters/make.mjs <id>` (rules below).
+3. Draw its poster: add a function to `P` in `posters/draw.html`, named after the item’s `id`, then run `node posters/make.mjs <id>`. Start from the example in `DESIGN.md`.
+   - First time only: `npm install --no-save puppeteer-core`. It also needs Google Chrome, and ffmpeg for the moving version.
+   - Look at the new poster beside its neighbours, large and at 96 pixels wide, before keeping it.
 4. Run `node check.mjs` and fix what it reports.
-5. Look at the library in a browser at desktop and phone width.
+5. Look at the library in a browser at desktop and phone width: the ring, the opened poster and the list.
 
 It isn’t finished until it has an entry. Don’t hand-write cards in HTML.
 
@@ -20,7 +22,7 @@ It isn’t finished until it has an entry. Don’t hand-write cards in HTML.
 - Check every fact against the page itself (lesson counts, sizes, language).
 - `word` finishes the sentence “I wanted to understand ..., so I built it.” Keep it to 14 characters.
 - Put words Ceci might search for in `find`, in English and Chinese.
-- Use an existing shelf. Suggest a new one only when three or more items would sit on it.
+- Use an existing shelf. Suggest a new one only when three or more items would sit on it. A new shelf also needs a column in `.tabs` in `site.css`, which is set for five.
 - If investing content dates quickly, say “Snapshot” in `size`.
 
 ## Font rules
