@@ -92,7 +92,7 @@ mark{background:linear-gradient(transparent 58%,var(--pale) 58%,var(--pale) 92%,
 .step{position:relative}.step:not(:last-child)::before{content:'';position:absolute;left:18px;top:44px;bottom:6px;width:2px;background:var(--hot);transform:scaleY(var(--k,1));transform-origin:top}
 .rise{opacity:0;transform:translateY(26px)}.rise.in{opacity:1;transform:none;transition:opacity .5s var(--d,0ms),transform .7s var(--d,0ms) cubic-bezier(.22,1,.36,1)}
 .nogl #pin{height:auto;padding:24px;overflow:visible}#app.nogl{height:auto}.nogl #enter{display:none}.nogl #pin aside{position:static!important;visibility:visible!important;width:auto;padding:0}
-@media(max-width:1140px){:root{--panel:clamp(226px,39svh,340px)}#stage #bar{left:14px;right:14px;top:10px}#bar #close{order:-1}#pin aside{left:0;right:0;top:auto;width:auto;height:var(--panel);padding:8px 16px 10px;gap:10px}#pin #key,#pin .fine{display:none}#pin h2{font-size:25px;margin-bottom:6px}
+@media(max-width:1140px){:root{--panel:clamp(226px,39svh,340px)}#stage #bar{left:14px;right:14px;top:10px}#bar #close{order:-1}#pin aside{left:0;right:0;top:auto;width:auto;height:var(--panel);padding:8px 16px 10px;gap:10px}#pin aside{background:var(--card)}#pin #key,#pin .fine{display:none}.nogl #pin aside{height:auto}.nogl #pin #key{display:flex}#pin h2{font-size:25px;margin-bottom:6px}
 #pin #info{min-height:0;padding:0}#pin .picked{display:none}#pin #loader{gap:8px}#pin #loader h2,#pin #loader .mem:has(#fn),#pin #again{display:none}#pin #step{min-height:0;font-size:16px;line-height:1.35}#pin #ask{min-height:0;padding:8px 12px}#pin #ask p:first-child{display:none}#pin #say{margin:0;font-size:15px;line-height:1.35}#pin #ask:not(.live){display:none}.track{height:12px}}
 @media(max-width:860px){#top{display:block;min-height:0;max-height:none}#top .back{margin-bottom:12px}#top h1{font-size:clamp(40px,11.5vw,64px);margin-bottom:16px}#top .lede{margin-bottom:26px}#app{height:min(400px,56svh)}.step:not(:last-child)::before{display:none}}
 
@@ -179,7 +179,7 @@ summary{list-style:none;display:flex;justify-content:space-between;gap:20px}summ
 <script type="module">
 // Three parts: the name decoder, the memory picker, then the 3D machine. Only the machine needs Three.js.
 const $=s=>document.querySelector(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let watchLoad=null,fall=null;
+let watchLoad=null,fall=null,waiting=null;
 
 // ========== What each part of the computer is ==========
 const INFO={
@@ -196,7 +196,7 @@ const INFO={
  psu:['Power supply','Turns wall power into what the parts need. A big graphics card can use more than everything else together.','On the floor of the case, away from the heat.']};
 
 // Without 3D the same facts are shown as a list.
-function plain(){$('#app').classList.add('nogl');$('#hint').textContent='This browser can’t draw the 3D machine, so here are the parts as a list.';$('#key').innerHTML=Object.values(INFO).map(i=>`<p><strong>${i[0]}</strong><br>${i[1]} ${i[2]}</p>`).join('');}
+function plain(){if(isOpen){hideMachine();if(pushed){pushed=false;history.back();}}$('#app').classList.add('nogl');$('#hint').textContent='This browser can’t draw the 3D machine, so here are the parts as a list.';$('#key').innerHTML=Object.values(INFO).map(i=>`<p><strong>${i[0]}</strong><br>${i[1]} ${i[2]}</p>`).join('');}
 
 // ========== Reading a model’s name ==========
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
@@ -204,8 +204,8 @@ const EX=['Qwen3-30B-A3B-Q4_K_M.gguf','gemma-3-12b-it-Q4_K_M.gguf','Llama-3.3-70
 const EXN=['Qwen3 30B','Gemma 3 12B','Llama 3.3 70B','DeepSeek R1 14B','Qwen3 14B for Mac'];
 const MAKER={qwen:'Alibaba',llama:'Meta',gemma:'Google',deepseek:'DeepSeek','gpt-oss':'OpenAI',mistral:'Mistral AI',mixtral:'Mistral AI',ministral:'Mistral AI',phi:'Microsoft',granite:'IBM',glm:'Z.ai',kimi:'Moonshot AI',olmo:'Ai2',nemotron:'NVIDIA'};
 const FAM=new RegExp('^('+Object.keys(MAKER).join('|')+')(\\d[\\d.]*)?$','i');
-// bytes of memory for each of the model's numbers
-const BYTES={2:.3,3:.4,4:.5,5:.65,6:.8,8:1,16:2,32:4};
+// bytes of memory for each of the model’s numbers
+const BYTES={1:.2,2:.3,3:.4,4:.5,5:.65,6:.8,7:.9,8:1,16:2,32:4},bytesFor=b=>BYTES[b]||b/8;
 function one(t,prev){
   let m;
   if(m=t.match(/^(i?q|ud-q)(\d)(_.*)?$/i))return{k:'quant',bits:+m[2],gguf:1};
@@ -214,7 +214,8 @@ function one(t,prev){
   if(/^(awq|gptq|mxfp4)$/i.test(t))return{k:'quant',bits:4,soft:1};
   if(m=t.match(/^(\d+)x(\d+(?:\.\d+)?)b$/i))return{k:'mix',n:+m[1],each:+m[2]};
   if(m=t.match(/^a(\d+(?:\.\d+)?)b$/i))return{k:'active',n:+m[1]};
-  if(m=t.match(/^e?(\d+(?:\.\d+)?)b$/i))return{k:'size',n:+m[1]};
+  if(m=t.match(/^(e?)(\d+(?:\.\d+)?)b$/i))return{k:'size',n:+m[2],part:!!m[1]};
+  if(/^\d+e$/i.test(t))return{k:'experts',n:parseInt(t)};
   if(m=t.match(/^(\d+)m$/i)&&+t.slice(0,-1)>=50?t.match(/^(\d+)m$/i):null)return{k:'size',n:+m[1]/1000};
   if(/^(gguf|mlx|safetensors)$/i.test(t))return{k:'format',f:t.toLowerCase()};
   if(/^(instruct|it|chat)$/i.test(t))return{k:'chat'};
@@ -234,17 +235,20 @@ function parse(s){
   for(let b of bits){if(!b)continue;b=b.replace('\u0001','-');if(/^[-:\s/.]$/.test(b)){if(b==='/'&&out.length){for(const p of out)if(!p.sep)p.k='who';}out.push({t:b,sep:1});continue;}
     const f=b.match(FAM);if(f){push(f[1],{k:'family',who:MAKER[f[1].toLowerCase()],after:out.some(x=>x.k==='distill')});if(f[2])push(f[2],{k:'version'});}else push(b,one(b));}
   const g=k=>out.find(x=>x.k===k),S=g('size'),X=g('mix'),A=g('active'),Q=g('quant'),oss=/gpt-oss/i.test(s);
-  let n=S?S.n:X?X.n*X.each*.84:0,act=A?A.n:X?X.each*2*.92:n;if(oss&&n){act=n>50?5:3.6;}
-  const byte=Q?BYTES[Q.bits]||Q.bits/8:oss?.5:2;
-  return{name:s,parts:out,n,act:Math.min(act,n)||n,byte,guess:!Q&&!oss,gb:n?Math.max(1,Math.round(n*byte*1.2)):0};
+  const E=g('experts'),hid=E||S?.part;if(E&&S)S.part=true;
+  // Llama 4 is the one family where the full size behind “17B-16E” is well known
+  let n=hid?(E&&/llama-?4/i.test(s)&&S?.n===17?{16:109,128:400}[E.n]||0:0):S?S.n:X?X.n*X.each*.84:0,act=A?A.n:E&&S?S.n:X?X.each*2*.92:n;if(oss&&n){act=n>50?5:3.6;}
+  const byte=Q?bytesFor(Q.bits):oss?.5:2;
+  return{name:s,parts:out,hid:!!hid,n,act:Math.min(act,n)||n,byte,guess:!Q&&!oss,gb:n?Math.max(1,Math.round(n*byte*1.2)):0};
 }
 const num=n=>n>=1?`${+n.toFixed(1)} billion`:`${Math.round(n*1000)} million`;
 function say(p,D){switch(p.k){
   case'who':return['Who uploaded it','The account sharing this file. It is often not the company that made the model.','Anyone can upload, so check the account is one people trust.'];
   case'family':return p.after?['What it was built on',`This one started as a ${p.t} model${p.who?`, made by ${p.who}`:''}, then learned from another.`,'']:['The family',`${p.who?`Made by ${p.who}. `:''}Like a car brand: models in one family share a style and are good at similar things.`,'The family tells you nothing about size. Look for the number ending in B.'];
   case'version':return['The version','Which generation this is. Higher means newer.',/^qwen/i.test(D.parts[0].t)&&/^\d/.test(p.t)?`Don’t mix up Qwen${p.t} with Q3 or Q4. Those come later in the name and say how much it was squeezed.`:'A newer small model can beat an older big one.'];
-  case'size':return['How big it is',`${num(p.n)} learned numbers. B stands for billion. More numbers usually means smarter, and needs more memory.`,'This is the first thing to check against your computer.'];
-  case'active':return['How much works at once',`Only about ${num(p.n)} of the ${num(D.n)} numbers are used for each word. A different mix wakes up each time.`,'It still needs memory for all of them, but it answers much faster than its size suggests.'];
+  case'size':if(p.part)return['How much works at once',`About ${num(p.n)} numbers are used at a time. The whole model is bigger than this.`,D.n?`In full it has about ${num(D.n)}, and your computer has to hold all of them.`:'The name doesn’t give the full size. Check the download size on the model’s page.'];return['How big it is',`${num(p.n)} learned numbers. B stands for billion. More numbers usually means smarter, and needs more memory.`,'This is the first thing to check against your computer.'];
+  case'active':return['How much works at once',`Only about ${num(p.n)}${D.n?` of the ${num(D.n)}`:''} numbers are used for each word. A different mix wakes up each time.`,'It still needs memory for all of them, but it answers much faster than its size suggests.'];
+  case'experts':return['A team of experts',`E stands for experts: ${p.n} groups, with only a few working on each word.`,'So the number ending in B is only the working part, not the full size.'];
   case'mix':return['A team of experts',`${p.n} groups of about ${num(p.each)} numbers. Only a couple of groups work on each word.`,'They share some numbers, so the total is a little less than it looks. It needs memory for all of them.'];
   case'quant':return['How much it was squeezed',p.bits>=16?'Not squeezed. Each number keeps its full detail.':`Each number is rounded to fit in about ${p.bits} bits, where the original used 16. Like saving a photo as a smaller file.`,(p.gguf&&/_k/i.test(p.t)?'K is the squeezing method. S, M or L at the end is small, medium or large. ':'')+(p.bits>=16?'Best quality, but it needs the most memory.':p.bits>=8?'Very close to the original.':p.bits>=4?'A good first choice: much smaller, with a small drop in quality.':'Very small, but you will notice more mistakes.')];
   case'format':return['The type of file',p.f==='gguf'?'One file with everything inside. It runs on almost any computer.':p.f==='mlx'?'Made for Apple’s own chips.':'The usual format for original models. Mostly used on servers and by developers.',p.f==='gguf'?'If you are starting out, look for this one.':p.f==='mlx'?'Only pick this if you have a Mac with an Apple chip.':'If you are starting out, look for a GGUF version instead.'];
@@ -269,14 +273,14 @@ let D,piece=0,timer=0,reading=0;
 function picture(p){
   clearInterval(timer);const v=$('#pic');v.replaceChildren();const cap=t=>v.append(el('p','cap',t));
   if(p.k==='size'){const q=cubeGrid(p.n);v.append(q.s);cap(`One cube is ${num(q.per)} numbers.`);}
-  else if(p.k==='active'||p.k==='mix'){const q=cubeGrid(D.n,'in'),on=Math.max(1,Math.round(D.act/q.per)),ws='The sky looks blue because air scatters blue light'.split(' '),line=el('p','words');v.append(q.s,line);cap(`About ${on} of ${q.c} cubes work on each word.`);let i=0;const all=[...q.s.children];
+  else if((p.k==='active'||p.k==='mix')&&D.n){const q=cubeGrid(D.n,'in'),on=Math.max(1,Math.round(D.act/q.per)),ws='The sky looks blue because air scatters blue light'.split(' '),line=el('p','words');v.append(q.s,line);cap(`About ${on} of ${q.c} cubes work on each word.`);let i=0;const all=[...q.s.children];
     const beat=()=>{if(i>=ws.length){i=0;line.textContent='';}all.forEach(c=>c.classList.remove('lit'));const pick=new Set();let z=i*7+3;while(pick.size<Math.min(on,all.length)){z=(z*31+17)%9973;pick.add(z%all.length);if(pick.size<on&&z===0)z=5;}pick.forEach(k=>all[k].classList.add('lit'));line.append(el('span','',ws[i++]+' '));};
     beat();if(!still)timer=setInterval(beat,900);}
   else if(p.k==='quant'){const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg'),N=36,bars=[];s.setAttribute('viewBox','0 0 540 210');s.setAttribute('role','img');s.setAttribute('aria-label','Bars rounded to fewer heights as the model is squeezed');
     for(let i=0;i<N;i++){const r=document.createElementNS(ns,'rect');r.setAttribute('x',i*15+1);r.setAttribute('width',12);r.setAttribute('y',0);r.setAttribute('height',200);s.append(r);bars.push(r);}
     const row=el('div','opts'),out=el('p','cap'),opts=[...new Set([16,8,4,2,p.bits])].filter(b=>b<=16).sort((a,b)=>b-a);
     const draw=b=>{const L=2**b-1;bars.forEach((r,i)=>{const x=i/(N-1),h=.5+.3*Math.sin(x*6.6+.4)+.15*Math.sin(x*17);r.style.transform=`scaleY(${(Math.round(h*L)/L).toFixed(4)})`;});[...row.children].forEach(c=>c.setAttribute('aria-pressed',+c.dataset.b===b));
-      out.textContent=`${b===16?'Full detail':`In this picture, each bar is rounded to one of ${2**b} heights`}.${D.n?` This model would need about ${Math.max(1,Math.round(D.n*BYTES[b]*1.2))} GB.`:''}`;};
+      out.textContent=`${b===16?'Full detail':`In this picture, each bar is rounded to one of ${2**b} heights`}.${D.n?` This model would need about ${Math.max(1,Math.round(D.n*bytesFor(b)*1.2))} GB.`:''}`;};
     for(const b of opts){const c=el('button','',`${b}-bit`);c.dataset.b=b;c.onclick=()=>draw(b);row.append(c);}v.append(s,row,out);draw(16);if(still)draw(p.bits);else timer=setTimeout(()=>draw(Math.min(16,p.bits)),700);}
   else if(p.k==='format'){const T={gguf:[['Ollama','LM Studio','llama.cpp'],['Windows','Mac','Linux']],mlx:[['LM Studio','MLX'],['Mac with an Apple chip']],safetensors:[['vLLM','Transformers'],['Mostly servers with NVIDIA cards']]}[p.f],b=el('div','flow');const col=(h,a)=>{const c=el('div');c.append(el('strong','',h));a.forEach(x=>c.append(el('span','',x)));return c;};const f=el('div','file','.'+p.f);b.append(f,col('Opens in',T[0]),col('Runs on',T[1]));v.append(b);}
   else if(p.k==='chat'||p.k==='base'){const b=el('div','talk');for(const[h,a,on]of[['Base model','What is the capital of Spain? What is the capital of Italy? What is…',p.k==='base'],['Chat model','Paris.',p.k==='chat']]){const c=el('div',on?'on':'');c.append(el('strong','',h),el('p','q','What is the capital of France?'),el('p','a',a));b.append(c);}v.append(b);cap('A made-up example of how each one tends to reply.');}
@@ -293,7 +297,7 @@ function showName(s,i=-1,first){D=parse(s);stopRead();const B=$('#big');B.replac
   document.querySelectorAll('#ex button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
   const P=D.parts.filter(p=>!p.sep),want=P.findIndex(p=>p.k==='active'),sz=P.findIndex(p=>p.k==='size');pickPiece(first&&want>=0?want:Math.max(0,sz));
   const t=$('#need'),w=$('#why'),b=$('#send');b.hidden=!D.n||D.gb>80;
-  if(!D.n){t.textContent='No size in this name';w.textContent='Look on the model’s page for a number ending in B.';return;}
+  if(!D.n){t.textContent=D.hid?'The full size isn’t in this name':'No size in this name';w.textContent=D.hid?'Check the download size on the model’s page. You need a bit more memory than that.':'Look on the model’s page for a number ending in B.';return;}
   t.textContent=`Needs about ${D.gb} GB of memory`;w.textContent=(D.guess?(/gguf/i.test(D.name)?'This page probably offers several squeezed sizes. At full detail: ':'The name doesn’t say it was squeezed, so this assumes full detail. '):'')+(D.gb<=22?'It fits on the example 24 GB graphics card, with room for your conversation.':D.gb<=80?'It won’t all fit on the example 24 GB graphics card, so some would spill into RAM.':'Too big for the example computer, even using all its RAM.');
 }
 function startNames(cb){
@@ -301,7 +305,7 @@ function startNames(cb){
   $('#own').oninput=e=>{const v=e.target.value.trim();v?showName(v):showName(EX[0],0,1);};
   $('#read').onclick=walk;$('#send').onclick=()=>{stopRead();cb({gb:D.gb,act:D.act/D.n,name:D.name});};showName(EX[0],0,1);}
 
-startNames(o=>{showMachine();watchLoad?.(o);});
+startNames(o=>{showMachine();if(watchLoad)watchLoad(o);else waiting=o;});
 
 // ========== How big a model fits this computer ==========
 function memory(gb){const use=gb/2,n=Math.floor(use/.6);$('#fit').replaceChildren(cubeGrid(n,'in').s);fall?.();$('#fitn').textContent=`Look for ${n}B or smaller, at Q4`;
@@ -314,20 +318,21 @@ const SHOP=MACHINES.map(m=>[m.name,m.memory,m.use,m.speed,m.total,m.price,m.good
 $('#checked').textContent=PRICES_CHECKED;
 const quick=(bw,need,part)=>{const t=.7*bw/(need*part);return t>=30?'Feels instant':t>=10?'Comfortable':t>=5?'Slow':'Very slow';};
 const cardsFor=new Map(SHOP.map(m=>{const c=el('article','buyc');c.innerHTML=`<div><h4>${m[0]}</h4><p class="price">${m[5]}</p></div><div class="meter"><span>Memory</span><div><u style="--v:${m[1]/128}"></u><s></s></div><span>${m[1]} GB</span></div><div class="meter"><span>Speed</span><div><u style="--v:${m[3]/1792}"></u></div><span>${m[3].toLocaleString('en')} GB/s</span></div><p>${m[6]}</p><div class="tags"><span class="go1"></span>${m[7].map(t=>`<span>${t}</span>`).join('')}</div>`;return[m,c];}));
-const ask={n:32,part:1,bits:4,label:'a model with 32 billion numbers'};let allShown=false,order='';
-function shop(first){const{part}=ask,need=Math.max(1,Math.round(ask.n*(BYTES[ask.bits]||ask.bits/8)*1.2)),box=$('#shop'),fit=SHOP.filter(m=>m[2]>=need).sort((a,b)=>a[4]-b[4]),no=SHOP.filter(m=>m[2]<need),cap=innerWidth<861?4:6,show=allShown?fit:fit.slice(0,cap);
+const ask={n:32,part:1,bits:4,pick:4,name:null,label:'a model with 32 billion numbers'};let allShown=false,order='';
+function shop(first){document.querySelectorAll('#squeeze button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===ask.bits));if(!ask.n){$('#shop').replaceChildren();order='';$('#more').hidden=true;$('#small').textContent='';$('#tally').textContent=ask.why;return;}
+  const{part}=ask,need=Math.max(1,Math.round(ask.n*bytesFor(ask.bits)*1.2)),box=$('#shop'),fit=SHOP.filter(m=>m[2]>=need).sort((a,b)=>a[4]-b[4]),no=SHOP.filter(m=>m[2]<need),cap=innerWidth<861?4:6,show=allShown?fit:fit.slice(0,cap);
   const now=show.map(m=>m[0]).join(),moved=now!==order,was=moved?new Map([...box.children].map(c=>[c,c.getBoundingClientRect()])):null;order=now;if(moved)box.replaceChildren(...show.map(m=>cardsFor.get(m)));
   show.forEach(m=>{const c=cardsFor.get(m);c.querySelector('s').style.setProperty('--n',need/128);c.querySelector('.go1').textContent=quick(m[3],need,part);});
-  $('#tally').textContent=(fit.length?`${fit.length} of ${SHOP.length} can hold ${ask.label}.`:`None of these ${SHOP.length} can hold ${ask.label}.`)+` It needs about ${need} GB${fit.length?', shown in colour':need>115?'. Try squeezing it more, or a smaller model':''}.`;$('#more').hidden=fit.length<=cap;$('#more').textContent=allShown?'Show fewer':`Show ${fit.length-cap} more`;$('#small').textContent=no.length&&fit.length?`Too small for this one: ${no.map(m=>m[0]).join(', ')}.`:'';
-  document.querySelectorAll('#squeeze button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.b===ask.bits));
+  const sq=[4,8,16].includes(ask.bits)?'':`, squeezed to about ${ask.bits} bits`;$('#tally').textContent=(fit.length?`${fit.length} of ${SHOP.length} can hold ${ask.label}${sq}.`:`None of these ${SHOP.length} can hold ${ask.label}${sq}.`)+` It needs about ${need} GB${fit.length?', shown in colour':need>115?'. Try squeezing it more, or a smaller model':''}.`;$('#more').hidden=fit.length<=cap;$('#more').textContent=allShown?'Show fewer':`Show ${fit.length-cap} more`;$('#small').textContent=no.length&&fit.length?`Too small for this one: ${no.map(m=>m[0]).join(', ')}.`:'';
   // machines that stay slide to their new place; new ones fade in
   if(first||still||!moved)return;for(const c of box.children){const a=was.get(c),b=c.getBoundingClientRect(),ease='cubic-bezier(.22,1,.36,1)';c.getAnimations().forEach(x=>x instanceof CSSTransition||x.cancel());if(a){const x=a.left-b.left,y=a.top-b.top;if(x||y)c.animate([{translate:`${x}px ${y}px`},{translate:'0 0'}],{duration:480,easing:ease});}else c.animate([{opacity:0,scale:.96},{opacity:1,scale:1}],{duration:320,delay:80,easing:ease,fill:'backwards'});}}
 // a plain number means billions; a full name also tells us the squeeze and how much works at once
-$('#bsize').oninput=e=>{const v=e.target.value.trim(),num=v.match(/^(\d+(?:\.\d+)?)\s*b?$/i),d=num?{n:+num[1],act:+num[1],parts:[]}:parse(v);
-  if(!d.n||d.n>5000){$('#tally').textContent='Type a size like 27, or paste a model’s full name.';return;}
-  const q=d.parts.find(p=>p.k==='quant');if(q)ask.bits=q.bits;ask.n=d.n;ask.part=d.act/d.n;ask.label=num?`a model with ${+d.n} billion numbers`:v;$('#bslide').value=d.n;allShown=false;shop();};
+$('#bsize').oninput=e=>{const v=e.target.value.trim(),num=v.match(/^(\d+(?:\.\d+)?)\s*b?$/i),d=num?{n:+num[1],act:+num[1],parts:[]}:parse(v),ok=d.n>0&&d.n<=5000,q=d.parts.find(p=>p.k==='quant');
+  ask.n=ok?d.n:0;ask.part=ok?d.act/d.n:1;ask.bits=q?q.bits:ask.pick;ask.name=num?null:d;ask.label=num?`a model with ${+d.n} billion numbers`:v;ask.why=d.hid?'The full size isn’t in this name. Type the total in billions from the model’s page.':'Type a size like 27, or paste a model’s full name.';if(ok)$('#bslide').value=d.n;allShown=false;shop();};
 $('#bslide').oninput=e=>{$('#bsize').value=e.target.value+'B';$('#bsize').oninput({target:$('#bsize')});};
-$('#squeeze').onclick=e=>{const b=e.target.closest('button');if(b){ask.bits=+b.dataset.b;allShown=false;shop();}};$('#more').onclick=()=>{allShown=!allShown;shop();};shop(true);
+// pressing a squeeze button replaces the one written in a pasted name
+$('#squeeze').onclick=e=>{const b=e.target.closest('button');if(!b)return;ask.bits=ask.pick=+b.dataset.b;if(ask.n&&ask.name){const cut=ask.name.parts.findIndex(p=>p.k==='quant');if(cut>0){const t=ask.name.parts.slice(0,cut).map(p=>p.t).join('').replace(/[-:\s/.]+$/,'');ask.name=parse(t);ask.label=t;$('#bsize').value=t;}}allShown=false;shop();};
+$('#more').onclick=()=>{allShown=!allShown;shop();};shop(true);
 
 // ========== One highlight slides between choices ==========
 $('#ram').classList.add('slide');
@@ -682,8 +687,9 @@ function follow(){if(isOpen||tour){story=null;return;}
   const amt=still?0:span(scrollY,30,innerHeight*.5),m=amt?'all':'whole';if(sel||job){sel=null;job=null;ui();}story={amt};if(mode!==m){mode=m;dirty=true;}if(G.v>0||amt)dirty=true;}
 function advance(dt){follow();if(tour){wait-=dt;if(wait<=0){const s=tour.shift();if(!s)stop();else{wait=s[2];set(s[0],s[1]);if(!tour.length)stop();}}}step(dt);runJob(dt);}
 function draw(){dirty=false;root.updateMatrixWorld(true);frame();R.render(sc,persp);annotate();}
-$('#key').innerHTML=ORDER.map((p,i)=>`<button data-p="${p}"><b>${i+1}</b>${INFO[p][0]}</button>`).join('');
+
 if(R){
+  $('#key').innerHTML=ORDER.map((p,i)=>`<button data-p="${p}"><b>${i+1}</b>${INFO[p][0]}</button>`).join('');
   R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
   const P=new Map();let moved=0,pin=0;
   cv.addEventListener('pointerdown',e=>{P.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId);moved=0;});
@@ -701,6 +707,7 @@ if(R){resized=from=>{tour=null;story=null;set('whole');size();if(from&&!still){c
   if(!still&&scrollY<40){tour=[['all',null,4.6],['whole',null,0]];wait=1.4;ui();}}
 if(location.hash==='#machine')showMachine();
 if(R)watchLoad=o=>{stop();load(o);};
+if(watchLoad&&waiting&&isOpen)watchLoad(waiting);
 </script>
 </body>
 </html>
