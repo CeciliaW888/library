@@ -42,7 +42,7 @@ const ITEMS = [
     word: 'AI at home', paper: 'yellow',
     takeaway: 'If a model fits in graphics memory it answers quickly. If it spills out, every word waits.',
     size: '11 parts in 3D, name decoder', updated: '2027-01', url: 'artefacts/running-local-ai.html',
-    find: 'local llm ollama lm studio gguf mlx quantisation vram ram gpu moe a3b parameters laptop privacy offline 本地 大模型 量化 显存 内存' },
+    find: 'local llm ollama lm studio gguf mlx quantisation vram ram gpu moe a3b parameters laptop privacy offline kv cache context length tokens 本地 大模型 量化 显存 内存 上下文 缓存' },
   { id: 'hardware', type: 'guide', shelf: 'ai', title: 'Local AI hardware in Australia',
     word: 'local AI', paper: 'pink',
     takeaway: 'Memory size decides which models you can run. Memory speed decides how fast they run.',
