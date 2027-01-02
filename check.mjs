@@ -21,8 +21,8 @@ ITEMS.forEach((it, n) => {
   if (it.url && !/^https:/.test(it.url) && !existsSync(it.url.endsWith('/') ? it.url + 'index.html' : it.url)) say(it.id, `no file at ${it.url}`);
 });
 
-// Every page in this repo needs an entry. These two are parts of other pages.
-const parts = ['artefacts/index.html', 'artefacts/waffle-chart-animated.html'];
+// Every page in this repo needs an entry, except a forwarding page and the AI journey slides, which are off the list but keep their address.
+const parts = ['artefacts/index.html', 'artefacts/waffle-chart-animated.html', 'artefacts/ai-learning-journey.html'];
 const pages = [...readdirSync('artefacts').filter(f => f.endsWith('.html')).map(f => 'artefacts/' + f), ...readdirSync('tools').map(d => `tools/${d}/`)];
 for (const p of pages) if (!parts.includes(p) && !ITEMS.some(i => i.url === p)) say(p, 'has no entry in library.js');
 
