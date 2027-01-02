@@ -6,6 +6,10 @@ When I want to understand something, I build a page about it: a guide, a course,
 
 ### **[Open the library →](https://ceciliaw888.github.io/library/)**
 
+```text
+https://ceciliaw888.github.io/library/
+```
+
 Search it in English, or try a few Chinese words like 爬虫 or 投资.
 
 <p align="center">
