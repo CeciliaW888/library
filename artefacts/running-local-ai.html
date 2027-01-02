@@ -113,12 +113,19 @@ summary{list-style:none;display:flex;justify-content:space-between;gap:20px}summ
 #pin.open :is(#bar,aside){animation:arrive .32s .2s cubic-bezier(.22,1,.36,1) backwards}@keyframes arrive{from{opacity:0;translate:0 10px}}#pin.leaving :is(#bar,aside,#labels,#lines){opacity:0!important;transition:opacity .15s}
 @media(prefers-reduced-motion:reduce){button:active:not(#enter),.cta:active{scale:none}#pin.open :is(#bar,aside){animation:none}}
 @media(max-width:1000px){#shop{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:860px){#shop,.picks{grid-template-columns:minmax(0,1fr)}.picks{gap:24px}.deal{margin-top:48px}.slide button{padding:0 14px}}
-#ask4{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:start;max-width:960px;margin-top:22px}#ask4 label,#sql{display:block;font-weight:700;margin-bottom:8px}#bsize{width:100%;height:54px;font:600 24px 'Familjen Grotesk',sans-serif;color:var(--ink);padding:0 16px;border:1px solid #a9a8a3;border-radius:6px;background:#fff}#bslide{width:100%;height:44px;margin:4px 0 0;appearance:none;background:none;cursor:pointer}#bslide::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#d8d7d3}#bslide::-moz-range-track{height:6px;border-radius:3px;background:#d8d7d3}#bslide::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--hot);border:3px solid #fff;box-shadow:0 0 0 1px var(--hi)}#bslide::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--hot);border:3px solid #fff;box-shadow:0 0 0 1px var(--hi)}#squeeze button{min-height:54px}
+#ask4{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:start;max-width:960px;margin-top:22px}#ask4 label,#sql{display:block;font-weight:700;margin-bottom:8px}#bsize{width:100%;height:54px;font:600 24px 'Familjen Grotesk',sans-serif;color:var(--ink);padding:0 16px;border:1px solid #a9a8a3;border-radius:6px;background:#fff}#bslide{width:100%;height:44px;margin:4px 0 0;appearance:none;background:none;cursor:pointer}:is(#bslide,.lane input)::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#d8d7d3}:is(#bslide,.lane input)::-moz-range-track{height:6px;border-radius:3px;background:#d8d7d3}:is(#bslide,.lane input)::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--hot);border:3px solid #fff;box-shadow:0 0 0 1px var(--hi)}:is(#bslide,.lane input)::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--hot);border:3px solid #fff;box-shadow:0 0 0 1px var(--hi)}#squeeze button{min-height:54px}
 @media(max-width:860px){#ask4{grid-template-columns:minmax(0,1fr);gap:10px}}
+/* ---------- capacity and bandwidth ---------- */
+.defs{display:grid;grid-template-columns:1fr 1fr;gap:24px 56px;max-width:1000px;margin-bottom:60px}.defs>div{border-top:3px solid var(--hot);padding-top:14px}.defs p{margin:0}.rbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:18px}#race{min-height:46px;padding:0 20px;border-radius:6px;background:var(--ink);color:#fff}#verdict{font-weight:700;font-size:19px;min-height:3em;margin:18px 0 10px;max-width:46em}
+#lanes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}.lane{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:9px}.lane.first{border-color:var(--hi)}.lane h4{font:600 21px/1.2 'Familjen Grotesk',sans-serif;margin:0;display:flex;justify-content:space-between;gap:12px}.lane h4 span{color:var(--hi);white-space:nowrap}
+.lane .room{height:22px;border:1px solid #a9a8a3;border-radius:3px;background:#fff;overflow:hidden;transition:width .4s cubic-bezier(.22,1,.36,1)}.room u{display:block;height:100%;background:var(--hot);transform-origin:left;transform:scaleX(var(--f));transition:transform .5s cubic-bezier(.22,1,.36,1)}.lane .row{font-size:15px;color:var(--soft);margin:0}.lane .row b{color:var(--ink)}.lane .spill{display:inline-block;background:var(--spill);color:var(--ink);border-radius:3px;padding:0 7px;margin-left:6px}
+.lane .pipe{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.pipe u{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(var(--f));transition:transform .4s cubic-bezier(.22,1,.36,1)}.lane .out{min-height:5.8em;margin:4px 0 0;font-size:16px;line-height:1.45}.lane label{display:grid;grid-template-columns:86px 1fr;align-items:center;font-size:15px}.lane input{width:100%;height:36px;margin:0;appearance:none;background:none;cursor:pointer}
+#uni{margin-top:76px}.ucols{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;margin-bottom:34px}#pool{display:flex;height:170px;margin:20px 0 14px;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}#pool>div{display:flex;flex-direction:column;justify-content:center;padding:0 16px;min-width:0;line-height:1.25}#pool .gpu{width:75%;background:var(--hot)}#pool .sys{width:25%;background:#ecebe8;font-size:15px}#pool b{font:600 34px/1.1 'Familjen Grotesk',sans-serif}#usay{margin:0}
+@media(max-width:860px){.defs,#lanes,.ucols{grid-template-columns:minmax(0,1fr)}.defs{margin-bottom:44px}.ucols{gap:22px}.lane{padding:13px 16px;gap:6px}.lane h4{font-size:18px}.lane .room{height:16px}.lane .pipe{height:6px}.lane .out{min-height:5.8em;font-size:15px;margin:0}#verdict{font-size:17px}#pool{height:150px}#pool>div{padding:0 10px}#pool b{font-size:26px}#pool .sys{font-size:14px}}
 </style>
 </head>
 <body>
-<nav id="menu" aria-label="On this page"><a href="#machine">The machine</a><a href="#names">Model names</a><a href="#try">Try it</a><a href="#fix">Problems</a><a href="#buy">Buying</a></nav>
+<nav id="menu" aria-label="On this page"><a href="#machine">Machine</a><a href="#two">Memory</a><a href="#names">Names</a><a href="#try">Try it</a><a href="#fix">Problems</a><a href="#buy">Buying</a></nav>
 <header id="top" class="wide"><div id="hello"><a class="back" href="../">Ceci’s library</a>
 <h1>Run AI on <mark>your own computer</mark></h1>
 <p class="lede">An AI model is a file full of numbers. Your computer loads it into memory, then reads it to write each word. Almost everything about running AI at home follows from that.</p></div>
@@ -135,6 +142,20 @@ summary{list-style:none;display:flex;justify-content:space-between;gap:20px}summ
 <button id="enter"><span>See inside the machine</span></button></div></div></header>
 <main>
 
+<section id="two" class="sec wide"><h2>Two numbers decide everything</h2><p class="sub">You may have heard you need a giant pile of memory to run AI at home. You need enough, and it needs to be fast.</p>
+<div class="defs"><div><h3>Capacity: how big is your desk?</h3><p>It decides which models fit at all. Measured in gigabytes, GB.</p></div><div><h3>Bandwidth: how fast can you read it?</h3><p>To write each word, the computer reads through the model again. So this decides how long you wait. Measured in GB a second.</p></div></div>
+<h3 class="big3">Watch them race</h3><p>Same question, same model, four computers. Change the model and see who wins.</p>
+<div class="rbar"><div id="rmodel" class="slide" role="group" aria-label="Model to race"><button data-n="8">8B model</button><button data-n="32">32B model</button><button data-n="70">70B model</button></div><button id="race">Race again</button></div>
+<p id="verdict" aria-live="polite"></p><div id="lanes"></div>
+<p class="note">Speeds are worked out from memory speed, so real ones will differ. Models like A3B are an exception: they need room for everything but read only a small part for each word, so they run much faster than their size suggests.</p>
+<div id="uni"><h3 class="big3">What is unified memory?</h3>
+<div class="ucols"><div><p>In most PCs, the graphics card has its own fast memory and everything else uses RAM. They are two separate desks.</p><p>Macs with Apple chips, and some mini-PCs, have <strong>one desk that everyone shares</strong>. That is unified memory. It’s how a small box can hold a very big model.</p>
+<p><strong>The graphics chip doesn’t get all of it.</strong> Your system, browser and other apps need some too. On a Mac the chip can usually use about three quarters.</p></div>
+<div><div id="usize" class="slide" role="group" aria-label="Unified memory size"><button data-g="16">16 GB</button><button data-g="36">36 GB</button><button data-g="64">64 GB</button><button data-g="128">128 GB</button></div>
+<div id="pool"><div class="gpu"><b></b><span>for the model and your conversation</span></div><div class="sys"><b></b><span>for everything else</span></div></div><p id="usay" aria-live="polite"></p></div></div>
+<details><summary>Can I give the graphics chip more?</summary><p>Often, yes. Macs have an advanced setting for it. On a 128 GB Strix Halo PC running Windows you choose the share yourself, up to 96 GB. But it isn’t extra memory: whatever you hand over is taken from everything else, and taking too much can freeze the computer.</p></details>
+<details><summary>Is unified memory fast?</summary><p>It depends on the chip, not the word “unified”. A Strix Halo mini-PC reads about 256 GB a second. A Mac Studio with an M5 Ultra reads about 1,200. A used RTX 3090 graphics card reads 936.</p></details>
+<details><summary>So do I need it?</summary><p>Only for models too big for a graphics card you can afford. For small and medium models, a modest card with fast memory is usually quicker. If you already have an Apple chip, you already have unified memory, so start there.</p></details></div></section>
 <section id="names" aria-labelledby="nt"><header><h2 id="nt">Read a model’s name</h2><p>It looks like a password, but each piece tells you something. Tap one.</p></header>
 <div id="ex" role="group" aria-label="Example models"></div>
 <div id="big" role="group" aria-label="Pieces of the name"></div>
@@ -312,6 +333,28 @@ function memory(gb){const use=gb/2,n=Math.floor(use/.6);$('#fit').replaceChildre
   $('#fitw').textContent=`That uses about ${use} GB, half your memory. The other half is for your computer and your conversation.`;document.querySelectorAll('#ram button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===gb));}
 $('#ram').onclick=e=>{const b=e.target.closest('button');if(b)memory(+b.dataset.g);};memory(16);
 
+// ========== Capacity and bandwidth: the race ==========
+// room: what a model can use, in GB. speed: GB a second. spills: whatever doesn’t fit is read from ordinary RAM.
+const RAM_SPEED=96,LANES=[{name:'Ordinary PC, no graphics card',mem:64,room:54,speed:RAM_SPEED},{name:'Mini-PC with unified memory',mem:128,room:96,speed:256},{name:'PC with one used RTX 3090',mem:24,room:22,speed:936},{name:'Your own machine',mem:48,room:44,speed:600,own:1}];
+const TALE='Sunlight looks white, but it is a mix of every colour. Air scatters blue light much more than red, so blue reaches your eyes from every direction. That is why the sky looks blue.'.split(' ');
+const raceRate=(need,l)=>.7/((Math.min(need,l.room)/l.speed+Math.max(0,need-l.room)/RAM_SPEED)*1.35);
+$('#lanes').innerHTML=LANES.map(l=>`<article class="lane"><h4>${l.name}<span></span></h4><p class="row cap"></p><div class="room"><u></u></div><p class="row bw"></p><div class="pipe"><u></u></div>${l.own?'<label>Capacity<input type="range" id="ocap" min="8" max="128" step="4" value="48"></label><label>Bandwidth<input type="range" id="obw" min="50" max="1800" step="10" value="600"></label>':''}<p class="out"></p></article>`).join('');
+let raceB=32,raceT=0,raceOn=false,raceSeen=false,raceFrame=0;const laneEls=[...document.querySelectorAll('.lane')];
+function setRace(){const need=Math.round(raceB*.6);document.querySelectorAll('#rmodel button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===raceB));
+  const rates=LANES.map(l=>raceRate(need,l)),best=rates.indexOf(Math.max(...rates));
+  LANES.forEach((l,i)=>{const e=laneEls[i],over=Math.max(0,need-l.room),w=rates[i];e.classList.toggle('first',i===best);e.querySelector('h4 span').textContent=`${w>=10?Math.round(w):w.toFixed(1)} words a second`;
+    e.querySelector('.cap').innerHTML=`<b>${l.mem} GB</b> of memory`+(over?`<span class="spill">${Math.round(over)} GB won’t fit</span>`:'');e.querySelector('.room').style.width=`${Math.max(9,l.mem/128*100)}%`;e.querySelector('.room u').style.setProperty('--f',Math.min(1,Math.min(need,l.room)/l.mem));
+    e.querySelector('.bw').innerHTML=`Reads <b>${l.speed.toLocaleString('en')} GB</b> a second`;e.querySelector('.pipe u').style.setProperty('--f',l.speed/1800);});
+  $('#verdict').textContent={8:'Everyone can run this one. Even the PC with no graphics card keeps up with reading. The RTX 3090 is far quicker than the other two, with the least memory.',32:'The RTX 3090 has the least memory of the first three, and it beats them easily. Extra empty memory doesn’t make anything faster.',70:'Now room matters. The model is too big for the RTX 3090, so part of it spills into slow RAM and the big mini-PC gets ahead. None of the three is quick.'}[raceB];}
+function startRace(){setRace();raceT=0;cancelAnimationFrame(raceFrame);if(still){laneEls.forEach(e=>e.querySelector('.out').textContent=TALE.join(' '));return;}let last=performance.now();
+  const need=Math.round(raceB*.6),go=now=>{if(raceOn)raceT+=Math.min(.1,(now-last)/1000);last=now;let busy=false;laneEls.forEach((e,i)=>{const k=Math.min(TALE.length,Math.floor(raceT*raceRate(need,LANES[i]))),o=e.querySelector('.out');if(o.n!==k){o.n=k;o.textContent=TALE.slice(0,k).join(' ');}busy||=k<TALE.length;});if(busy)raceFrame=requestAnimationFrame(go);};raceFrame=requestAnimationFrame(go);}
+$('#rmodel').onclick=e=>{const b=e.target.closest('button');if(b){raceB=+b.dataset.n;startRace();}};$('#race').onclick=startRace;
+$('#ocap').oninput=e=>{const l=LANES[3];l.mem=+e.target.value;l.room=Math.round(l.mem*.92);setRace();};$('#obw').oninput=e=>{LANES[3].speed=+e.target.value;setRace();};$('#ocap').onchange=$('#obw').onchange=startRace;
+setRace();if(still)startRace();new IntersectionObserver(([e])=>{raceOn=e.isIntersecting;if(raceOn&&!raceSeen){raceSeen=true;startRace();}},{rootMargin:'0px 0px -25% 0px'}).observe($('#lanes'));
+// ---- unified memory: the chip gets about three quarters
+function unified(g){const a=Math.round(g*.75),n=Math.floor((a-2)/.6/5)*5;$('#pool .gpu b').textContent=`${a} GB`;$('#pool .sys b').textContent=`${g-a} GB`;document.querySelectorAll('#usize button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===g));$('#usay').textContent=`A ${g} GB Mac gives a model roughly ${a} GB. That is enough for about a ${n}B model at Q4, with a little left for your conversation.`;}
+$('#usize').onclick=e=>{const b=e.target.closest('button');if(b)unified(+b.dataset.g);};unified(64);
+
 // ========== What to buy ==========
 // The machines and prices live in assets/machines.js, shared with the buying guide.
 const SHOP=MACHINES.map(m=>[m.name,m.memory,m.use,m.speed,m.total,m.price,m.good,m.tags.filter(t=>t!=='New')]);
@@ -336,7 +379,7 @@ $('#more').onclick=()=>{allShown=!allShown;shop();};shop(true);
 
 // ========== One highlight slides between choices ==========
 $('#ram').classList.add('slide');
-for(const[q,on]of[['#squeeze','[aria-pressed=true]'],['#ram','[aria-pressed=true]'],['#menu','[aria-current]']]){const box=$(q),t=el('span','thumb still');t.setAttribute('aria-hidden','true');box.prepend(t);let seen=false;
+for(const[q,on]of[['#rmodel','[aria-pressed=true]'],['#usize','[aria-pressed=true]'],['#squeeze','[aria-pressed=true]'],['#ram','[aria-pressed=true]'],['#menu','[aria-current]']]){const box=$(q),t=el('span','thumb still');t.setAttribute('aria-hidden','true');box.prepend(t);let seen=false;
   const go=anim=>{const b=box.querySelector(on);t.style.opacity=b?1:0;if(!b)return;t.classList.toggle('still',!anim||!seen||still);t.style.width=b.offsetWidth+'px';t.style.height=b.offsetHeight+'px';t.style.transform=`translate(${b.offsetLeft}px,${q==='#menu'?0:b.offsetTop}px)`;seen=true;};
   go();new MutationObserver(()=>go(true)).observe(box,{subtree:true,attributes:true,attributeFilter:['aria-pressed','aria-current']});new ResizeObserver(()=>go()).observe(box);}
 
@@ -356,7 +399,7 @@ fall=()=>{if(still)return;const H=innerHeight;
   // a line joins the steps as you reach them
   document.querySelectorAll('.step').forEach(e=>{const b=e.getBoundingClientRect();e.style.setProperty('--k',span(H*.72-b.top,0,b.height).toFixed(3));});};
 if(!still){const see=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');see.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
-  for(const g of['.sec>h2,.sec>.sub,.pair>p','.step>div','.two>div','details','tbody tr','#sum,#form','.big3','.picks>div'])document.querySelectorAll(g).forEach((e,i)=>{if(e.getBoundingClientRect().top<innerHeight)return;e.classList.add('rise');e.style.setProperty('--d',(i%6)*55+'ms');see.observe(e);});}
+  for(const g of['.sec>h2,.sec>.sub,.pair>p','.step>div','.two>div','details','tbody tr','#sum,#form','.big3','.picks>div','.defs>div','.lane'])document.querySelectorAll(g).forEach((e,i)=>{if(e.getBoundingClientRect().top<innerHeight)return;e.classList.add('rise');e.style.setProperty('--d',(i%6)*55+'ms');see.observe(e);});}
 function onScroll(){where();fall();}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
