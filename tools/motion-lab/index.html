@@ -17,7 +17,7 @@ h1,h2{font-weight:350;letter-spacing:-.035em;line-height:1}
 .hero{position:relative;height:min(86svh,900px);min-height:520px;background:#eef1f4;overflow:hidden}
 .hero .st{position:absolute;inset:0;aspect-ratio:auto}
 .hero .w{position:relative;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-block:14px 30px;pointer-events:none}.hero .w>*{pointer-events:auto}
-.home{align-self:flex-start;padding:10px 0}
+
 h1{font-size:clamp(50px,8.6vw,136px);margin:clamp(6px,2vh,26px) 0 auto -.05em;pointer-events:none!important}
 .hero .b{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap}.hero p{font-size:19px;max-width:25em}
 .go{min-height:48px;padding:0 24px;background:var(--blue);color:#fff;border-radius:2px}.go:hover{background:#1f3772}
@@ -43,10 +43,10 @@ input[type=range]{appearance:none;width:100%;height:44px;background:none;cursor:
 </style>
 </head>
 <body>
-<header class="hero"><div class="st" data-i="0"></div><div class="w"><a class="home" href="../../">Ceci’s library</a><h1>Motion gallery</h1><div class="b"><p>Twelve looping studies. Open one, drag through the movement, and copy the code.</p><button class="go" data-open="0">Open this piece</button></div></div></header>
+<header class="hero"><div class="st" data-i="0"></div><div class="w"><h1>Motion gallery</h1><div class="b"><p>Twelve looping studies. Open one, drag through the movement, and copy the code.</p><button class="go" data-open="0">Open this piece</button></div></div></header>
 <nav class="bar" aria-label="Rooms"><div class="w" id="nav"></div></nav>
 <main class="w" id="m"></main>
-<footer class="w"><a href="../../">Back to the library</a></footer>
+
 <dialog id="d" aria-labelledby="dn"><div class="v"><div class="st" id="ds" role="img"></div><div class="in"><button class="end" id="x">Close</button><h2 id="dn"></h2><p id="du"></p><p id="dw"></p>
 <div class="ctl"><label for="t">Drag through the movement</label><input type="range" id="t" min="0" max="1000" step="1" value="0"><div class="row"><button id="play">Pause</button><div class="row" role="group" aria-label="Speed"><button data-v="1">Full speed</button><button data-v=".5">Half</button><button data-v=".25">Quarter</button></div></div></div>
 <div class="cp"><button id="cc">Copy code</button><button id="cr">Copy prompt</button></div><div class="pn"><button data-go="-1">Previous</button><button data-go="1">Next</button></div></div></div></dialog>

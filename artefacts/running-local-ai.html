@@ -53,7 +53,7 @@ aside{padding:30px 32px 24px 12px;display:flex;flex-direction:column;gap:22px}#a
 
 /* ---------- the rest of the guide ---------- */
 html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-a{color:var(--ink);text-underline-offset:4px}.back{display:inline-block;padding:10px 0;margin-bottom:44px}
+a{color:var(--ink);text-underline-offset:4px}
 .wide{max-width:1240px;margin:0 auto;padding:0 32px}#top{padding-top:22px;padding-bottom:52px}
 #top h1{font:600 clamp(42px,7.6vw,104px)/.98 'Familjen Grotesk',sans-serif;letter-spacing:-.025em;margin:0 0 30px;max-width:11ch}
 #top .lede{font-size:clamp(20px,2vw,25px);line-height:1.45;max-width:36em;margin:0 0 30px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px;max-width:900px}.pair p{margin:0}.pair strong{display:block}
@@ -72,11 +72,11 @@ details{border-top:1px solid var(--line);max-width:860px}details:last-of-type{bo
 table{border-collapse:collapse;width:100%;max-width:860px;margin:6px 0 26px}th,td{text-align:left;padding:14px 18px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--soft)}td:first-child{width:46%}
 .cta{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:13px 22px;border-radius:6px;margin-top:8px}footer{padding-top:32px;padding-bottom:64px;color:var(--soft);font-size:15px}
 @media(max-width:1140px){#app{min-height:0!important}#stage #view{inset:122px 0 0}#stage #bar{top:12px}#app #info{border-width:0}}
-@media(max-width:860px){#menu{gap:0;justify-content:space-between;padding:0 14px;font-size:14.5px}.wide{padding-left:16px;padding-right:16px}.back{margin-bottom:26px}#top{padding-bottom:44px}.pair,.two,#fitbox{grid-template-columns:minmax(0,1fr)}#fitbox{gap:12px}.step{grid-template-columns:minmax(0,1fr);gap:12px}.sec{padding-top:44px}}
+@media(max-width:860px){#menu{gap:0;justify-content:space-between;padding:0 14px;font-size:14.5px}.wide{padding-left:16px;padding-right:16px}#top{padding-bottom:44px}.pair,.two,#fitbox{grid-template-columns:minmax(0,1fr)}#fitbox{gap:12px}.step{grid-template-columns:minmax(0,1fr);gap:12px}.sec{padding-top:44px}}
 
 /* ---------- the 3D machine: a card on the page, and a screen of its own when opened ---------- */
 mark{background:linear-gradient(transparent 58%,var(--pale) 58%,var(--pale) 92%,transparent 92%);color:inherit}
-#top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center;min-height:calc(100svh - var(--nav));max-height:860px;padding-top:24px;padding-bottom:40px}#top .back{margin-bottom:28px}#top h1{font-size:clamp(44px,5.3vw,78px);line-height:1.02;margin-bottom:24px}#top .lede{font-size:clamp(18px,1.5vw,21px);margin:0}
+#top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center;min-height:calc(100svh - var(--nav));max-height:860px;padding-top:24px;padding-bottom:40px}#top h1{font-size:clamp(44px,5.3vw,78px);line-height:1.02;margin-bottom:24px}#top .lede{font-size:clamp(18px,1.5vw,21px);margin:0}
 #app{display:block;min-height:0!important;height:min(600px,calc(100svh - var(--nav) - 80px));scroll-margin-top:calc(var(--nav) + 20px)}
 #pin{position:relative;height:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}#stage#stage{position:absolute;inset:0;min-height:0;height:auto}#stage #view{inset:0}
 #enter{position:absolute;inset:0;width:100%;display:flex;align-items:flex-end;justify-content:center;padding:0 0 22px;z-index:5;border-radius:14px}#enter span{background:var(--ink);color:#fff;padding:12px 22px;border-radius:6px;transition:transform .25s cubic-bezier(.22,1,.36,1)}#enter:hover span{transform:translateY(-3px)}
@@ -94,7 +94,7 @@ mark{background:linear-gradient(transparent 58%,var(--pale) 58%,var(--pale) 92%,
 .nogl #pin{height:auto;padding:24px;overflow:visible}#app.nogl{height:auto}.nogl #enter{display:none}.nogl #pin aside{position:static!important;visibility:visible!important;width:auto;padding:0}
 @media(max-width:1140px){:root{--panel:clamp(226px,39svh,340px)}#stage #bar{left:14px;right:14px;top:10px}#bar #close{order:-1}#pin aside{left:0;right:0;top:auto;width:auto;height:var(--panel);padding:8px 16px 10px;gap:10px}#pin aside{background:var(--card)}#pin #key,#pin .fine{display:none}.nogl #pin aside{height:auto}.nogl #pin #key{display:flex}#pin h2{font-size:25px;margin-bottom:6px}
 #pin #info{min-height:0;padding:0}#pin .picked{display:none}#pin #loader{gap:8px}#pin #loader h2,#pin #loader .mem:has(#fn),#pin #again{display:none}#pin #step{min-height:0;font-size:16px;line-height:1.35}#pin #ask{min-height:0;padding:8px 12px}#pin #ask p:first-child{display:none}#pin #say{margin:0;font-size:15px;line-height:1.35}#pin #ask:not(.live){display:none}.track{height:12px}}
-@media(max-width:860px){#top{display:block;min-height:0;max-height:none}#top .back{margin-bottom:12px}#top h1{font-size:clamp(40px,11.5vw,64px);margin-bottom:16px}#top .lede{margin-bottom:26px}#app{height:min(400px,56svh)}.step:not(:last-child)::before{display:none}}
+@media(max-width:860px){#top{display:block;min-height:0;max-height:none}#top h1{font-size:clamp(40px,11.5vw,64px);margin-bottom:16px}#top .lede{margin-bottom:26px}#app{height:min(400px,56svh)}.step:not(:last-child)::before{display:none}}
 
 /* ---------- buying ---------- */
 .big3{font-size:clamp(28px,3vw,38px)!important;margin-bottom:10px!important}.deal{margin-top:64px}.deal>p{max-width:42em}#tally{font-weight:700;min-height:1.5em;margin:20px 0 14px}
@@ -126,8 +126,7 @@ summary{list-style:none;display:flex;justify-content:space-between;gap:20px}summ
 </head>
 <body>
 <nav id="menu" aria-label="On this page"><a href="#machine">Machine</a><a href="#two">Memory</a><a href="#names">Names</a><a href="#try">Try it</a><a href="#fix">Problems</a><a href="#buy">Buying</a></nav>
-<header id="top" class="wide"><div id="hello"><a class="back" href="../">Ceci’s library</a>
-<h1>Run AI on <mark>your own computer</mark></h1>
+<header id="top" class="wide"><div id="hello"><h1>Run AI on <mark>your own computer</mark></h1>
 <p class="lede">An AI model is a file full of numbers. Your computer loads it into memory, then reads it to write each word. Almost everything about running AI at home follows from that.</p></div>
 <div id="app"><div id="pin"><section id="stage" aria-label="3D view of a desktop computer. Drag to turn it. The list of parts does the same as tapping a part."><div id="view"><canvas id="cv"></canvas><svg id="lines" aria-hidden="true"></svg><div id="labels"></div><div id="info" aria-live="polite"><h3 id="name"></h3><p id="what"></p><p id="where"></p><p id="scale"></p></div></div>
 <div id="bar"><button id="close">Close</button><button id="play">Play the tour</button><button id="prev" aria-label="Previous part">←</button><button id="next" aria-label="Next part">→</button><i></i><button id="load">Load a model</button><button id="whole">Whole machine</button><button id="all">All parts</button></div></section>
